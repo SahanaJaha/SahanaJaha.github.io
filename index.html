@@ -1,641 +1,80 @@
-<!DOCTYPE HTML>
-<!--
-	Dimension by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
-<html>
-	<!-- 	This is the "Head" of the HTML document.
-		It contains information that isn't displayed on the actual page, but is useful
-		for the web browser when loading the page	
-	-->
-	<head>
-		<!-- This is the title of the page. It is the text that appears inside this pages tab in your web browser -->
-		<title>SahanaJaha</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<!-- 	This links to this page's CSS, which is contained in the folder assets/css and the file main.css.
-			 If you want to edit the styling of this page, you should edit the file assets/css/main.css
-			 If you have a new CSS file you'd like to add with custom styling, you should link to it here using:
-			 <link rel="stylesheet" href="assets/css/my-new-css-file.css"/> 
-		-->
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<!-- 	In the case that the user's browser does not support JavaScript (unlikely, but possible), the page
-			will load a separate set of CSS stylings from the file assets/css/noscript.css
-			Any HTML contained inside <noscript></noscript> tags will be loaded in the event that JavaScript is not
-			available. 
-		-->
-		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-		<style>
-#courses.semesters { display: grid; gap: 1rem; }
-			#courses details {
-				border: 1px solid rgba(255,255,255,0.2);
-				border-radius: 0.5rem;
-				padding: 0.7rem 1rem;
-				background: rgba(255,255,255,0.05);
-			}
-			#courses summary {
-				cursor: pointer;
-				font-weight: 600;
-			}
-			#courses.course-list {
-				margin-top: 0.5rem;
-				padding-left: 1.5rem;
-			}
-			/* Sidebar layout */
-			#sidebar {
-				position: fixed;
-				top: 0;
-				left: 0;
-				width: 320px;
-				height: 100vh;
-				padding: 2rem;
-				background: rgba(0,0,0,0.85);
-				color: white;
-				display: none;
-				z-index: 1000;
-				overflow-y: auto;
-			}
- 
-			#sidebar h2 {
-				margin-bottom: 1rem;
-			}
- 
-			#sidebar nav a {
-				display: block;
-				margin: 0.5rem 0;
-				text-decoration: none;
-				color: white;
-				transition: color 0.2s ease;
-			}
- 
-			#sidebar nav a:hover {
-				color: #00d4ff;
-			}
- 
-			#sidebar button {
-				margin-top: 2rem;
-			}
- 
-			/* Shift main content when active */
-			body.split #wrapper {
-				display: flex;
-				margin-left: 0;
-			}
- 
-			/* Show sidebar only in split mode */
-			body.split #sidebar {
-				display: block;
-			}
- 
-			/* Disable center modal behavior */
-			body.split #header {
-				opacity: 0;
-				pointer-events: none;
-				visibility: hidden;
-			}
- 
-			body.split #main {
-				position: relative;
-				flex: 1;
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sahana Jahagirdar</title>
+  <meta name="description" content="Sahana Jahagirdar — mathematics at IIT Bombay; games on graphs, automata and verification; poetry.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+<main>
+  <div class="container two-col">
 
-				overflow-y: auto;
-				overflow-x: hidden;
+    <!-- Left column: profile card, as in the template -->
+    <aside class="profile">
+      <div class="avatar"><div class="avatar-inner">
+        <img src="assets/img/profile.jpg" alt="Sahana Jahagirdar">
+      </div></div>
+      <h1>Sahana Jahagirdar</h1>
+      <div class="tagline">Mathematics · Theoretical CS · Poetry</div>
+      <div class="affil">B.S. Mathematics (Honors), Minor in CS<br>IIT Bombay</div>
+      <div class="rotator" data-rotate='["games on graphs","population control","automata theory","probabilistic verification","combinatorial games","writing poems at 2am"]'></div>
+      <ul class="links">
+        <li><a href="https://maps.google.com/?q=Mumbai" target="_blank" rel="noopener"><i class="fa-solid fa-location-dot"></i>Mumbai, India</a></li>
+        <li><a href="https://www.iitb.ac.in" target="_blank" rel="noopener"><i class="fa-solid fa-building-columns"></i>IIT Bombay</a></li>
+        <li><a href="mailto:sahanaj@iitb.ac.in"><i class="fa-regular fa-envelope"></i>sahanaj@iitb.ac.in</a></li>
+        <li><a href="https://github.com/SahanaJaha" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i>GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/sahana-jahagirdar-b96b6a297/" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i>LinkedIn</a></li>
+        <li><a href="assets/cv.pdf" target="_blank"><i class="fa-regular fa-file-lines"></i>Curriculum Vitae</a></li>
+      </ul>
+    </aside>
 
-				display: flex;
-				align-items: center;
-				justify-content: center;
+    <!-- Right column -->
+    <div>
+      <h2 class="section-title"><span class="glyph">✦</span>About Me</h2>
+      <div class="reveal">
+        <p>I'm a mathematics undergraduate at <strong>IIT Bombay</strong>, pursuing Honors in Mathematics and a Minor in Computer Science. My research sits where logic meets strategy: <strong>games on graphs</strong>, <strong>automata</strong>, and the <strong>verification of probabilistic systems</strong>. I like questions of the form <em>“can a controller force this outcome, and how hard is it to decide?”</em></p>
+        <p>I've worked on population control games at the <strong>Max Planck Institute for Software Systems</strong>, reachability games on temporal graphs at the <strong>University of Liverpool</strong>, and distributional safety for Markov decision processes with collaborators at IIT Bombay and NTU. I also designed <strong>Omni-Fission</strong>, a partisan combinatorial game, which I presented in Tokyo.</p>
+        <p>Away from proofs, I write poetry (and occasionally win things for it), play piano, mentor juniors, and once edited a mathematics newsletter called <em>Infinite Ink</em>.</p>
+      </div>
 
-				/* background: linear-gradient(
-					135deg,
-					rgba(20,20,20,0.95) 0%,
-					rgba(30,30,30,0.95) 100%
-				); */
+      <h2 class="section-title"><span class="glyph">✦</span>Research Interests</h2>
+      <div class="chips reveal">
+        <span class="chip">Games on graphs</span><span class="chip">Automata theory</span>
+        <span class="chip">Population control</span><span class="chip">Markov decision processes</span>
+        <span class="chip">Probabilistic verification</span><span class="chip">Computational complexity</span>
+        <span class="chip">Combinatorial game theory</span><span class="chip">Approximation algorithms</span>
+      </div>
 
-				padding-top: 3rem;
-				padding-bottom: 3rem;
-				padding-left: 0;
-				padding-right: 0;
+      <h2 class="section-title"><span class="glyph">✦</span>News</h2>
+      <ul class="timeline reveal">
+        <li><span class="when">May 2026</span>Started a summer research internship at <strong>MPI-SWS</strong>, Kaiserslautern, with Prof. Georg Zetzsche, on positional strategies in population control.</li>
+        <li><span class="when">Mar 2026</span>Presented <strong>Omni-Fission</strong> at the International Conference on Combinatorial Game Theory, Tokyo.</li>
+        <li><span class="when">Jan 2026</span>Began a project on safety verification for MDPs with Prof. Akshay S. (IITB) and Prof. Đorđe Žikelić (NTU).</li>
+        <li><span class="when">Dec 2025</span>Attended FSTTCS 2025 in Goa and the Frontiers in Graph Algorithms workshop at IISc.</li>
+        <li><span class="when">Aug 2025</span><em>Thresholds of Queen Covers</em> submitted to arXiv; under review at EJC.</li>
+        <li><span class="when">May 2025</span>Summer research internship at the University of Liverpool with Prof. Patrick Totzke on games on temporal graphs.</li>
+      </ul>
 
-				box-sizing: border-box;
-			}
-
-
-			body.split #main article {
-				width: min(900px, 100%);
-				margin: 0 auto;
-			}
-			/* body.split #main article {
-				max-width: 900px;
-				margin: 3rem auto;
-				padding: 2rem;
-				background: rgba(0,0,0,0.3);
-				border-radius: 1rem;
-				border: 1px solid rgba(255,255,255,0.1);
-				color: #fff;
-			} */
- 
-			/* body.split #main article.hidden {
-				display: none !important;
-			}
-  */
-			body.split #main article h2 {
-				color: #00d4ff;
-				margin-top: 0;
-			}
- 
-			body.split #main article h3 {
-				color: #00d4ff;
-				margin-top: 2rem;
-			}
- 
-			body.split #main article p {
-				color: #ccc;
-				line-height: 1.6;
-			}
- 
-			body.split #main article a {
-				color: #00d4ff;
-				text-decoration: none;
-				border-bottom: 1px solid rgba(0,212,255,0.3);
-			}
- 
-			body.split #main article a:hover {
-				border-bottom-color: #00d4ff;
-			}
- 
-			body.split #main article ul {
-				color: #ccc;
-			}
- 
-			body.split #main article details {
-				color: #ccc;
-			}
- 
-			/* Contact form styling */
-			.contact-form {
-				display: grid;
-				gap: 1.5rem;
-				margin-top: 2rem;
-			}
- 
-			.form-group {
-				display: flex;
-				flex-direction: column;
-			}
- 
-			.form-group label {
-				font-weight: 600;
-				margin-bottom: 0.5rem;
-				color: #fff;
-			}
- 
-			.form-group input,
-			.form-group textarea {
-				padding: 0.75rem;
-				border: 1px solid rgba(255,255,255,0.2);
-				border-radius: 0.5rem;
-				background: rgba(255,255,255,0.05);
-				color: #fff;
-				font-family: inherit;
-				transition: all 0.2s;
-			}
- 
-			.form-group input::placeholder,
-			.form-group textarea::placeholder {
-				color: rgba(255,255,255,0.5);
-			}
- 
-			.form-group input:focus,
-			.form-group textarea:focus {
-				outline: none;
-				border-color: rgba(0,212,255,0.5);
-				background: rgba(0,212,255,0.1);
-			}
- 
-			.form-group textarea {
-				resize: vertical;
-				min-height: 120px;
-			}
- 
-			.submit-btn {
-				padding: 0.75rem 1.5rem;
-				background: #00d4ff;
-				color: #000;
-				border: none;
-				border-radius: 0.5rem;
-				font-weight: 600;
-				cursor: pointer;
-				transition: all 0.2s;
-			}
- 
-			.submit-btn:hover {
-				background: #00e8ff;
-				transform: translateY(-2px);
-			}
- 
-			.contact-info {
-				display: grid;
-				gap: 1.5rem;
-				margin: 2rem 0;
-			}
- 
-			.info-item {
-				display: flex;
-				gap: 1rem;
-				align-items: start;
-			}
- 
-			.info-label {
-				font-weight: 600;
-				min-width: 100px;
-				color: #00d4ff;
-			}
- 
-			.info-value {
-				color: #ccc;
-			}
- 
-			ul.icons {
-				margin-top: 2rem;
-				display: flex;
-				gap: 1rem;
-				list-style: none;
-				padding: 0;
-			}
- 
-			ul.icons li a {
-				display: inline-flex;
-				align-items: center;
-				justify-content: center;
-				width: 40px;
-				height: 40px;
-				border: 1px solid rgba(255,255,255,0.2);
-				border-radius: 50%;
-				transition: all 0.2s;
-				color: #fff;
-			}
- 
-			ul.icons li a:hover {
-				background: rgba(0,212,255,0.2);
-				border-color: #00d4ff;
-				color: #00d4ff;
-			}
-		</style>
-	</head>
-	<!-- The body is the location where your site's content will go -->
-	<body class="is-preload">
-
-			<!-- This "div" wraps around all of our content and just changes how things are layed out -->
-			<div id="wrapper">
-				<aside id="sidebar">
-					<h2>Sahana<br>Jahagirdar</h2>
-
-					<img src="images/Sahana_Photo.jpeg" alt="Sahana"
-						style="width:160px; height:160px; border-radius:50%; object-fit:cover;">
-
-					<p><a href="images/Sahana_CV.pdf" target="_blank">Curriculum Vitae</a></p>
-
-					<nav class="vertical-menu">
-						<a href="#about">About Me</a>
-						<a href="#research">Research</a>
-						<a href="#courses">Courses</a>
-						<a href="#contact">Contact</a>
-				</nav>
-
-				<button id="backHome">Back to Main Page</button>
-				</aside>
-
-					<!-- This is where the content that appears on page load exists -->
-					<header id="header">
-						<!-- This is the main content of the front page -->
-						<div class="content">
-							<div class="inner">
-								<!-- Here is a heading where you can put your name -->
-								<h1>
-									Sahana Jahagirdar
-								</h1>
-								<!-- 	Here is an image where you can put a picture of you. 
-									You can change the width and height attributes below to change how large
-									your image is.
-
-									Try adding "border-radius: 50%;" to the style attribute.
-								-->
-								<img 
-									id="profileImage"
-									src="images/cat_reading.jpg"
-									style="width:280px; height:280px; object-fit: cover; cursor: pointer;">
-								<!-- 	Here is a paragraph where you can put your position and institution, or
-									a short line about yourself.
-								-->
-								<p>
-									Final Year Bachelors in Mathematics <br> Indian Institute of Technology Bombay
-								</p>
-								<!-- Here is a paragraph where you can put a link to your CV -->
-								 <p>
-									<!-- Note you will want to change where this points to! -->
-									<a href="#" id="togglePhoto">(For an actual photo of me)</a>
-								</p>
-								<p>
-									<!-- Note you will want to change where this points to! -->
-									<a href="images/cat_reading.jpg" target="_blank">Curriculum Vitae</a>
-								</p>
-							</div>
-						</div>
-						<!-- This is the navigation menu -->
-						<nav>
-							<!-- This element makes an "Unordered List" -->
-							<ul>
-								<!-- This is a "List Item" -->
-								<li>
-									<!-- 	Note that this links to #about, which will move the page to wherever
-										the element with the id "about" exists.
-									-->
-									<a href="#about">About Me</a>
-								</li>
-								<li>
-									<a href="#research">Research</a>
-								</li>
-								<li>
-									<a href="#courses">Courses</a>
-								</li>
-								<li>
-									<a href="#contact">Contact</a>
-								</li>
-								<!-- 	You can add another button to your navigation menu by adding
-									another List Item with a link inside of it.
-								-->
-								<!-- <li>
-									<a href="images/Astronomy.jpg">My CV</a>
-								</li> -->
-							</ul>
-						</nav>
-					</header>
-
-					<!-- These are the "cards" that appear when you click the buttons on the main page -->
-					<div id="main">
-						<!-- 	Here is the "About Me" card. Note it has the id "about", which the previous 
-							button links to.
-						-->
-						<article id="about">
-							<h2 class="major">About Me</h2>
-							<!-- Here is an image that you can customize for this page -->
-							<!-- <span class="image main">
-								<img src="images/pic01.jpg" alt=""/>
-							</span> -->
-							<!-- Here are three paragraphs where you can fill out information about yourself -->
-							<p>
-								<!-- Items contained in <b> tags are bolded! -->
-								<b>Education: Undergraduate - Indian Institute of Technology Bombay</b>
-							</p>
-							<p>
-								<b>Research Interests: Geometric Algorithms, Reachability Games on Graphs, Temporal Graphs</b>
-							</p>
-							<p>
-								<b>Publications:</b> <a href="https://ui.adsabs.harvard.edu/">Include ADS link!</a>
-							</p>
-						</article>
-
-						<!-- Here is the "Research" card. -->
-						<article id="research">
-							<h2 class="major">Research</h2>
-							<span class="image main">
-								<img src="images/pic02.jpg" alt=""/>
-							</span>
-							<p>
-								<!-- 	A <br> tag puts in a break so that the text that follows it displays on
-									the next line.
-								-->
-								<b>Games on Temporal Graphs</b><br>
-								<i>Guide: Prof. Patrick Totzke (University of Liverpool)</i>
-							</p>
-							<p>
-								<b>Stone Expansion: Gameplay Analysis</b><br>
-								<i>Guide: Prof. Urban Larsson (IIT Bombay)</i><br>
-							</p>
-							<p>
-								<b>Algorithmic Number Theory and Algebra</b><br>
-								<i>Python Library Development</i><br>
-							</p>
-							<p>
-								<b>Geometric Algorithms Reading Project</b><br>
-								<i>Computational Geometry: Algorithms and Applications - Marc van Kreveld, Mark Overmars, and Mark de Berg</i><br>
-							</p>
-							<p>
-								<b>Audio Classification on MFCC Coefficients</b><br>
-								<i>Guide: Prof. Vinay Kulkarni</i><br>
-							</p>
-						</article>
-
-						<!-- Here is the "courses" card. -->
-						<article id="courses">
-							<h2 class="major">Courses Undertaken</h2>
-							<p class="muted">Click a semester to view courses.</p>
-
-							<section class="semesters">
-
-								<details>
-							    <summary>Semester 6</summary>
-							    <ul class="course-list">
-							      <li>CS 228 - Logic for Computer Science</li>
-							      <li>CS 490 - CS R&D Project (Verification of Safety on MDPs)</li>
-							      <li>MA 408 - Measure Theory</li>
-							      <li>MA 450 - Markov Chains and Markov Decision Processes</li>
-							      <li>SI 416 - Optimization</li>
-								  <li>SI 424 - Statistical Inference I </li>
-							    </ul>
-							  </details>
-
-							  <details>
-							    <summary>Semester 5</summary>
-							    <ul class="course-list">
-							      <li>CS 405 - Algorithmic Game Theory and Mechanism Design</li>
-							      <li>SI 419 - Combinatorics</li>
-							      <li>IE 802 - Advanced Combinatorial Game Theory</li>
-							      <li>MA 417 - Ordinary Differential Equations</li>
-							      <li>SI 507 - Numerical Analysis</li>
-								  <li>HS 449 - Capitalism:theories, histories, varieties </li>
-								  <li>MA 5001 - Mathematics of Deep Learning Architectures</li>
-							    </ul>
-							  </details>
-
-							  <details>
-							    <summary>Semester 4</summary>
-							    <ul class="course-list">
-							      <li>CS 207 - Discrete Structures</li>
-							      <li>DE 328 - Boardgame Design</li>
-							      <li>IE 619 - Combinatorial Game Theory</li>
-							      <li>MA 406 - General Topology</li>
-							      <li>MA 410 - Multivariable Calculus</li>
-								  <li>MA 412 - Complex Analysis</li>
-							    </ul>
-							  </details>
-
-							  <details>
-							    <summary>Semester 3</summary>
-							    <ul class="course-list">
-							      <li>DS 203 - 	Programming for Data Science</li>
-							      <li>EC 101 - Economics</li>
-							      <li>MA 401 - Linear Algebra</li>
-							      <li>MA 403 - Real Analysis</li>
-							      <li>MA 419 - Basic Algebra</li>
-								  <li>SI 427 - Probability 1</li>
-							    </ul>
-							  </details>
-							</section>
-						</article>
-
-						<!-- Here is a the "Contact" card. -->
-					<article id="contact">
-						<h2 class="major">Contact</h2>
-						
-						<div class="contact-info">
-							<div class="info-item">
-								<div class="info-label">Email:</div>
-								<div class="info-value">sahanaj@iitb.ac.in</div>
-							</div>
-							<div class="info-item">
-								<div class="info-label">Address:</div>
-								<div class="info-value">Indian Institute of Technology Bombay<br>Powai, Mumbai 400076<br>Maharashtra, India</div>
-							</div>
-							<!-- <div class="info-item">
-								<div class="info-label">Office Hours:</div>
-								<div class="info-value">By appointment via email</div>
-							</div> -->
-						</div>
- 
-						<h3>Send a Message</h3>
-						<form class="contact-form" onsubmit="return handleFormSubmit(event)">
-							<div class="form-group">
-								<label for="name">Name</label>
-								<input type="text" id="name" name="name" placeholder="Your name" required>
-							</div>
-							<div class="form-group">
-								<label for="email">Email</label>
-								<input type="email" id="email" name="email" placeholder="your.email@example.com" required>
-							</div>
-							<div class="form-group">
-								<label for="subject">Subject</label>
-								<input type="text" id="subject" name="subject" placeholder="Message subject" required>
-							</div>
-							<div class="form-group">
-								<label for="message">Message</label>
-								<textarea id="message" name="message" placeholder="Your message here..." required></textarea>
-							</div>
-							<button type="submit" class="submit-btn">Send Message</button>
-						</form>
- 
-						<h3 style="margin-top: 3rem;">Follow Me</h3>
-						<ul class="icons">
-							<li>
-								<a href="https://twitter.com" class="icon fa-twitter" title="Twitter">
-									<span class="label">Twitter</span>
-								</a>
-							</li>
-							<li>
-								<a href="https://github.com" class="icon fa-github" title="GitHub">
-									<span class="label">GitHub</span>
-								</a>
-							</li>
-							<li>
-								<a href="https://linkedin.com" class="icon fa-linkedin" title="LinkedIn">
-									<span class="label">LinkedIn</span>
-								</a>
-							</li>
-							<li>
-								<a href="https://instagram.com" class="icon fa-instagram" title="Instagram">
-									<span class="label">Instagram</span>
-								</a>
-							</li>
-						</ul>
-					</article>
-				</div>
-
-					<!-- This is the footer that appears at the bottom of the page -->
-					<footer id="footer">
-						<!-- 	You can change "Untitled" to your name to show everyone that
-							this is your work.
-						-->
-						<p class="copyright">&copy; SahanaJahagirdar. Design: <a href="https://html5up.net">HTML5 UP</a>.</p>
-					</footer>
-
-			</div>
-
-			<!--	This is the background image of the site.
-				All configuration of the background is done with CSS.
-				Look in the file assets/css/main.css and search for "#bg" to
-				see how this element is styled. Look for comments pointing 
-				to where you can set a new background image.
-			-->
-			<div id="bg"></div>
-
-			<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
-
-			<script>
-					// Optional: Only one dropdown open at a time
-					document.querySelectorAll("#courses details").forEach((d) => {
-						d.addEventListener("toggle", () => {
-							if (d.open) {
-								document.querySelectorAll("#courses details[open]").forEach((other) => {
-									if (other !== d) other.open = false;
-								});
-							}
-						});
-					});
-				</script>
-
-	<script>
-		const img = document.getElementById("profileImage");
-		const link = document.getElementById("togglePhoto");
-
-		const catSrc = "images/cat_reading.jpg";
-		const meSrc = "images/Sahana_Photo.jpeg";
-
-		let showingCat = true;
-
-		link.addEventListener("click", function (e) {
-			e.preventDefault();
-
-			if (showingCat) {
-			img.src = meSrc;
-			link.textContent = "(to see the cat again)";
-			} else {
-			img.src = catSrc;
-			link.textContent = "(For an actual photo of me)";
-			}
-
-			showingCat = !showingCat;
-		});
-	</script>
-
-	<script>
-		document.getElementById('backHome').addEventListener('click', () => {
-			location.hash = '';
-		});
-
-		document.querySelectorAll('nav a[href^="#"]').forEach(link => {
-			link.addEventListener('click', e => {
-				e.preventDefault();
-				location.hash = link.getAttribute('href');
-			});
-		});
-
-		const updateSplitMode = () => {
-			if (location.hash && location.hash !== '#') {
-				document.body.classList.add('split');
-			} else {
-				document.body.classList.remove('split');
-			}
-		};
-
-		window.addEventListener('hashchange', updateSplitMode);
-		window.addEventListener('load', updateSplitMode);
-	</script>
-
-	</body>
+      <h2 class="section-title"><span class="glyph">✦</span>Explore</h2>
+      <div class="grid-cards reveal">
+        <a class="tile" href="research.html"><i class="fa-solid fa-diagram-project"></i><h4>Research</h4><p>Internships, papers and talks.</p></a>
+        <a class="tile" href="side-quests.html"><i class="fa-solid fa-scroll"></i><h4>Academic Side-Quests</h4><p>Projects, reading groups, mentoring.</p></a>
+        <a class="tile" href="courses.html"><i class="fa-solid fa-book-open"></i><h4>Courses</h4><p>What I've studied and taught.</p></a>
+        <a class="tile" href="poetry.html"><i class="fa-solid fa-feather-pointed"></i><h4>Poetry</h4><p>Verses, mostly nocturnal.</p></a>
+        <a class="tile" href="thoughts.html"><i class="fa-solid fa-moon"></i><h4>Thought Pieces</h4><p>Essays and half-formed ideas.</p></a>
+        <a class="tile" href="automata.html"><i class="fa-solid fa-circle-nodes"></i><h4>Play: Herd the Tokens</h4><p>A small game based on my automata research.</p></a>
+      </div>
+    </div>
+  </div>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/site.js"></script>
+</body>
 </html>

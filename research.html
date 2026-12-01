@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research · Sahana Jahagirdar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+<main>
+  <div class="container">
+    <header class="page-head">
+      <div class="kicker">Research</div>
+      <h1>Strategies, automata &amp; uncertainty</h1>
+      <p class="lede">I study when a controller can force a system to behave and how hard that is to decide, across population games, temporal graphs and Markov decision processes.</p>
+    </header>
+
+    <h2 class="section-title"><span class="glyph">✦</span>Research Experience</h2>
+
+    <article class="card reveal">
+      <h3>Positional Strategies in Population Control</h3>
+      <div class="meta"><span class="when">May 2026 – Present</span><span>Summer Research Internship</span><span>Max Planck Institute for Software Systems, Kaiserslautern</span></div>
+      <div class="meta"><span>Guide: Prof. Georg Zetzsche (with Corto Mascle)</span></div>
+      <ul>
+        <li>Investigated population control games in randomised and adversarial settings, focusing on <strong>positional strategies</strong>, to improve cut-off bounds and classify synchronisation complexity.</li>
+        <li>Improved the population cut-off for deciding a winning positional strategy from doubly exponential (general case) to <strong>at most single-exponential</strong>.</li>
+        <li>Formulated a graph-theoretic algorithm showing that deciding existence of a positional strategy is <strong>EXPTIME-complete</strong>.</li>
+        <li>In the randomised setting, showed that a reachable cycle forces Ω(log N) expected synchronisation time while an acyclic reachable graph gives constant time; working towards a matching upper bound for a poly-log classification.</li>
+      </ul>
+      <p style="margin:14px 0 0"><a class="btn ghost" href="automata.html"><i class="fa-solid fa-circle-nodes"></i>Try a toy version of this problem</a></p>
+    </article>
+
+    <article class="card reveal">
+      <h3>Safety Verification on Markov Decision Processes</h3>
+      <div class="meta"><span class="when">Jan 2026 – Present</span><span>Research Project</span></div>
+      <div class="meta"><span>Guides: Prof. Akshay S. (IIT Bombay); Prof. Đorđe Žikelić (NTU)</span></div>
+      <ul>
+        <li>Developed an approach to <strong>distributional safety</strong> on Markov chains and MDPs, viewing them as distribution transformers, encoded as parameterised array programs and verified with full-program induction.</li>
+        <li>Implemented a <strong>full-program induction framework</strong> that synthesises inductive certificates and, for MDPs, witnessing strategies via Farkas-based SMT encodings.</li>
+        <li>Established <strong>soundness</strong> and <strong>semi-completeness</strong> for linear safety objectives, and <strong>Positivity-hardness</strong> of deciding convergence via a poly-time reduction from Markov chain safety.</li>
+      </ul>
+    </article>
+
+    <article class="card reveal">
+      <h3>Games on Temporal Graphs</h3>
+      <div class="meta"><span class="when">May 2025 – Oct 2025</span><span>Summer Research Internship</span><span>University of Liverpool</span></div>
+      <div class="meta"><span>Guide: Prof. Patrick Totzke</span></div>
+      <ul>
+        <li>Analysed reachability games on temporal graphs and how structural graph properties affect the complexity of deciding winning strategies.</li>
+        <li>Formulated a <strong>novel algorithm</strong> for a special case of temporal reachability that uses monotonicity of winning regions to give a polynomial-hierarchy decision procedure via back-propagation.</li>
+        <li>Explored lower bounds through reductions from <strong>NFAs</strong> and <strong>Presburger arithmetic</strong>.</li>
+      </ul>
+    </article>
+
+    <h2 class="section-title"><span class="glyph">✦</span>Conferences &amp; Publications</h2>
+
+    <article class="card reveal">
+      <h3><span class="badge">Talk</span>Omni-Fission, Combinatorial Game Theory</h3>
+      <div class="meta"><span class="when">March 2026</span><span>International Conference on Combinatorial Game Theory, Tokyo</span></div>
+      <div class="meta"><span>Guide: Prof. Urban Larsson (IEOR, IIT Bombay)</span></div>
+      <p>Designed a novel partisan combinatorial game, <strong>Omni-Fission</strong>, establishing finiteness, non-looping behaviour and decomposition theorems; characterised optimal strategies for a move-restricted variant; generalised the game from grids to arbitrary graphs with conjectures relating graph structure to game values.</p>
+    </article>
+
+    <article class="card reveal">
+      <h3><span class="badge">Preprint</span>Thresholds of Queen Covers</h3>
+      <div class="meta"><span class="when">Aug 2025</span><span>arXiv · under review at the Electronic Journal of Combinatorics</span></div>
+      <div class="meta"><span>T. Adhikari, H. Agrawal, A. Bhagat, A. Dargad, <strong>S. Jahagirdar</strong>, P. Kant, U. Larsson, S. Wagh</span></div>
+      <p>Analysed optimal queen-cover configurations, proving non-attacking and stabilisation thresholds for large boards.</p>
+    </article>
+
+    <h2 class="section-title"><span class="glyph">✦</span>Conferences Attended</h2>
+    <div class="grid-cards reveal">
+      <div class="tile"><i class="fa-solid fa-network-wired"></i><h4>SAND 2025</h4><p>Symposium on Algorithmic Foundations of Dynamic Networks, Liverpool</p></div>
+      <div class="tile"><i class="fa-solid fa-microchip"></i><h4>FSTTCS 2025</h4><p>35th Foundations of Software Technology &amp; Theoretical CS, BITS Goa</p></div>
+    </div>
+  </div>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

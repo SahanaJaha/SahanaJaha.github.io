@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact · Sahana Jahagirdar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+<main>
+  <div class="container two-col">
+    <aside class="profile">
+      <div class="avatar"><div class="avatar-inner"><img src="assets/img/profile.jpg" alt="Sahana Jahagirdar"></div></div>
+      <h1>Sahana Jahagirdar</h1>
+      <div class="affil">Department of Mathematics<br>IIT Bombay, Powai, Mumbai 400076</div>
+      <ul class="links">
+        <li><a href="mailto:sahanaj@iitb.ac.in"><i class="fa-regular fa-envelope"></i>sahanaj@iitb.ac.in</a></li>
+        <li><a href="mailto:sahanaoff123@gmail.com"><i class="fa-solid fa-envelope-open-text"></i>sahanaoff123@gmail.com</a></li>
+        <li><a href="https://github.com/SahanaJaha" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i>SahanaJaha</a></li>
+        <li><a href="https://www.linkedin.com/in/sahana-jahagirdar-b96b6a297/" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i>LinkedIn</a></li>
+        <li><a href="assets/cv.pdf" target="_blank"><i class="fa-regular fa-file-lines"></i>Download CV</a></li>
+      </ul>
+    </aside>
+
+    <div>
+      <header class="page-head">
+        <div class="kicker">Contact</div>
+        <h1>Send a raven</h1>
+        <p class="lede">I'm always happy to talk about games on graphs, automata, verification, collaborations or poetry. Email is the most reliable way to reach me.</p>
+      </header>
+
+      <div class="card reveal">
+        <h3>Leave a note</h3>
+        <p style="font-size:.9rem">This opens your email app with the message filled in. Nothing is stored on this site.</p>
+        <form class="form" id="contact-form">
+          <div><label for="cf-name">Your name</label><input id="cf-name" required></div>
+          <div><label for="cf-subject">Subject</label><input id="cf-subject" required></div>
+          <div><label for="cf-msg">Message</label><textarea id="cf-msg" required></textarea></div>
+          <div><button class="btn" type="submit"><i class="fa-solid fa-feather"></i>Compose email</button></div>
+        </form>
+      </div>
+
+      <div class="grid-cards reveal" style="margin-top:8px">
+        <div class="tile"><i class="fa-solid fa-flask"></i><h4>Research</h4><p>Collaborations, reading groups, internship or PhD conversations.</p></div>
+        <div class="tile"><i class="fa-solid fa-chalkboard-user"></i><h4>Mentoring</h4><p>Questions from juniors about courses, research or getting started.</p></div>
+        <div class="tile"><i class="fa-solid fa-feather-pointed"></i><h4>Writing</h4><p>Poetry, collaborations, or thoughts on a piece.</p></div>
+      </div>
+    </div>
+  </div>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/site.js"></script>
+<script>
+  document.getElementById("contact-form").addEventListener("submit", e => {
+    e.preventDefault();
+    const name = document.getElementById("cf-name").value.trim();
+    const subject = document.getElementById("cf-subject").value.trim();
+    const msg = document.getElementById("cf-msg").value.trim();
+    const body = `${msg}\n\n— ${name}`;
+    location.href = `mailto:sahanaj@iitb.ac.in?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+</script>
+</body>
+</html>

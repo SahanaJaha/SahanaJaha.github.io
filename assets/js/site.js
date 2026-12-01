@@ -1,0 +1,163 @@
+/* Shared header, footer, ember background and scroll reveals.
+   Every page includes <div id="site-header"></div> and <div id="site-footer"></div>. */
+
+const NAV = [
+  ["index.html", "Home"],
+  ["research.html", "Research"],
+  ["side-quests.html", "Side-Quests"],
+  ["courses.html", "Courses"],
+  ["poetry.html", "Poetry"],
+  ["thoughts.html", "Thoughts"],
+  ["automata.html", "✦ Play", "play"],
+  ["contact.html", "Contact"],
+];
+
+const QUOTES = [
+  "“Every finite automaton dreams of a reset word.”",
+  "“A strategy is just a promise you keep against an adversary.”",
+  "“Even in the dark, some states are reachable.”",
+];
+
+function currentPage() {
+  const p = location.pathname.split("/").pop();
+  return p === "" ? "index.html" : p;
+}
+
+function renderHeader() {
+  const el = document.getElementById("site-header");
+  if (!el) return;
+  const here = currentPage();
+  el.outerHTML = `
+  <header class="site-header">
+    <nav class="nav-wrap" aria-label="Main">
+      <a class="brand" href="index.html"><span class="sigil">SJ</span>Sahana Jahagirdar</a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+      <ul class="nav-links">
+        ${NAV.map(([href, label, cls]) =>
+          `<li><a href="${href}" class="${cls || ""} ${href === here ? "active" : ""}">${label}</a></li>`).join("")}
+      </ul>
+    </nav>
+  </header>`;
+  const btn = document.querySelector(".nav-toggle");
+  const links = document.querySelector(".nav-links");
+  btn.addEventListener("click", () => {
+    const open = links.classList.toggle("open");
+    btn.setAttribute("aria-expanded", open);
+  });
+}
+
+function renderFooter() {
+  const el = document.getElementById("site-footer");
+  if (!el) return;
+  const q = QUOTES[Math.floor(Math.random() * QUOTES.length)];
+  el.outerHTML = `
+  <footer class="site-footer">
+    <div class="quote">${q}</div>
+    <div>© ${new Date().getFullYear()} Sahana Jahagirdar ·
+      <a href="https://github.com/SahanaJaha" target="_blank" rel="noopener">GitHub</a> ·
+      <a href="https://www.linkedin.com/in/sahana-jahagirdar-b96b6a297/" target="_blank" rel="noopener">LinkedIn</a> ·
+      <a href="contact.html">Contact</a></div>
+  </footer>`;
+}
+
+/* Drifting ember particles: slow, sparse, and off when reduced motion is requested. */
+function embers() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const c = document.createElement("canvas");
+  c.id = "embers";
+  document.body.prepend(c);
+  const ctx = c.getContext("2d");
+  let w, h, parts;
+  const resize = () => {
+    w = c.width = innerWidth * devicePixelRatio;
+    h = c.height = innerHeight * devicePixelRatio;
+    c.style.width = innerWidth + "px";
+    c.style.height = innerHeight + "px";
+    const n = Math.round(Math.min(60, innerWidth / 22));
+    parts = Array.from({ length: n }, () => spawn(true));
+  };
+  const spawn = (anywhere) => ({
+    x: Math.random() * w,
+    y: anywhere ? Math.random() * h : h + 10,
+    r: (Math.random() * 1.6 + 0.4) * devicePixelRatio,
+    vy: (Math.random() * 0.25 + 0.08) * devicePixelRatio,
+    vx: (Math.random() - 0.5) * 0.15 * devicePixelRatio,
+    a: Math.random() * 0.6 + 0.2,
+    t: Math.random() * Math.PI * 2,
+  });
+  const tick = () => {
+    ctx.clearRect(0, 0, w, h);
+    for (const p of parts) {
+      p.y -= p.vy; p.t += 0.01; p.x += p.vx + Math.sin(p.t) * 0.15;
+      if (p.y < -10) Object.assign(p, spawn(false));
+      const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4);
+      g.addColorStop(0, `rgba(255, 80, 110, ${p.a})`);
+      g.addColorStop(1, "rgba(146, 34, 53, 0)");
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 4, 0, Math.PI * 2); ctx.fill();
+    }
+    requestAnimationFrame(tick);
+  };
+  addEventListener("resize", resize);
+  resize(); tick();
+}
+
+function reveals() {
+  const els = document.querySelectorAll(".reveal");
+  if (!("IntersectionObserver" in window)) { els.forEach(e => e.classList.add("in")); return; }
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { threshold: 0.08 });
+  els.forEach(e => io.observe(e));
+}
+
+/* Typewriter that cycles through phrases (used on the home profile card). */
+function rotator() {
+  const el = document.querySelector("[data-rotate]");
+  if (!el) return;
+  const words = JSON.parse(el.dataset.rotate);
+  const out = document.createElement("span");
+  el.append(out, Object.assign(document.createElement("span"), { className: "caret", innerHTML: "&nbsp;" }));
+  let i = 0, j = 0, del = false;
+  const step = () => {
+    const word = words[i];
+    out.textContent = word.slice(0, j);
+    if (!del && j === word.length) { del = true; return setTimeout(step, 1800); }
+    if (del && j === 0) { del = false; i = (i + 1) % words.length; }
+    j += del ? -1 : 1;
+    setTimeout(step, del ? 35 : 70);
+  };
+  step();
+}
+
+/* Collapsible posts: click a card to expand it. */
+function posts() {
+  document.querySelectorAll(".post").forEach(p => {
+    p.setAttribute("tabindex", "0");
+    const toggle = () => p.classList.toggle("open");
+    p.addEventListener("click", e => { if (!e.target.closest("a")) toggle(); });
+    p.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
+  });
+}
+
+/* Course filter chips. */
+function filters() {
+  const bar = document.querySelector("[data-filter-bar]");
+  if (!bar) return;
+  const items = document.querySelectorAll("[data-tags]");
+  bar.addEventListener("click", e => {
+    const b = e.target.closest("button.chip");
+    if (!b) return;
+    bar.querySelectorAll("button.chip").forEach(x => x.classList.toggle("on", x === b));
+    const f = b.dataset.f;
+    items.forEach(it => { it.style.display = f === "all" || it.dataset.tags.includes(f) ? "" : "none"; });
+  });
+}
+
+renderHeader();
+renderFooter();
+embers();
+reveals();
+rotator();
+posts();
+filters();
