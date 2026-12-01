@@ -279,10 +279,9 @@ button.chip.on { background: var(--crimson); color: #fff; border-color: var(--cr
 .vinyl {
   position: relative; flex-shrink: 0; width: 170px; height: 170px; border-radius: 50%; border: 0; padding: 0; cursor: pointer;
   background:
-    radial-gradient(circle, transparent 30%, rgba(255,255,255,.04) 31%, transparent 32%, transparent 40%, rgba(255,255,255,.05) 41%, transparent 42%,
-      transparent 52%, rgba(255,255,255,.04) 53%, transparent 54%, transparent 63%, rgba(255,255,255,.05) 64%, transparent 65%),
-    conic-gradient(from 30deg, #0c0306, #22070f 12%, #0c0306 25%, #1a050b 40%, #0c0306 55%, #22070f 70%, #0c0306);
-  box-shadow: 0 0 0 2px #1a0710, 0 18px 50px -18px rgba(146, 34, 53, .9);
+    conic-gradient(from 25deg, rgba(255,255,255,.22), transparent 10%, transparent 40%, rgba(255,255,255,.16) 50%, transparent 60%, transparent 90%, rgba(255,255,255,.22)),
+    repeating-radial-gradient(circle, #2e2328 0 1.5px, #45363d 1.5px 3px);
+  box-shadow: 0 0 0 2px #7a5f6a, 0 18px 50px -18px rgba(146, 34, 53, .9), 0 0 30px rgba(255, 61, 100, .3);
   animation: spin 3.5s linear infinite; animation-play-state: paused;
 }
 .vinyl:hover, .vinyl.playing { animation-play-state: running; }
