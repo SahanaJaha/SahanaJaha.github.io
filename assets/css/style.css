@@ -504,3 +504,4 @@ button.chip.on { background: var(--crimson); color: #fff; border-color: var(--cr
 .sem-title { display: flex; align-items: center; gap: 12px; font-size: 1.45rem; font-weight: 600; margin: 0 0 14px; color: var(--text); }
 .sem-title::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--crimson), transparent); }
 .sem-title .badge { font-size: .62rem; }
+.tile .tile-clip i, .tile .tile-res i { display: inline; font-size: .85em; margin: 0; }
