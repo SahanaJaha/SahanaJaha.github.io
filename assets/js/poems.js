@@ -31,7 +31,10 @@
     return `<div class="pc-verse ${p.align === "center" ? "center" : ""}">${p.text.split(/\n\s*\n/).map(st => `<p>${esc(st)}</p>`).join("")}</div>`;
   }
 
-  // The song: a record sliding out of a sleeve whose cover art is the poem's own image.
+  // A drop-cap initial stands in for artwork, so the post image only appears on request.
+  const initial = p => (p.title.match(/[A-Za-z0-9]/) || ["✦"])[0].toUpperCase();
+
+  // The song: a record sliding out of a sleeve printed with the poem's initial.
   function record(p) {
     const s = p.song;
     if (!s) return "";
@@ -39,7 +42,7 @@
     return `
       <div class="pc-record" data-track="${id || ""}">
         <button class="pc-sleeve" aria-label="Spin the record: ${esc(s.title)}${s.artist ? " by " + esc(s.artist) : ""}">
-          <img src="${img(p.code, 1)}" alt="" loading="lazy">
+          <span class="pc-cover" aria-hidden="true"><span class="pc-cover-cap">${initial(p)}</span><span class="pc-cover-title">${esc(p.title)}</span></span>
           <span class="pc-disc"><span class="pc-disc-label"></span></span>
         </button>
         <div class="pc-song">
@@ -59,7 +62,7 @@
     return `
       <article class="pc reveal in" id="poem-${esc(p.code)}" data-form="${p.form}">
         <button class="pc-head" aria-expanded="false">
-          <span class="pc-thumb"><img src="${img(p.code, 1)}" alt="" loading="lazy"></span>
+          <span class="pc-thumb" aria-hidden="true">${initial(p)}</span>
           <span class="pc-headtext">
             <span class="pc-title">${esc(p.title)}${p.untitled ? ` <em class="pc-untitled">(untitled)</em>` : ""}</span>
             <span class="pc-meta">
@@ -81,7 +84,7 @@
             </div>
             <div class="pc-face pc-original" hidden>
               <div class="pc-slides">${Array.from({ length: p.slides }, (_, i) =>
-                `<img src="${img(p.code, i + 1)}" alt="Original Instagram post of “${esc(p.title)}”${p.slides > 1 ? `, slide ${i + 1} of ${p.slides}` : ""}" loading="lazy">`).join("")}
+                `<img data-src="${img(p.code, i + 1)}" alt="Original Instagram post of “${esc(p.title)}”${p.slides > 1 ? `, slide ${i + 1} of ${p.slides}` : ""}" loading="lazy">`).join("")}
               </div>
             </div>
           </div>
@@ -138,6 +141,7 @@
     if (e.target.closest(".pc-sleeve, .pc-play")) return playSong(e.target.closest(".pc-record"));
     if (e.target.closest(".pc-toggle")) {
       const flipped = art.classList.toggle("flipped");
+      if (flipped) art.querySelectorAll(".pc-original img[data-src]").forEach(i => { i.src = i.dataset.src; i.removeAttribute("data-src"); });
       art.querySelector(".pc-text").hidden = flipped;
       art.querySelector(".pc-original").hidden = !flipped;
       art.querySelector(".pc-toggle span").textContent = flipped ? "Back to the text" : "See the original post";
