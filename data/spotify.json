@@ -1,3 +1,86 @@
 {
-  "configured": false
+  "configured": true,
+  "timezone": "Asia/Kolkata",
+  "songOfTheDay": {
+    "id": "61e6C5cn45yJLHlKdTZByy",
+    "name": "Don't Feel Like Feeling Sad Today",
+    "artists": "YUNGBLUD",
+    "album": "YUNGBLUD",
+    "image": "https://i.scdn.co/image/ab67616d00001e026d5c4bcaa05b3e1f822324ac",
+    "url": "https://open.spotify.com/track/61e6C5cn45yJLHlKdTZByy",
+    "plays": 2,
+    "day": "2026-12-01",
+    "isToday": true
+  },
+  "playsThatDay": 24,
+  "topMonth": [
+    {
+      "id": "33Z21GrqIGKlxF7hrz9bLd",
+      "name": "Don't Feel Like Feeling Sad Today",
+      "artists": "YUNGBLUD",
+      "album": "YUNGBLUD",
+      "image": "https://i.scdn.co/image/ab67616d00001e02661c226e74eeed60652291c0",
+      "url": "https://open.spotify.com/track/33Z21GrqIGKlxF7hrz9bLd"
+    },
+    {
+      "id": "3PhzwF9SOkkMIoUSIxFtwo",
+      "name": "I Lost Myself In Loving You",
+      "artists": "Jamie Miller",
+      "album": "Broken Memories",
+      "image": "https://i.scdn.co/image/ab67616d00001e02a3c9f6b1facdce4045f6ca8e",
+      "url": "https://open.spotify.com/track/3PhzwF9SOkkMIoUSIxFtwo"
+    },
+    {
+      "id": "6LM4GLGYRAlTwNXzrxbgZP",
+      "name": "Cloud Above My Head",
+      "artists": "Dina Rebekka",
+      "album": "Cloud Above My Head",
+      "image": "https://i.scdn.co/image/ab67616d00001e021248508dd862d139a9ec6099",
+      "url": "https://open.spotify.com/track/6LM4GLGYRAlTwNXzrxbgZP"
+    },
+    {
+      "id": "0G1RrHdBlblJD4Q6TsIr8c",
+      "name": "Story of a Warrior",
+      "artists": "John Michael Howell",
+      "album": "The Poet",
+      "image": "https://i.scdn.co/image/ab67616d00001e029764f96dca17237be07d383b",
+      "url": "https://open.spotify.com/track/0G1RrHdBlblJD4Q6TsIr8c"
+    },
+    {
+      "id": "7N3d1hsZZpmmnovfAtnVFU",
+      "name": "Porch Light",
+      "artists": "Noah Kahan",
+      "album": "The Great Divide",
+      "image": "https://i.scdn.co/image/ab67616d00001e02d879855b819250d3d00a1a38",
+      "url": "https://open.spotify.com/track/7N3d1hsZZpmmnovfAtnVFU"
+    }
+  ],
+  "hours": [
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    9,
+    3,
+    7,
+    7,
+    0,
+    8,
+    10,
+    0,
+    1,
+    0,
+    0,
+    0,
+    3
+  ],
+  "historyDays": 30,
+  "updated": "2026-12-01T12:23:56+00:00"
 }
