@@ -54,7 +54,7 @@
     }
     for (const t of d.taught) tiles.push({ name: t.name, code: t.code, folder: t.folder.toUpperCase(), group: "taught", taught: true, sub: t.when });
     render();
-    const el = location.hash && document.getElementById(location.hash.slice(1).toUpperCase());
-    if (el?.classList.contains("has-res")) { toggle(el); el.scrollIntoView({ block: "center" }); }
+    const el = location.hash ? document.getElementById(location.hash.slice(1).toUpperCase()) : null;
+    if (el && el.classList.contains("has-res")) { toggle(el); el.scrollIntoView({ block: "center" }); }
   }).catch(() => { root.innerHTML = `<p class="dim">Couldn't load courses.</p>`; });
 })();
