@@ -14,7 +14,6 @@ const LISTENING_PANELS = [
   "headphones",  // hours in headphones (≈ Interstellars)
   "flames",      // old flames vs new obsessions (all-time vs this month)
   "seance",      // top artists in a séance circle
-  "timetravel",  // average release year + decades
   "hours",       // when I listen: plays per hour
   "wheel",       // spin the wheel: random all-time favourite
 ];
