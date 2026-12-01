@@ -498,3 +498,9 @@ button.chip.on { background: var(--crimson); color: #fff; border-color: var(--cr
 @media (max-width: 600px) { .viewer-tools .btn span { display: none; } .viewer-back span { display: none; } .viewer-title h1 { font-size: 1.2rem; } }
 .viewer-pages-list { overflow-x: auto; align-items: safe center; padding-bottom: 30px; }
 .viewer-pages-list .v-page { max-width: none; flex-shrink: 0; }
+
+/* courses: semester sections */
+.sem { margin-bottom: 30px; }
+.sem-title { display: flex; align-items: center; gap: 12px; font-size: 1.45rem; font-weight: 600; margin: 0 0 14px; color: var(--text); }
+.sem-title::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--crimson), transparent); }
+.sem-title .badge { font-size: .62rem; }
