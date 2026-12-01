@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="assets/css/style.css?v=7">
+  <link rel="stylesheet" href="assets/css/style.css?v=8">
 </head>
 <body>
 <div id="site-header"></div>
@@ -17,50 +17,24 @@
     <header class="page-head">
       <div class="kicker">Courses</div>
       <h1>The syllabus so far</h1>
-      <p class="lede">Coursework at IIT Bombay, plus the courses I've taught. Filter by area.</p>
+      <p class="lede">Everything I've taken at IIT Bombay, semester by semester, with my study guides, assignments and notes
+        pinned to the courses they belong to. Open a course to see what's inside.</p>
+      <p class="pc-count" data-cr-stats></p>
     </header>
 
-    <div class="chips" data-filter-bar style="margin-bottom:24px">
-      <button class="chip on" data-f="all">All</button>
-      <button class="chip" data-f="math">Mathematics</button>
-      <button class="chip" data-f="cs">Computer Science</button>
-      <button class="chip" data-f="other">Other</button>
-      <button class="chip" data-f="taught">Taught</button>
+    <div class="cr-controls">
+      <input type="search" class="cr-search" data-cr-search placeholder="Search courses or resources…" aria-label="Search courses or resources">
+      <div class="chips" data-cr-areas>
+        <button class="chip on" data-a="all">All</button>
+        <button class="chip" data-a="math">Mathematics</button>
+        <button class="chip" data-a="cs">Computer Science</button>
+        <button class="chip" data-a="or">OR &amp; Games</button>
+        <button class="chip" data-a="other">Other</button>
+        <button class="chip" data-cr-res><i class="fa-solid fa-paperclip"></i> Has resources</button>
+      </div>
     </div>
 
-    <div class="grid-cards">
-      <!-- Mathematics -->
-      <div class="tile" data-tags="math"><i class="fa-solid fa-dice"></i><h4>Probability (PhD level)</h4><p>Mathematics</p></div>
-      <div class="tile" data-tags="math"><i class="fa-solid fa-circle-nodes"></i><h4>Graph Theory</h4><p>Mathematics</p></div>
-      <div class="tile" data-tags="math"><i class="fa-solid fa-shapes"></i><h4>Combinatorics</h4><p>Mathematics</p></div>
-      <div class="tile" data-tags="math"><i class="fa-solid fa-ruler"></i><h4>Measure Theory</h4><p>Mathematics</p></div>
-      <div class="tile" data-tags="math"><i class="fa-solid fa-wave-square"></i><h4>Functional Analysis</h4><p>Mathematics</p></div>
-      <div class="tile" data-tags="math"><i class="fa-solid fa-crown"></i><h4>Galois Theory</h4><p>Mathematics · listed as Algebra I</p></div>
-      <div class="tile" data-tags="math"><i class="fa-solid fa-water"></i><h4>Partial Differential Equations</h4><p>Mathematics</p></div>
-      <div class="tile" data-tags="math"><i class="fa-solid fa-calculator"></i><h4>Numerical Analysis</h4><p>Mathematics</p></div>
-      <div class="tile" data-tags="math"><i class="fa-solid fa-chart-line"></i><h4>Ordinary Differential Equations</h4><p>Mathematics</p></div>
-      <div class="tile" data-tags="math"><i class="fa-solid fa-circle-dot"></i><h4>General Topology</h4><p>Mathematics</p></div>
-      <div class="tile" data-tags="math"><i class="fa-solid fa-i"></i><h4>Complex Analysis</h4><p>Mathematics</p></div>
-      <div class="tile" data-tags="math"><i class="fa-solid fa-infinity"></i><h4>Real Analysis</h4><p>Mathematics</p></div>
-      <div class="tile" data-tags="math"><i class="fa-solid fa-table-cells"></i><h4>Linear Algebra &amp; Basic Algebra</h4><p>Mathematics</p></div>
-      <div class="tile" data-tags="math"><i class="fa-solid fa-cube"></i><h4>Multivariable Calculus · Calculus I</h4><p>Mathematics</p></div>
-      <div class="tile" data-tags="math"><i class="fa-solid fa-dice-five"></i><h4>Probability I</h4><p>Mathematics</p></div>
-      <!-- CS -->
-      <div class="tile" data-tags="cs"><i class="fa-solid fa-hourglass-half"></i><h4>Computational Complexity</h4><p>Computer Science</p></div>
-      <div class="tile" data-tags="cs"><i class="fa-solid fa-code-branch"></i><h4>Logic in CS</h4><p>Computer Science</p></div>
-      <div class="tile" data-tags="cs"><i class="fa-solid fa-chess-knight"></i><h4>Game Theory &amp; Mechanism Design</h4><p>Computer Science</p></div>
-      <div class="tile" data-tags="cs"><i class="fa-solid fa-key"></i><h4>Number Theory &amp; Cryptography</h4><p>Computer Science</p></div>
-      <div class="tile" data-tags="cs"><i class="fa-solid fa-sitemap"></i><h4>Discrete Structures</h4><p>Computer Science</p></div>
-      <div class="tile" data-tags="cs"><i class="fa-solid fa-database"></i><h4>Programming for Data Science</h4><p>Computer Science</p></div>
-      <div class="tile" data-tags="cs"><i class="fa-solid fa-terminal"></i><h4>Intro to Computer Programming</h4><p>Computer Science</p></div>
-      <!-- Other -->
-      <div class="tile" data-tags="other"><i class="fa-solid fa-chess-board"></i><h4>Advanced Combinatorial Game Theory</h4><p>Listed as Topics in IEOR</p></div>
-      <div class="tile" data-tags="other"><i class="fa-solid fa-scale-balanced"></i><h4>Economics</h4><p>Other</p></div>
-      <div class="tile" data-tags="other"><i class="fa-solid fa-atom"></i><h4>Classical &amp; Quantum Physics</h4><p>Other</p></div>
-      <!-- Taught -->
-      <div class="tile" data-tags="taught cs"><i class="fa-solid fa-chalkboard-user"></i><h4><span class="badge">TA</span>CS105 Discrete Structures</h4><p>Aug–Nov 2025</p></div>
-      <div class="tile" data-tags="taught cs"><i class="fa-solid fa-chalkboard-user"></i><h4><span class="badge">TA</span>CS228 Logic in CS</h4><p>Jun 2026 – Present</p></div>
-    </div>
+    <div id="courses"><p class="dim">Opening the archives…</p></div>
 
     <h2 class="section-title"><span class="glyph">✦</span>Tools</h2>
     <table class="course-table reveal">
@@ -72,5 +46,6 @@
 </main>
 <div id="site-footer"></div>
 <script src="assets/js/site.js?v=4"></script>
+<script src="assets/js/courses.js?v=1"></script>
 </body>
 </html>

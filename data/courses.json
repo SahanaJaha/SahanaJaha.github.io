@@ -1,0 +1,447 @@
+{
+  "semesters": [
+    {
+      "year": "2026-27",
+      "term": "Winter",
+      "current": true,
+      "courses": [
+        {
+          "code": "IE 708",
+          "name": "Markov Decision Processes",
+          "tag": "Additional Learning",
+          "credits": 6,
+          "area": "or"
+        }
+      ]
+    },
+    {
+      "year": "2026-27",
+      "term": "Autumn",
+      "current": false,
+      "courses": [
+        {
+          "code": "CS 721",
+          "name": "Introduction to Computational Complexity",
+          "tag": "STEM Elective",
+          "credits": 6,
+          "area": "cs"
+        },
+        {
+          "code": "EE 720",
+          "name": "An Introduction to Number Theory and Cryptography",
+          "tag": "STEM Elective",
+          "credits": 6,
+          "area": "cs"
+        },
+        {
+          "code": "IE 708",
+          "name": "Markov Decision Processes",
+          "tag": "Additional Learning",
+          "credits": 6,
+          "area": "or"
+        },
+        {
+          "code": "MA 503",
+          "name": "Functional Analysis",
+          "tag": "Core course",
+          "credits": 8,
+          "area": "math"
+        },
+        {
+          "code": "MA 5109",
+          "name": "Graph Theory",
+          "tag": "Additional Learning",
+          "credits": 6,
+          "area": "math"
+        },
+        {
+          "code": "MA 515",
+          "name": "Partial Differential Equations",
+          "tag": "Core course",
+          "credits": 8,
+          "area": "math"
+        },
+        {
+          "code": "MA 593",
+          "name": "Optional Project I",
+          "tag": "Department elective",
+          "credits": 4,
+          "area": "math"
+        },
+        {
+          "code": "MA 823",
+          "name": "Probability",
+          "tag": "Department elective",
+          "credits": 6,
+          "area": "math"
+        }
+      ]
+    },
+    {
+      "year": "2025-26",
+      "term": "Spring",
+      "current": false,
+      "courses": [
+        {
+          "code": "CS 228",
+          "name": "Logic for Computer Science",
+          "tag": "Minor",
+          "credits": 6,
+          "area": "cs"
+        },
+        {
+          "code": "CS 490",
+          "name": "R & D Project",
+          "tag": "Institute elective",
+          "credits": 6,
+          "area": "cs"
+        },
+        {
+          "code": "MA 408",
+          "name": "Measure Theory",
+          "tag": "Core course",
+          "credits": 8,
+          "area": "math"
+        },
+        {
+          "code": "MA 414",
+          "name": "Algebra I",
+          "tag": "Core course",
+          "credits": 8,
+          "area": "math"
+        },
+        {
+          "code": "MA 450",
+          "name": "Independent Study",
+          "tag": "Department elective",
+          "credits": 6,
+          "area": "math"
+        },
+        {
+          "code": "SI 416",
+          "name": "Optimization",
+          "tag": "Department elective",
+          "credits": 6,
+          "area": "math"
+        },
+        {
+          "code": "SI 424",
+          "name": "Statistical Inference I",
+          "tag": "Honors core",
+          "credits": 8,
+          "area": "math"
+        }
+      ]
+    },
+    {
+      "year": "2025-26",
+      "term": "Autumn",
+      "current": false,
+      "courses": [
+        {
+          "code": "CS 405",
+          "name": "Game Theory and Algorithmic Mechanism Design",
+          "tag": "Institute elective",
+          "credits": 6,
+          "area": "cs"
+        },
+        {
+          "code": "HS 449",
+          "name": "Capitalism: Theories, Histories, Varieties",
+          "tag": "Additional Learning",
+          "credits": 6,
+          "area": "other"
+        },
+        {
+          "code": "IE 802",
+          "name": "Topics in Industrial Engineering and Operations Research",
+          "tag": "Institute elective",
+          "credits": 6,
+          "area": "or"
+        },
+        {
+          "code": "MA 417",
+          "name": "Ordinary Differential Equations",
+          "tag": "Core course",
+          "credits": 8,
+          "area": "math"
+        },
+        {
+          "code": "MA 5001",
+          "name": "Mathematics of Deep Learning Architectures",
+          "tag": "Department elective",
+          "credits": 6,
+          "area": "math"
+        },
+        {
+          "code": "SI 419",
+          "name": "Combinatorics",
+          "tag": "Core course",
+          "credits": 8,
+          "area": "math"
+        },
+        {
+          "code": "SI 507",
+          "name": "Numerical Analysis",
+          "tag": "Core course",
+          "credits": 8,
+          "area": "math"
+        }
+      ]
+    },
+    {
+      "year": "2024-25",
+      "term": "Spring",
+      "current": false,
+      "courses": [
+        {
+          "code": "CS 207",
+          "name": "Discrete Structures",
+          "tag": "Minor",
+          "credits": 6,
+          "area": "cs"
+        },
+        {
+          "code": "DE 328",
+          "name": "Board Game Design",
+          "tag": "HASMED Elective",
+          "credits": 6,
+          "area": "other"
+        },
+        {
+          "code": "ES 250",
+          "name": "Environmental Studies: Science and Engineering",
+          "tag": "Core course",
+          "credits": 3,
+          "area": "other"
+        },
+        {
+          "code": "HS 250",
+          "name": "Environmental Studies",
+          "tag": "Core course",
+          "credits": 3,
+          "area": "other"
+        },
+        {
+          "code": "IE 619",
+          "name": "Combinatorial Game Theory",
+          "tag": "Institute elective",
+          "credits": 6,
+          "area": "or"
+        },
+        {
+          "code": "MA 406",
+          "name": "General Topology",
+          "tag": "Core course",
+          "credits": 8,
+          "area": "math"
+        },
+        {
+          "code": "MA 410",
+          "name": "Multivariable Calculus",
+          "tag": "Core course",
+          "credits": 6,
+          "area": "math"
+        },
+        {
+          "code": "MA 412",
+          "name": "Complex Analysis",
+          "tag": "Core course",
+          "credits": 8,
+          "area": "math"
+        },
+        {
+          "code": "MA 5110",
+          "name": "Non-commutative Algebra",
+          "tag": "Honors core",
+          "credits": 6,
+          "area": "math"
+        }
+      ]
+    },
+    {
+      "year": "2024-25",
+      "term": "Autumn",
+      "current": false,
+      "courses": [
+        {
+          "code": "DS 203",
+          "name": "Programming for Data Science",
+          "tag": "Minor",
+          "credits": 6,
+          "area": "cs"
+        },
+        {
+          "code": "EC 101",
+          "name": "Economics",
+          "tag": "Core course",
+          "credits": 6,
+          "area": "other"
+        },
+        {
+          "code": "MA 401",
+          "name": "Linear Algebra",
+          "tag": "Core course",
+          "credits": 8,
+          "area": "math"
+        },
+        {
+          "code": "MA 403",
+          "name": "Real Analysis",
+          "tag": "Core course",
+          "credits": 8,
+          "area": "math"
+        },
+        {
+          "code": "MA 419",
+          "name": "Basic Algebra",
+          "tag": "Core course",
+          "credits": 8,
+          "area": "math"
+        },
+        {
+          "code": "SI 427",
+          "name": "Probability I",
+          "tag": "Core course",
+          "credits": 8,
+          "area": "math"
+        }
+      ]
+    },
+    {
+      "year": "2023-24",
+      "term": "Spring",
+      "current": false,
+      "courses": [
+        {
+          "code": "CS 101",
+          "name": "Computer Programming and Utilization",
+          "tag": "Core course",
+          "credits": 6,
+          "area": "cs"
+        },
+        {
+          "code": "HS 110",
+          "name": "Introduction to Psychology",
+          "tag": "Core course",
+          "credits": 4,
+          "area": "other"
+        },
+        {
+          "code": "HS 112",
+          "name": "Introduction to the Arts",
+          "tag": "Core course",
+          "credits": 4,
+          "area": "other"
+        },
+        {
+          "code": "MA 110",
+          "name": "Linear Algebra and Differential Equations",
+          "tag": "Core course",
+          "credits": 8,
+          "area": "math"
+        },
+        {
+          "code": "NOCS02",
+          "name": "NCC/NSS/NSO",
+          "tag": "Core course",
+          "credits": 0,
+          "area": "other"
+        },
+        {
+          "code": "PH 110",
+          "name": "Introduction to Classical and Quantum Physics",
+          "tag": "Core course",
+          "credits": 8,
+          "area": "other"
+        },
+        {
+          "code": "PH 117",
+          "name": "Physics Lab",
+          "tag": "Core course",
+          "credits": 3,
+          "area": "other"
+        },
+        {
+          "code": "TA 101",
+          "name": "Teaching Assistant Skill Enhancement & Training (TASET)",
+          "tag": "Core course",
+          "credits": 0,
+          "area": "other"
+        }
+      ]
+    },
+    {
+      "year": "2023-24",
+      "term": "Autumn",
+      "current": false,
+      "courses": [
+        {
+          "code": "CH 117",
+          "name": "Chemistry Lab",
+          "tag": "Core course",
+          "credits": 3,
+          "area": "other"
+        },
+        {
+          "code": "GC 101",
+          "name": "Gender in the Workplace",
+          "tag": "Core course",
+          "credits": 0,
+          "area": "other"
+        },
+        {
+          "code": "MA 105",
+          "name": "Calculus",
+          "tag": "Core course",
+          "credits": 8,
+          "area": "math"
+        },
+        {
+          "code": "MA 113",
+          "name": "Mathematics and Its History",
+          "tag": "Core course",
+          "credits": 6,
+          "area": "math"
+        },
+        {
+          "code": "MA 114",
+          "name": "An Introduction to Mathematical Concepts",
+          "tag": "Core course",
+          "credits": 6,
+          "area": "math"
+        },
+        {
+          "code": "MS 101",
+          "name": "Makerspace",
+          "tag": "Core course",
+          "credits": 8,
+          "area": "other"
+        },
+        {
+          "code": "NOCS01",
+          "name": "NCC/NSS/NSO",
+          "tag": "Core course",
+          "credits": 0,
+          "area": "other"
+        }
+      ]
+    }
+  ],
+  "taught": [
+    {
+      "code": "CS 105",
+      "name": "Discrete Structures",
+      "role": "Teaching Assistant",
+      "when": "Aug–Nov 2025",
+      "folder": "TA-CS105"
+    },
+    {
+      "code": "CS 228",
+      "name": "Logic for Computer Science",
+      "role": "Teaching Assistant",
+      "when": "Jun 2026 – present",
+      "folder": "TA-CS228"
+    }
+  ]
+}
