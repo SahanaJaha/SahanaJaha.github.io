@@ -48,7 +48,7 @@
           <span class="pc-disc"><span class="pc-disc-label"></span></span>
         </button>
         <div class="pc-song">
-          <span class="pc-song-kicker">♪ this poem's plus-one</span>
+          <span class="pc-song-kicker">♪ ghost in the speakers</span>
           <span class="pc-song-title">${esc(s.title)}</span>
           ${s.artist ? `<span class="pc-song-artist">${esc(s.artist)}</span>` : ""}
           ${id
