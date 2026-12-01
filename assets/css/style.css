@@ -439,3 +439,29 @@ button.chip.on { background: var(--crimson); color: #fff; border-color: var(--cr
   .pc-verse p, .pc-prose p { font-size: 1.12rem; }
   .pc-prose p { text-align: left; }
 }
+
+/* ---------- home sidebar: mini record ---------- */
+.mini-spin { margin: 22px auto 0; max-width: 260px; text-align: left; padding: 14px; border-radius: 14px;
+  background: linear-gradient(160deg, rgba(39, 10, 22, .9), rgba(9, 2, 5, .9)); border: 1px solid var(--line); }
+.mini-kicker { font-family: var(--mono); font-size: .66rem; letter-spacing: .16em; text-transform: uppercase; color: var(--ember); margin-bottom: 10px; }
+.mini-row { display: flex; gap: 12px; align-items: center; }
+.mini-disc { all: unset; cursor: pointer; position: relative; flex-shrink: 0; width: 62px; height: 62px; border-radius: 50%;
+  background:
+    conic-gradient(from 25deg, rgba(255,255,255,.22), transparent 10%, transparent 40%, rgba(255,255,255,.16) 50%, transparent 60%, transparent 90%, rgba(255,255,255,.22)),
+    repeating-radial-gradient(circle, #2e2328 0 1.5px, #45363d 1.5px 3px);
+  box-shadow: 0 0 0 2px #7a5f6a, 0 0 18px rgba(255, 61, 100, .3);
+  animation: spin 3.5s linear infinite; animation-play-state: paused; }
+.mini-disc:hover, .mini-disc.playing { animation-play-state: running; }
+.mini-disc:focus-visible { outline: 2px solid var(--glow); outline-offset: 3px; }
+.mini-label { position: absolute; inset: 30%; width: 40%; height: 40%; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--crimson); }
+.mini-label.cover-blank { display: grid; place-items: center; background: var(--crimson); color: #ffd5dc; font-size: .6rem; }
+.mini-hole { position: absolute; left: 50%; top: 50%; width: 5px; height: 5px; margin: -2.5px; border-radius: 50%; background: var(--void); }
+@media (prefers-reduced-motion: reduce) { .mini-disc { animation: none; } }
+.mini-text { min-width: 0; }
+.mini-title { font-family: var(--serif); font-size: 1.15rem; font-weight: 600; line-height: 1.15; color: var(--text); }
+.mini-artist { color: var(--text-soft); font-size: .82rem; }
+.mini-when { color: var(--text-dim); font-size: .74rem; font-family: var(--mono); margin-top: 2px; }
+.mini-haunt { display: block; margin-top: 10px; font-size: .8rem; color: var(--text-soft); }
+.mini-haunt em { color: var(--ember); }
+.mini-embed iframe { margin-top: 10px; border-radius: 10px; display: block; }
+.mini-more { display: block; margin-top: 10px; font-size: .8rem; }

@@ -8,6 +8,7 @@ const NAV = [
   ["courses.html", "Courses"],
   ["poetry.html", "Poetry"],
   ["thoughts.html", "Thoughts"],
+  ["listening.html", "Listening"],
   ["automata.html", "✦ Play", "play"],
   ["contact.html", "Contact"],
 ];
