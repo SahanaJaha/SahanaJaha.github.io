@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="assets/css/style.css?v=8">
+  <link rel="stylesheet" href="assets/css/style.css?v=9">
 </head>
 <body>
 <div id="site-header"></div>
@@ -17,24 +17,18 @@
     <header class="page-head">
       <div class="kicker">Courses</div>
       <h1>The syllabus so far</h1>
-      <p class="lede">Everything I've taken at IIT Bombay, semester by semester, with my study guides, assignments and notes
-        pinned to the courses they belong to. Open a course to see what's inside.</p>
-      <p class="pc-count" data-cr-stats></p>
+      <p class="lede">Coursework at IIT Bombay, plus the courses I've taught. Filter by area. A <i class="fa-solid fa-paperclip"></i> means I've pinned notes or guides to it.</p>
     </header>
 
-    <div class="cr-controls">
-      <input type="search" class="cr-search" data-cr-search placeholder="Search courses or resources…" aria-label="Search courses or resources">
-      <div class="chips" data-cr-areas>
-        <button class="chip on" data-a="all">All</button>
-        <button class="chip" data-a="math">Mathematics</button>
-        <button class="chip" data-a="cs">Computer Science</button>
-        <button class="chip" data-a="or">OR &amp; Games</button>
-        <button class="chip" data-a="other">Other</button>
-        <button class="chip" data-cr-res><i class="fa-solid fa-paperclip"></i> Has resources</button>
-      </div>
+    <div class="chips" data-filter-courses style="margin-bottom:24px">
+      <button class="chip on" data-f="all">All</button>
+      <button class="chip" data-f="math">Mathematics</button>
+      <button class="chip" data-f="cs">Computer Science</button>
+      <button class="chip" data-f="other">Other</button>
+      <button class="chip" data-f="taught">Taught</button>
     </div>
 
-    <div id="courses"><p class="dim">Opening the archives…</p></div>
+    <div id="courses" class="grid-cards"><p class="dim">Opening the archives…</p></div>
 
     <h2 class="section-title"><span class="glyph">✦</span>Tools</h2>
     <table class="course-table reveal">
@@ -46,6 +40,6 @@
 </main>
 <div id="site-footer"></div>
 <script src="assets/js/site.js?v=4"></script>
-<script src="assets/js/courses.js?v=1"></script>
+<script src="assets/js/courses.js?v=2"></script>
 </body>
 </html>
