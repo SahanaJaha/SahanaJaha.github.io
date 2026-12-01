@@ -14,9 +14,9 @@
 
   let tiles = [], res = {}, filter = "all";
 
-  function list(folder) {
+  function list(folder, t) {
     return `<ul class="tile-res">${(res[folder] || []).map(r =>
-      `<li><i class="fa-solid ${ICON[r.kind] || "fa-file-lines"}"></i><a href="${esc(r.url || encodeURI(r.file))}" target="_blank" rel="noopener">${esc(r.title)}</a>${r.tag ? `<span>${esc(r.tag)}</span>` : ""}</li>`).join("")}</ul>`;
+      `<li><i class="fa-solid ${ICON[r.kind] || "fa-file-lines"}"></i><a href="${esc(r.url || (r.kind === "pdf" ? `viewer.html?file=${encodeURIComponent(r.file)}&title=${encodeURIComponent(r.title)}&course=${encodeURIComponent(t.code + " · " + t.name)}` : encodeURI(r.file)))}" target="_blank" rel="noopener">${esc(r.title)}</a>${r.tag ? `<span>${esc(r.tag)}</span>` : ""}</li>`).join("")}</ul>`;
   }
 
   function render() {
@@ -27,7 +27,7 @@
           ${n ? `<span class="tile-clip" title="${n} file${n === 1 ? "" : "s"}"><i class="fa-solid fa-paperclip"></i> ${n}</span>` : ""}
           <h4>${t.taught ? `<span class="badge">TA</span>` : ""}${esc(t.name)}</h4>
           <p>${esc(t.code)} · ${esc(t.sub)}</p>
-          ${n ? list(t.folder) : ""}
+          ${n ? list(t.folder, t) : ""}
         </div>`;
     }).join("");
   }

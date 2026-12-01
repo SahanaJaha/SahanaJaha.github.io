@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reader · Sahana Jahagirdar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=10">
+</head>
+<body>
+<div id="site-header"></div>
+<main>
+  <div class="container viewer-wrap">
+    <div class="viewer-bar">
+      <a class="viewer-back" href="courses.html"><i class="fa-solid fa-arrow-left"></i> <span>Courses</span></a>
+      <div class="viewer-title"><div class="kicker" data-v-course></div><h1 data-v-title>Opening…</h1></div>
+      <div class="viewer-tools">
+        <span class="viewer-pages" data-v-pages></span>
+        <button class="btn ghost" data-v-zoom="-1" aria-label="Zoom out"><i class="fa-solid fa-magnifying-glass-minus"></i></button>
+        <button class="btn ghost" data-v-zoom="1" aria-label="Zoom in"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+        <a class="btn" data-v-download download><i class="fa-solid fa-download"></i><span>Download</span></a>
+      </div>
+    </div>
+    <div class="viewer-pages-list" data-v-doc></div>
+  </div>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/site.js?v=4"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="assets/js/viewer.js?v=1"></script>
+</body>
+</html>
