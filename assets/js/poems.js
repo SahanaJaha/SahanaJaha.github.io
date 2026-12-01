@@ -38,15 +38,17 @@
     const id = trackId(s.spotify);
     return `
       <div class="pc-record" data-track="${id || ""}">
-        <button class="pc-sleeve" aria-label="Play ${esc(s.title)} by ${esc(s.artist)}" ${id ? "" : "tabindex='-1'"}>
+        <button class="pc-sleeve" aria-label="Spin the record: ${esc(s.title)}${s.artist ? " by " + esc(s.artist) : ""}">
           <img src="${img(p.code, 1)}" alt="" loading="lazy">
           <span class="pc-disc"><span class="pc-disc-label"></span></span>
         </button>
         <div class="pc-song">
           <span class="pc-song-kicker">♪ the song on this post</span>
           <span class="pc-song-title">${esc(s.title)}</span>
-          <span class="pc-song-artist">${esc(s.artist)}</span>
-          ${id ? `<button class="pc-play"><i class="fa-solid fa-play"></i> play</button>` : ""}
+          ${s.artist ? `<span class="pc-song-artist">${esc(s.artist)}</span>` : ""}
+          ${id
+            ? `<button class="pc-play"><i class="fa-solid fa-play"></i> play</button>`
+            : `<a class="pc-play" href="https://open.spotify.com/search/${encodeURIComponent([s.title, s.artist].filter(Boolean).join(" "))}" target="_blank" rel="noopener"><i class="fa-brands fa-spotify"></i> find on Spotify</a>`}
         </div>
         <div class="pc-embed"></div>
       </div>`;
@@ -63,7 +65,7 @@
             <span class="pc-meta">
               <time datetime="${p.posted}">${fmtDate(p.posted)} · ${fmtTime(p.posted)}</time>
               <span class="pc-form">${p.form}</span>
-              ${p.song ? `<span class="pc-hasSong"><i class="fa-solid fa-music"></i> ${esc(p.song.title)}</span>` : ""}
+              ${p.song ? `<span class="pc-hasSong"><i class="fa-solid fa-music"></i> ${esc(p.song.title)}${p.song.artist ? " · " + esc(p.song.artist) : ""}</span>` : ""}
             </span>
             <span class="pc-first">${esc(first)}…</span>
           </span>
@@ -132,6 +134,7 @@
       if (isOpen) history.replaceState(null, "", "#poem-" + art.id.slice(5));
       return;
     }
+    if (e.target.closest("a.pc-play")) { e.target.closest(".pc-record").classList.add("spinning"); return; }
     if (e.target.closest(".pc-sleeve, .pc-play")) return playSong(e.target.closest(".pc-record"));
     if (e.target.closest(".pc-toggle")) {
       const flipped = art.classList.toggle("flipped");
