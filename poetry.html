@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="assets/css/style.css?v=3">
+  <link rel="stylesheet" href="assets/css/style.css?v=4">
 </head>
 <body>
 <div id="site-header"></div>
@@ -17,31 +17,27 @@
     <header class="page-head">
       <div class="kicker">Poetry Blog</div>
       <h1>Verses after midnight</h1>
-      <p class="lede">Poems, mostly written when I should be proving lemmas. Click a poem to open it.</p>
+      <p class="lede">Poems first posted on Instagram as
+        <a href="https://www.instagram.com/depression_and_romance/" target="_blank" rel="noopener">@depression_and_romance</a>,
+        each dated to the minute it went up. Open one to read it, flip it to see the original post, or let a random one find you.</p>
+      <p class="pc-count" data-poem-count></p>
     </header>
 
-    <div class="draft-note"><i class="fa-solid fa-feather-pointed"></i> The poems below are placeholders showing the layout. Send me your poems and I'll swap them in.</div>
-
-    <!-- Soundtrack: in Spotify, Share → Copy Song Link, then paste it into data-track="…" on the poem. -->
-    <div class="post-list">
-      <article class="card post reveal" data-track="">
-        <div class="meta"><span class="when">Placeholder</span><span>#night #proof</span></div>
-        <h3>Reset Word</h3>
-        <p class="excerpt">Somewhere a sequence of letters exists…</p>
-        <div class="full poem">Somewhere a sequence of letters exists
-that brings every wandering state home;
-I spell it slowly, into the dark,
-and wait to see which ones still roam.</div>
-      </article>
-
-      <article class="card post reveal" data-track="">
-        <div class="meta"><span class="when">Placeholder</span><span>#candlelight</span></div>
-        <h3>Your Poem Title</h3>
-        <p class="excerpt">The first line becomes the excerpt…</p>
-        <div class="full poem">The first line becomes the excerpt,
-and the rest unfolds when someone clicks.</div>
-      </article>
+    <div class="pc-controls">
+      <div class="chips" data-poem-forms>
+        <button class="chip on" data-f="all">All</button>
+        <button class="chip" data-f="verse">Verse</button>
+        <button class="chip" data-f="prose">Prose</button>
+      </div>
+      <div class="pc-controls-right">
+        <button class="btn ghost" data-poem-order><i class="fa-solid fa-arrow-down-wide-short"></i>Newest first</button>
+        <button class="btn" data-poem-random><i class="fa-solid fa-dice"></i>Random poem</button>
+      </div>
     </div>
+
+    <p class="pc-note"><i class="fa-solid fa-heart-crack"></i> Some of these poems touch on self-harm, grief and death.</p>
+
+    <div id="poems" class="pc-list"><p class="dim">Lighting the candles…</p></div>
 
     <h2 class="section-title"><span class="glyph">✦</span>Laurels</h2>
     <ul class="timeline reveal">
@@ -52,6 +48,7 @@ and the rest unfolds when someone clicks.</div>
   </div>
 </main>
 <div id="site-footer"></div>
-<script src="assets/js/site.js?v=3"></script>
+<script src="assets/js/site.js?v=4"></script>
+<script src="assets/js/poems.js?v=4"></script>
 </body>
 </html>

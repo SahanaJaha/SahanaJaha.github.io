@@ -338,3 +338,87 @@ button.chip.on { background: var(--crimson); color: #fff; border-color: var(--cr
 .soundtrack iframe { border-radius: 12px; display: block; }
 .post .meta .has-track { color: var(--ember); }
 .post:not(.open) .soundtrack { display: none; }
+
+/* ---------- poetry page ---------- */
+.pc-count { font-family: var(--mono); font-size: .8rem; color: var(--ember); letter-spacing: .06em; }
+.pc-controls { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+.pc-controls-right { display: flex; gap: 8px; flex-wrap: wrap; }
+.pc-note { color: var(--text-dim); font-size: .85rem; font-style: italic; margin-bottom: 8px; }
+.dim { color: var(--text-dim); }
+
+.pc-year { display: flex; align-items: center; gap: 16px; margin: 40px 0 16px; font-size: 3rem; font-weight: 500; color: var(--crimson);
+  font-variant-numeric: oldstyle-nums; }
+.pc-year::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--crimson), transparent); }
+
+.pc { border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: 14px; overflow: hidden;
+  background: linear-gradient(160deg, rgba(39, 10, 22, .92), rgba(18, 4, 8, .92)); transition: border-color .25s, box-shadow .25s; }
+.pc:hover, .pc.open { border-color: rgba(146, 34, 53, .8); box-shadow: 0 12px 40px -20px rgba(146, 34, 53, .8); }
+.pc-head { all: unset; box-sizing: border-box; cursor: pointer; display: flex; gap: 18px; align-items: center; width: 100%; padding: 16px 20px; }
+.pc-head:focus-visible { outline: 2px solid var(--glow); outline-offset: -2px; }
+.pc-thumb { width: 84px; height: 84px; flex-shrink: 0; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); position: relative; }
+.pc-thumb::after { content: ""; position: absolute; inset: 0; background: linear-gradient(160deg, rgba(146,34,53,.35), rgba(9,2,5,.55)); mix-blend-mode: multiply; transition: opacity .3s; }
+.pc-thumb img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.6); transition: transform .5s; filter: saturate(.75) contrast(1.05); }
+.pc:hover .pc-thumb img { transform: scale(1.75); }
+.pc:hover .pc-thumb::after { opacity: .4; }
+.pc-headtext { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.pc-title { font-family: var(--serif); font-size: 1.55rem; font-weight: 600; line-height: 1.2; color: var(--text); }
+.pc-untitled { font-size: .9rem; color: var(--text-dim); font-weight: 400; }
+.pc-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: .8rem; color: var(--text-dim); margin: 4px 0; }
+.pc-meta time { font-family: var(--mono); color: var(--ember); }
+.pc-form { text-transform: uppercase; letter-spacing: .12em; font-size: .68rem; border: 1px solid var(--line); border-radius: 5px; padding: 0 6px; }
+.pc-hasSong { color: var(--text-soft); }
+.pc-first { font-family: var(--serif); font-style: italic; color: var(--text-soft); font-size: 1.05rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pc-chev { color: var(--crimson); transition: transform .3s; }
+.pc.open .pc-chev { transform: rotate(180deg); }
+.pc.open .pc-first { visibility: hidden; height: 0; }
+
+.pc-open { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s ease; }
+.pc.open .pc-open { grid-template-rows: 1fr; }
+.pc-inner { overflow: hidden; min-height: 0; padding: 0 20px; }
+.pc.open .pc-inner { padding-bottom: 20px; }
+.pc-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+
+.pc-face { animation: pcIn .5s ease; }
+@keyframes pcIn { from { opacity: 0; transform: rotateY(-8deg) translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .pc-face { animation: none; } .pc-open { transition: none; } }
+
+.pc-text { max-width: 680px; margin: 4px auto 0; padding-top: 6px; border-top: 1px dashed rgba(146, 34, 53, .35); }
+.pc-epigraph { margin: 18px 0; padding: 4px 0 4px 16px; border-left: 2px solid var(--crimson); font-family: var(--serif); font-style: italic; font-size: 1.1rem; color: var(--text-soft); }
+.pc-verse p, .pc-prose p { font-family: var(--serif); font-size: 1.24rem; line-height: 1.75; color: var(--text); margin: 0 0 1.1em; }
+.pc-verse p { white-space: pre-line; }
+.pc-verse.center { text-align: center; }
+.pc-prose p { text-align: justify; hyphens: auto; }
+.pc-sign { text-align: right; font-family: var(--serif); font-style: italic; color: var(--ember); margin-top: 6px; }
+
+.pc-original { padding-top: 10px; }
+.pc-slides { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
+.pc-slides img { width: min(100%, 520px); flex-shrink: 0; scroll-snap-align: center; border-radius: 10px; border: 1px solid var(--line); margin: 0 auto; }
+
+/* the song: record + sleeve (sleeve art = the poem's own image) */
+.pc-record { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; align-items: center; margin: 18px 0 8px; padding: 14px; border-radius: 12px;
+  background: rgba(9, 2, 5, .55); border: 1px solid var(--line); }
+.pc-sleeve { all: unset; position: relative; width: 92px; height: 92px; cursor: pointer; margin-right: 40px; }
+.pc-sleeve img { position: relative; z-index: 2; width: 92px; height: 92px; object-fit: cover; border-radius: 4px; box-shadow: 4px 4px 14px rgba(0,0,0,.6); filter: saturate(.8); }
+.pc-disc { position: absolute; z-index: 1; top: 4px; left: 4px; width: 84px; height: 84px; border-radius: 50%;
+  background: repeating-radial-gradient(circle, #120408 0 2px, #1d0910 2px 4px); box-shadow: 0 0 0 1px #2a0b14;
+  transition: transform .6s cubic-bezier(.3,.8,.3,1); display: grid; place-items: center; }
+.pc-disc-label { width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(circle, var(--void) 0 3px, var(--crimson) 4px); }
+.pc.open .pc-disc { transform: translateX(44px); }
+.pc-record.spinning .pc-disc { transform: translateX(44px); animation: discSpin 2.2s linear infinite; }
+@keyframes discSpin { from { transform: translateX(44px) rotate(0); } to { transform: translateX(44px) rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .pc-record.spinning .pc-disc { animation: none; } }
+.pc-song { display: flex; flex-direction: column; min-width: 0; }
+.pc-song-kicker { font-family: var(--mono); font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ember); }
+.pc-song-title { font-family: var(--serif); font-size: 1.35rem; font-weight: 600; }
+.pc-song-artist { color: var(--text-soft); font-size: .9rem; }
+.pc-play { all: unset; cursor: pointer; margin-top: 6px; font-size: .85rem; color: var(--glow); }
+.pc-play:hover { text-decoration: underline; }
+.pc-embed { grid-column: 1 / -1; }
+.pc-embed iframe { border-radius: 10px; display: block; margin-top: 6px; }
+@media (max-width: 560px) {
+  .pc-head { gap: 12px; padding: 14px; }
+  .pc-thumb { width: 60px; height: 60px; }
+  .pc-title { font-size: 1.3rem; }
+  .pc-verse p, .pc-prose p { font-size: 1.12rem; }
+  .pc-prose p { text-align: left; }
+}
