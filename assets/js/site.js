@@ -130,12 +130,34 @@ function rotator() {
   step();
 }
 
-/* Collapsible posts: click a card to expand it. */
+/* Spotify track id from a share link (open.spotify.com/track/<id>?si=…) or a bare id. */
+function spotifyTrackId(s) {
+  const m = String(s || "").trim().match(/track[/:]([A-Za-z0-9]{22})|^([A-Za-z0-9]{22})$/);
+  return m ? m[1] || m[2] : null;
+}
+
+/* Collapsible posts: click a card to expand it.
+   A post with data-track="<Spotify song link>" gets a soundtrack player when opened. */
 function posts() {
   document.querySelectorAll(".post").forEach(p => {
     p.setAttribute("tabindex", "0");
-    const toggle = () => p.classList.toggle("open");
-    p.addEventListener("click", e => { if (!e.target.closest("a")) toggle(); });
+    const trackId = spotifyTrackId(p.dataset.track);
+    if (trackId) {
+      const meta = p.querySelector(".meta");
+      if (meta) meta.insertAdjacentHTML("beforeend", `<span class="has-track"><i class="fa-solid fa-music"></i> soundtrack</span>`);
+    }
+    const addPlayer = () => {
+      if (!trackId || p.querySelector(".soundtrack")) return;
+      const full = p.querySelector(".full");
+      const box = document.createElement("div");
+      box.className = "soundtrack";
+      box.innerHTML = `<div class="st-label"><i class="fa-brands fa-spotify"></i>Soundtrack</div>
+        <iframe title="Soundtrack for ${p.querySelector("h3")?.textContent || "this poem"}" src="https://open.spotify.com/embed/track/${trackId}?theme=0"
+          width="100%" height="80" frameborder="0" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>`;
+      full.after(box);
+    };
+    const toggle = () => { if (p.classList.toggle("open")) addPlayer(); };
+    p.addEventListener("click", e => { if (!e.target.closest("a, .soundtrack")) toggle(); });
     p.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
   });
 }

@@ -271,3 +271,70 @@ button.chip.on { background: var(--crimson); color: #fff; border-color: var(--cr
   font-size: .85rem; text-align: center; padding: 26px 20px;
 }
 .site-footer .quote { font-family: var(--serif); font-style: italic; font-size: 1.05rem; color: var(--text-soft); margin-bottom: 6px; }
+
+/* ---------- Now Spinning (Spotify) ---------- */
+.spin-card { padding: 26px; }
+.spin-hero { display: flex; gap: 30px; align-items: center; }
+@media (max-width: 600px) { .spin-hero { flex-direction: column; text-align: center; } .spin-actions { justify-content: center; } }
+.vinyl {
+  position: relative; flex-shrink: 0; width: 170px; height: 170px; border-radius: 50%; border: 0; padding: 0; cursor: pointer;
+  background:
+    radial-gradient(circle, transparent 30%, rgba(255,255,255,.04) 31%, transparent 32%, transparent 40%, rgba(255,255,255,.05) 41%, transparent 42%,
+      transparent 52%, rgba(255,255,255,.04) 53%, transparent 54%, transparent 63%, rgba(255,255,255,.05) 64%, transparent 65%),
+    conic-gradient(from 30deg, #0c0306, #22070f 12%, #0c0306 25%, #1a050b 40%, #0c0306 55%, #22070f 70%, #0c0306);
+  box-shadow: 0 0 0 2px #1a0710, 0 18px 50px -18px rgba(146, 34, 53, .9);
+  animation: spin 3.5s linear infinite; animation-play-state: paused;
+}
+.vinyl:hover, .vinyl.playing { animation-play-state: running; }
+.vinyl:disabled { cursor: default; }
+.vinyl .grooves { position: absolute; inset: 0; border-radius: 50%;
+  background: linear-gradient(130deg, transparent 40%, rgba(255, 120, 150, .12) 50%, transparent 60%); }
+.vinyl .label { position: absolute; inset: 31%; width: 38%; height: 38%; border-radius: 50%; object-fit: cover; border: 2px solid var(--crimson); }
+.vinyl .label.cover-blank { display: grid; place-items: center; background: var(--crimson); color: #ffd5dc; font-size: 1.2rem; }
+.vinyl .spindle { position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px; border-radius: 50%; background: var(--void); }
+@media (prefers-reduced-motion: reduce) { .vinyl { animation: none; } }
+.spin-info .kicker { font-family: var(--mono); font-size: .75rem; letter-spacing: .16em; text-transform: uppercase; color: var(--ember); }
+.spin-title { font-size: 2rem; margin: 4px 0 2px; }
+.spin-artist { color: var(--text-soft); margin-bottom: 8px; }
+.spin-count { color: var(--text-dim); font-size: .9rem; margin-bottom: 14px; }
+.spin-count b { color: var(--glow); font-size: 1.1rem; }
+.spin-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.spin-embed iframe { margin-top: 18px; border-radius: 12px; display: block; }
+
+.spin-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 18px; }
+@media (max-width: 760px) { .spin-grid { grid-template-columns: 1fr; } }
+.spin-grid .card { margin-bottom: 0; }
+.spin-grid h4 { font-size: 1.3rem; margin-bottom: 12px; }
+.spin-top ol { list-style: none; margin: 0; padding: 0; }
+.spin-top li { display: flex; align-items: center; gap: 12px; padding: 7px 0; border-bottom: 1px solid rgba(146,34,53,.15); color: var(--text); }
+.spin-top li:last-child { border-bottom: 0; }
+.spin-top .rank { font-family: var(--mono); color: var(--ember); width: 14px; }
+.spin-top .mini { width: 38px; height: 38px; border-radius: 6px; object-fit: cover; flex-shrink: 0; }
+.cover-blank.mini { display: grid; place-items: center; background: var(--mauve); color: var(--text-dim); font-size: .8rem; }
+.spin-top .tt { display: flex; flex-direction: column; min-width: 0; }
+.spin-top .tt b { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.spin-top .tt b a { color: var(--text); }
+.spin-top .tt small { color: var(--text-dim); }
+
+.spin-hours svg { width: 100%; height: auto; display: block; }
+.spin-hours .bar { fill: var(--mauve); transform-origin: bottom; transform-box: fill-box;
+  animation: grow .7s cubic-bezier(.3,.7,.3,1) backwards; animation-delay: calc(var(--i) * 25ms); }
+.spin-hours .bar.witch { fill: var(--crimson); }
+.spin-hours .bar.peak { fill: var(--glow); filter: drop-shadow(0 0 6px var(--glow)); }
+.spin-hours .bar.now { stroke: #fff; stroke-width: 1.2; }
+.spin-hours .bar:hover { fill: #ff8fa3; }
+.spin-hours text { fill: var(--text-dim); font-family: var(--mono); font-size: 10px; }
+.spin-hours .witch-band { fill: rgba(146, 34, 53, .12); stroke: rgba(146, 34, 53, .35); stroke-dasharray: 3 4; }
+.spin-hours .witch-label { fill: var(--ember); font-style: italic; }
+@keyframes grow { from { transform: scaleY(0); } }
+@media (prefers-reduced-motion: reduce) { .spin-hours .bar { animation: none; } }
+.spin-stats { display: flex; flex-wrap: wrap; gap: 6px 20px; color: var(--text-soft); font-size: .88rem; margin-top: 10px; }
+.spin-stats b { color: var(--glow); font-weight: 600; }
+.spin-updated { color: var(--text-dim); font-size: .8rem; margin-top: 12px; font-family: var(--mono); }
+
+/* ---------- poem soundtracks ---------- */
+.soundtrack { margin-top: 20px; padding-top: 14px; border-top: 1px dashed rgba(146, 34, 53, .4); font-family: var(--sans); }
+.soundtrack .st-label { font-family: var(--mono); font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--ember); margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+.soundtrack iframe { border-radius: 12px; display: block; }
+.post .meta .has-track { color: var(--ember); }
+.post:not(.open) .soundtrack { display: none; }
