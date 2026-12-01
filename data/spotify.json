@@ -8,11 +8,24 @@
     "album": "YUNGBLUD",
     "image": "https://i.scdn.co/image/ab67616d00001e026d5c4bcaa05b3e1f822324ac",
     "url": "https://open.spotify.com/track/61e6C5cn45yJLHlKdTZByy",
+    "ms": 116483,
+    "year": 2022,
     "plays": 2,
     "day": "2026-12-01",
     "isToday": true
   },
   "playsThatDay": 24,
+  "lastPlayed": {
+    "id": "6NmEbJz0hXsoe5mogu23it",
+    "name": "Seven Devils",
+    "artists": "Florence + The Machine",
+    "album": "Ceremonials (Original Deluxe Version)",
+    "image": "https://i.scdn.co/image/ab67616d00001e026a8c1075f751a78e0b7799c7",
+    "url": "https://open.spotify.com/track/6NmEbJz0hXsoe5mogu23it",
+    "ms": 303253,
+    "year": 2011,
+    "at": "2026-12-01T12:12:04+00:00"
+  },
   "topMonth": [
     {
       "id": "33Z21GrqIGKlxF7hrz9bLd",
@@ -20,7 +33,9 @@
       "artists": "YUNGBLUD",
       "album": "YUNGBLUD",
       "image": "https://i.scdn.co/image/ab67616d00001e02661c226e74eeed60652291c0",
-      "url": "https://open.spotify.com/track/33Z21GrqIGKlxF7hrz9bLd"
+      "url": "https://open.spotify.com/track/33Z21GrqIGKlxF7hrz9bLd",
+      "ms": 116483,
+      "year": 2022
     },
     {
       "id": "3PhzwF9SOkkMIoUSIxFtwo",
@@ -28,7 +43,9 @@
       "artists": "Jamie Miller",
       "album": "Broken Memories",
       "image": "https://i.scdn.co/image/ab67616d00001e02a3c9f6b1facdce4045f6ca8e",
-      "url": "https://open.spotify.com/track/3PhzwF9SOkkMIoUSIxFtwo"
+      "url": "https://open.spotify.com/track/3PhzwF9SOkkMIoUSIxFtwo",
+      "ms": 201306,
+      "year": 2022
     },
     {
       "id": "6LM4GLGYRAlTwNXzrxbgZP",
@@ -36,7 +53,9 @@
       "artists": "Dina Rebekka",
       "album": "Cloud Above My Head",
       "image": "https://i.scdn.co/image/ab67616d00001e021248508dd862d139a9ec6099",
-      "url": "https://open.spotify.com/track/6LM4GLGYRAlTwNXzrxbgZP"
+      "url": "https://open.spotify.com/track/6LM4GLGYRAlTwNXzrxbgZP",
+      "ms": 149058,
+      "year": 2022
     },
     {
       "id": "0G1RrHdBlblJD4Q6TsIr8c",
@@ -44,7 +63,9 @@
       "artists": "John Michael Howell",
       "album": "The Poet",
       "image": "https://i.scdn.co/image/ab67616d00001e029764f96dca17237be07d383b",
-      "url": "https://open.spotify.com/track/0G1RrHdBlblJD4Q6TsIr8c"
+      "url": "https://open.spotify.com/track/0G1RrHdBlblJD4Q6TsIr8c",
+      "ms": 129813,
+      "year": 2026
     },
     {
       "id": "7N3d1hsZZpmmnovfAtnVFU",
@@ -52,9 +73,453 @@
       "artists": "Noah Kahan",
       "album": "The Great Divide",
       "image": "https://i.scdn.co/image/ab67616d00001e02d879855b819250d3d00a1a38",
-      "url": "https://open.spotify.com/track/7N3d1hsZZpmmnovfAtnVFU"
+      "url": "https://open.spotify.com/track/7N3d1hsZZpmmnovfAtnVFU",
+      "ms": 262726,
+      "year": 2026
+    },
+    {
+      "id": "58VF5ob7qRB3yUzOYEAhyf",
+      "name": "Lost The Breakup",
+      "artists": "Maisie Peters",
+      "album": "The Good Witch",
+      "image": "https://i.scdn.co/image/ab67616d00001e02fcd0386560a73f3818649a95",
+      "url": "https://open.spotify.com/track/58VF5ob7qRB3yUzOYEAhyf",
+      "ms": 189413,
+      "year": 2023
+    },
+    {
+      "id": "194fPHgAEfs7cdw0wOKqnv",
+      "name": "Chemical Light",
+      "artists": "Josie Edwards",
+      "album": "Chemical Light",
+      "image": "https://i.scdn.co/image/ab67616d00001e02815e5c079d7641d60b51825d",
+      "url": "https://open.spotify.com/track/194fPHgAEfs7cdw0wOKqnv",
+      "ms": 226041,
+      "year": 2026
+    },
+    {
+      "id": "3fGW43fnu3OHEw6ohTC2Bw",
+      "name": "Our Song",
+      "artists": "Anne-Marie, Niall Horan",
+      "album": "Therapy",
+      "image": "https://i.scdn.co/image/ab67616d00001e02d7b9c27540000285866e8a69",
+      "url": "https://open.spotify.com/track/3fGW43fnu3OHEw6ohTC2Bw",
+      "ms": 163733,
+      "year": 2021
+    },
+    {
+      "id": "6fRF6BWLTrXe2x3XoHwV4A",
+      "name": "Don't Feel Right",
+      "artists": "Jonah Kagen",
+      "album": "Eternity of Anything",
+      "image": "https://i.scdn.co/image/ab67616d00001e0280f6563c6e13a64a9fb51f1c",
+      "url": "https://open.spotify.com/track/6fRF6BWLTrXe2x3XoHwV4A",
+      "ms": 210266,
+      "year": 2026
+    },
+    {
+      "id": "7tICCrK3CcyRFKza7yrR0z",
+      "name": "Homewrecker",
+      "artists": "sombr",
+      "album": "Homewrecker",
+      "image": "https://i.scdn.co/image/ab67616d00001e029a8d41dca4c7d0ef23d76dd7",
+      "url": "https://open.spotify.com/track/7tICCrK3CcyRFKza7yrR0z",
+      "ms": 209066,
+      "year": 2026
     }
   ],
+  "topAllTime": [
+    {
+      "id": "4wH4dJgrsxONID6KS2tDQM",
+      "name": "Maneater",
+      "artists": "Nelly Furtado",
+      "album": "Loose",
+      "image": "https://i.scdn.co/image/ab67616d00001e02a6f439c8957170652f9410e2",
+      "url": "https://open.spotify.com/track/4wH4dJgrsxONID6KS2tDQM",
+      "ms": 258893,
+      "year": 2006
+    },
+    {
+      "id": "58ZPzwfyTiaBHwwNEZkyhb",
+      "name": "Different People",
+      "artists": "JESSIA",
+      "album": "Different People",
+      "image": "https://i.scdn.co/image/ab67616d00001e02b99f331f6f9b498b2da32da1",
+      "url": "https://open.spotify.com/track/58ZPzwfyTiaBHwwNEZkyhb",
+      "ms": 139241,
+      "year": 2024
+    },
+    {
+      "id": "1I37Zz2g3hk9eWxaNkj031",
+      "name": "Your Idol",
+      "artists": "Saja Boys, Andrew Choi, Neckwav, Danny Chung, KEVIN WOO, samUIL Lee, KPop Demon Hunters Cast",
+      "album": "KPop Demon Hunters (Soundtrack from the Netflix Film)",
+      "image": "https://i.scdn.co/image/ab67616d00001e024dcb6c5df15cf74596ab25a4",
+      "url": "https://open.spotify.com/track/1I37Zz2g3hk9eWxaNkj031",
+      "ms": 191537,
+      "year": 2025
+    },
+    {
+      "id": "56ZsvCU1oBxX9T0X33mBJS",
+      "name": "Pulling Teeth (I Feel Like She Knows)",
+      "artists": "Raynes",
+      "album": "Bloom",
+      "image": "https://i.scdn.co/image/ab67616d00001e0232547958342a3ec121fb868e",
+      "url": "https://open.spotify.com/track/56ZsvCU1oBxX9T0X33mBJS",
+      "ms": 224053,
+      "year": 2025
+    },
+    {
+      "id": "35QZaWQRkmnAVqBF1TLCxQ",
+      "name": "Nancy Mulligan",
+      "artists": "Ed Sheeran",
+      "album": "÷ (Deluxe)",
+      "image": "https://i.scdn.co/image/ab67616d00001e02ba5db46f4b838ef6027e6f96",
+      "url": "https://open.spotify.com/track/35QZaWQRkmnAVqBF1TLCxQ",
+      "ms": 179786,
+      "year": 2017
+    },
+    {
+      "id": "0AS63m1wHv9n4VVRizK6Hc",
+      "name": "Mercy",
+      "artists": "Shawn Mendes",
+      "album": "Illuminate (Deluxe)",
+      "image": "https://i.scdn.co/image/ab67616d00001e02ea3ef7697cfd5705b8f47521",
+      "url": "https://open.spotify.com/track/0AS63m1wHv9n4VVRizK6Hc",
+      "ms": 208733,
+      "year": 2017
+    },
+    {
+      "id": "55lijDD6OAjLFFUHU9tcDm",
+      "name": "WHERE IS MY HUSBAND!",
+      "artists": "RAYE",
+      "album": "WHERE IS MY HUSBAND!",
+      "image": "https://i.scdn.co/image/ab67616d00001e026ac3c7938191585c53c8180d",
+      "url": "https://open.spotify.com/track/55lijDD6OAjLFFUHU9tcDm",
+      "ms": 197142,
+      "year": 2025
+    },
+    {
+      "id": "7jk7gqyEonmVVYahZN5zhW",
+      "name": "Circus",
+      "artists": "Britney Spears",
+      "album": "Circus (Deluxe Version)",
+      "image": "https://i.scdn.co/image/ab67616d00001e021abb421ac1fbbe52c127015e",
+      "url": "https://open.spotify.com/track/7jk7gqyEonmVVYahZN5zhW",
+      "ms": 192359,
+      "year": 2008
+    },
+    {
+      "id": "7JJmb5XwzOO8jgpou264Ml",
+      "name": "There's Nothing Holdin' Me Back",
+      "artists": "Shawn Mendes",
+      "album": "Illuminate (Deluxe)",
+      "image": "https://i.scdn.co/image/ab67616d00001e02ea3ef7697cfd5705b8f47521",
+      "url": "https://open.spotify.com/track/7JJmb5XwzOO8jgpou264Ml",
+      "ms": 199440,
+      "year": 2017
+    },
+    {
+      "id": "2kIq7Oq6YNfdUuTrmPC4w1",
+      "name": "Ordinary Girl",
+      "artists": "Hannah Montana",
+      "album": "Hannah Montana Forever",
+      "image": "https://i.scdn.co/image/ab67616d00001e02b2c23f56e9102cd672f91fa3",
+      "url": "https://open.spotify.com/track/2kIq7Oq6YNfdUuTrmPC4w1",
+      "ms": 177506,
+      "year": 2010
+    }
+  ],
+  "topArtists": [
+    {
+      "name": "YUNGBLUD",
+      "image": "https://i.scdn.co/image/ab676161000051747c9287712c4355e54c94e0d0",
+      "url": "https://open.spotify.com/artist/6Ad91Jof8Niiw0lGLLi3NW"
+    },
+    {
+      "name": "Josie Edwards",
+      "image": "https://i.scdn.co/image/ab676161000051749520f4058029b4b90375c363",
+      "url": "https://open.spotify.com/artist/70876OxjZoMWimkWA2Iduq"
+    },
+    {
+      "name": "Cameron Whitcomb",
+      "image": "https://i.scdn.co/image/ab67616100005174bca91af2352030d5f1cc32be",
+      "url": "https://open.spotify.com/artist/6dhXvR5MsnlwYguRuqoapR"
+    },
+    {
+      "name": "Raynes",
+      "image": "https://i.scdn.co/image/ab67616100005174e612db008446465b848abc26",
+      "url": "https://open.spotify.com/artist/3srupAODFNn7Dx4ZUg4uqM"
+    },
+    {
+      "name": "The Grass Museum",
+      "image": "https://i.scdn.co/image/ab67616100005174ffb0b294e07a0af871c2eb4d",
+      "url": "https://open.spotify.com/artist/0razZwrEBUw3dXGrlfbGbb"
+    }
+  ],
+  "wheel": [
+    {
+      "id": "4wH4dJgrsxONID6KS2tDQM",
+      "name": "Maneater",
+      "artists": "Nelly Furtado"
+    },
+    {
+      "id": "58ZPzwfyTiaBHwwNEZkyhb",
+      "name": "Different People",
+      "artists": "JESSIA"
+    },
+    {
+      "id": "1I37Zz2g3hk9eWxaNkj031",
+      "name": "Your Idol",
+      "artists": "Saja Boys, Andrew Choi, Neckwav, Danny Chung, KEVIN WOO, samUIL Lee, KPop Demon Hunters Cast"
+    },
+    {
+      "id": "56ZsvCU1oBxX9T0X33mBJS",
+      "name": "Pulling Teeth (I Feel Like She Knows)",
+      "artists": "Raynes"
+    },
+    {
+      "id": "35QZaWQRkmnAVqBF1TLCxQ",
+      "name": "Nancy Mulligan",
+      "artists": "Ed Sheeran"
+    },
+    {
+      "id": "0AS63m1wHv9n4VVRizK6Hc",
+      "name": "Mercy",
+      "artists": "Shawn Mendes"
+    },
+    {
+      "id": "55lijDD6OAjLFFUHU9tcDm",
+      "name": "WHERE IS MY HUSBAND!",
+      "artists": "RAYE"
+    },
+    {
+      "id": "7jk7gqyEonmVVYahZN5zhW",
+      "name": "Circus",
+      "artists": "Britney Spears"
+    },
+    {
+      "id": "7JJmb5XwzOO8jgpou264Ml",
+      "name": "There's Nothing Holdin' Me Back",
+      "artists": "Shawn Mendes"
+    },
+    {
+      "id": "2kIq7Oq6YNfdUuTrmPC4w1",
+      "name": "Ordinary Girl",
+      "artists": "Hannah Montana"
+    },
+    {
+      "id": "58VF5ob7qRB3yUzOYEAhyf",
+      "name": "Lost The Breakup",
+      "artists": "Maisie Peters"
+    },
+    {
+      "id": "5sBDrrtLGbV64QJnEqfjer",
+      "name": "What It Sounds Like",
+      "artists": "HUNTR/X, EJAE, AUDREY NUNA, REI AMI, KPop Demon Hunters Cast"
+    },
+    {
+      "id": "7yLfsctj9g0z2NB3v3IGcz",
+      "name": "feelings",
+      "artists": "EMELINE"
+    },
+    {
+      "id": "5yX1n7GniBnjMlrS5GairC",
+      "name": "Ayyayyo",
+      "artists": "Parimal Shais, MC Couper, ThirumaLi, Hanumankind"
+    },
+    {
+      "id": "7x9Jg12Lu8hxhGZlLkj6eD",
+      "name": "Mulla",
+      "artists": "Kashcoming"
+    },
+    {
+      "id": "1B7xiLBhKRBpD5KlnEWtrR",
+      "name": "Medusa",
+      "artists": "Cameron Whitcomb"
+    },
+    {
+      "id": "5O0xMAdhVfPrPf5FMieyiV",
+      "name": "What Have They Done To Us (ft. Sasha Alex Sloan) (from the series Arcane League of Legends)",
+      "artists": "Mako, Grey, Sasha Alex Sloan, Arcane, League of Legends"
+    },
+    {
+      "id": "1XwRuyt6x8GHpYPqwIprMK",
+      "name": "Sad Songs",
+      "artists": "Kyd the Band"
+    },
+    {
+      "id": "2oWFJJW9d1bIra3zHjR6GO",
+      "name": "bloodstream",
+      "artists": "Alyssa Grace"
+    },
+    {
+      "id": "0ZUo4YjG4saFnEJhdWp9Bt",
+      "name": "Before He Cheats",
+      "artists": "Carrie Underwood"
+    },
+    {
+      "id": "0y4gtbl80mB988BF3xk6Y7",
+      "name": "Monolith",
+      "artists": "Twin Pumpkin"
+    },
+    {
+      "id": "73tYgWqPSCIAxuhGJ3w3ms",
+      "name": "I Deserve to Bleed",
+      "artists": "Sushi Soucy"
+    },
+    {
+      "id": "11ZulcYY4lowvcQm4oe3VJ",
+      "name": "Slumber Party (feat. Princess Nokia)",
+      "artists": "Ashnikko, Princess Nokia"
+    },
+    {
+      "id": "5GpEHUNI0T7L7H3DnAaBXh",
+      "name": "reckless driving",
+      "artists": "Lizzy McAlpine, Ben Kessler"
+    },
+    {
+      "id": "5G2f63n7IPVPPjfNIGih7Q",
+      "name": "Taste",
+      "artists": "Sabrina Carpenter"
+    },
+    {
+      "id": "2psRActEWsTlYYd7EDoyVR",
+      "name": "Those Eyes",
+      "artists": "New West"
+    },
+    {
+      "id": "0DrFTaAX2srXPkuag35djb",
+      "name": "Nice To Meet Ya",
+      "artists": "Niall Horan"
+    },
+    {
+      "id": "58VTP6KnZs12PcAj5rMJ4W",
+      "name": "the fruits",
+      "artists": "Paris Paloma"
+    },
+    {
+      "id": "7aDIsG4RJx4THcSEMeM01x",
+      "name": "A Concert Six Months From Now",
+      "artists": "FINNEAS"
+    },
+    {
+      "id": "6jTKmVRVOLrlKrrziwkOal",
+      "name": "The Hard Way",
+      "artists": "Cameron Whitcomb"
+    },
+    {
+      "id": "2gam98EZKrF9XuOkU13ApN",
+      "name": "Promiscuous",
+      "artists": "Nelly Furtado, Timbaland"
+    },
+    {
+      "id": "5eyP37GCt7rTpCVDDRQpKV",
+      "name": "You",
+      "artists": "Jared Benjamin"
+    },
+    {
+      "id": "6mzmqyHOJuGgI3Yek8Ruzx",
+      "name": "Homewrecking Era",
+      "artists": "Xana"
+    },
+    {
+      "id": "6XPYPchsGj40NxVLe3m7AM",
+      "name": "While My Guitar Gently Weeps",
+      "artists": "Regina Spektor"
+    },
+    {
+      "id": "46Kcradxrva9Dny4lHU1b3",
+      "name": "Miss Jackson (feat. LOLO)",
+      "artists": "Panic! At The Disco, LOLO"
+    },
+    {
+      "id": "5u9IdOmx9QdooGe8wO27zr",
+      "name": "Better Kind Of Best Friend",
+      "artists": "Xana"
+    },
+    {
+      "id": "2mqAwLuAZBIVEAOaDTScEm",
+      "name": "Options",
+      "artists": "Cameron Whitcomb"
+    },
+    {
+      "id": "3UEIObvIQMJzF09RWRcqcP",
+      "name": "bunda 🍑",
+      "artists": "Emilia, Luísa Sonza"
+    },
+    {
+      "id": "1qhiAd6fh8Fu0De5KheDI3",
+      "name": "A Cut This Deep",
+      "artists": "Ike Dweck"
+    },
+    {
+      "id": "2qPQcfUgizNDOIv1orkTAd",
+      "name": "Bloodline",
+      "artists": "Alex Warren, Jelly Roll"
+    },
+    {
+      "id": "3EQ5NMRe6yUdjKNpRwiYFp",
+      "name": "Chalk Outlines",
+      "artists": "Ren, CHINCHILLA"
+    },
+    {
+      "id": "3YFHsrIJBPwoInrbdto7Q4",
+      "name": "The Red Means I Love You",
+      "artists": "Madds Buckley"
+    },
+    {
+      "id": "0j0227RUqpI3fIwsk9HzvK",
+      "name": "Little Big Boy",
+      "artists": "Madds Buckley"
+    },
+    {
+      "id": "5JiU3gLHz9AvUnrhXgOmos",
+      "name": "Risk",
+      "artists": "Gracie Abrams"
+    },
+    {
+      "id": "7fHoIcqmjrcpPYvv1iaZk1",
+      "name": "Money Game, Pt. 2",
+      "artists": "Ren"
+    },
+    {
+      "id": "43pulC9QdGwabXUtVHYnjY",
+      "name": "Not Another Rockstar",
+      "artists": "Maisie Peters"
+    },
+    {
+      "id": "5hohPxxNfGRbW0PG2R0mhd",
+      "name": "Be There Still",
+      "artists": "Davido"
+    },
+    {
+      "id": "7ySUcLPVX7KudhnmNcgY2D",
+      "name": "S&M",
+      "artists": "Rihanna"
+    },
+    {
+      "id": "4kqjTJRgfWYREDOtIxLkLC",
+      "name": "I Won't",
+      "artists": "AJR"
+    },
+    {
+      "id": "78qd8dvwea0Gosb6Fe6j3k",
+      "name": "Boss Bitch",
+      "artists": "Doja Cat"
+    }
+  ],
+  "repeat": {
+    "id": "01VbCa15MmvNg3KMOfoHa2",
+    "name": "Loser",
+    "artists": "Sueco",
+    "album": "It Was Fun While It Lasted",
+    "image": "https://i.scdn.co/image/ab67616d00001e02255ad16137af86ce40c45886",
+    "url": "https://open.spotify.com/track/01VbCa15MmvNg3KMOfoHa2",
+    "ms": 133678,
+    "year": 2022,
+    "plays": 4
+  },
   "hours": [
     1,
     1,
@@ -81,6 +546,15 @@
     0,
     3
   ],
+  "minutes": 156,
+  "listeningDays": 6,
   "historyDays": 30,
-  "updated": "2026-12-01T12:23:56+00:00"
+  "historySince": "2026-11-25",
+  "avgYear": 2021,
+  "decades": {
+    "2000s": 6,
+    "2010s": 5,
+    "2020s": 39
+  },
+  "updated": "2026-12-01T12:31:14+00:00"
 }
