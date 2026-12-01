@@ -1,1 +1,20 @@
-{}
+{
+  "MA823": [
+    {
+      "title": "MA823 study guide",
+      "tag": "study guide",
+      "kind": "pdf",
+      "file": "resources/MA823/MA823_study_guide.pdf",
+      "size": 876254,
+      "added": "2026-12-01"
+    },
+    {
+      "title": "MA823 workbook",
+      "tag": "workbook",
+      "kind": "pdf",
+      "file": "resources/MA823/MA823_workbook.pdf",
+      "size": 357956,
+      "added": "2026-12-01"
+    }
+  ]
+}

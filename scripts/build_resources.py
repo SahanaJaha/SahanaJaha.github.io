@@ -28,9 +28,10 @@ SKIP = {"README.md", "links.txt", ".DS_Store", ".gitkeep"}
 
 KINDS = [  # (label, words that suggest it)
     ("solutions", ["solution", "answers"]),
+    ("workbook", ["workbook", "practice booklet", "question pages"]),
     ("study guide", ["study guide", "study_guide", "revision", "guide"]),
     ("notes", ["notes", "lecture", "summary"]),
-    ("assignment", ["assignment", "homework", "hw", "problem set", "pset", "worksheet", "workbook", "tutorial", "sheet"]),
+    ("assignment", ["assignment", "homework", "hw", "problem set", "pset", "worksheet", "tutorial", "sheet"]),
     ("slides", ["slides", "presentation", "deck"]),
     ("exam", ["exam", "midsem", "endsem", "quiz", "paper"]),
     ("report", ["report", "project"]),
