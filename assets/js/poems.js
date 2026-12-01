@@ -32,6 +32,8 @@
   }
 
   // A drop-cap initial stands in for artwork, so the post image only appears on request.
+  // Each wax seal is pressed at its own slight angle (stable per poem).
+  const tilt = p => ([...p.code].reduce((a, c) => a + c.charCodeAt(0), 0) % 17) - 8;
   const initial = p => (p.title.match(/[A-Za-z0-9]/) || ["✦"])[0].toUpperCase();
 
   // The song: a record sliding out of a sleeve printed with the poem's initial.
@@ -46,7 +48,7 @@
           <span class="pc-disc"><span class="pc-disc-label"></span></span>
         </button>
         <div class="pc-song">
-          <span class="pc-song-kicker">♪ the song on this post</span>
+          <span class="pc-song-kicker">♪ this poem's plus-one</span>
           <span class="pc-song-title">${esc(s.title)}</span>
           ${s.artist ? `<span class="pc-song-artist">${esc(s.artist)}</span>` : ""}
           ${id
@@ -62,7 +64,7 @@
     return `
       <article class="pc reveal in" id="poem-${esc(p.code)}" data-form="${p.form}">
         <button class="pc-head" aria-expanded="false">
-          <span class="pc-thumb" aria-hidden="true">${initial(p)}</span>
+          <span class="pc-thumb" style="--tilt:${tilt(p)}deg" aria-hidden="true"><span>${initial(p)}</span></span>
           <span class="pc-headtext">
             <span class="pc-title">${esc(p.title)}${p.untitled ? ` <em class="pc-untitled">(untitled)</em>` : ""}</span>
             <span class="pc-meta">
