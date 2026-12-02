@@ -279,7 +279,7 @@ const LISTENING_PANELS = [
     room.innerHTML =
       (d.demo ? `<div class="draft-note"><i class="fa-solid fa-flask"></i> Demo data.</div>` : "") +
       `<div class="lr-grid">${LISTENING_PANELS.map(k => (P[k] ? P[k](d, poems) : "")).join("")}</div>` +
-      `<div class="spin-updated">${d.updated ? `Synced from Spotify ${ago(d.updated)}` : ""}${d.timezone ? ` · times in ${esc(d.timezone.split("/").pop().replace("_", " "))}` : ""}</div>`;
+      `<div class="spin-updated">Updates hourly from Spotify${d.lastPlayed ? ` · last song heard ${ago(d.lastPlayed.at)}` : ""}${d.timezone ? ` · times in ${esc(d.timezone.split("/").pop().replace("_", " "))}` : ""}</div>`;
 
     room.addEventListener("click", e => {
       const b = e.target.closest(".lr-play");
