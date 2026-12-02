@@ -3,6 +3,8 @@ name: Spotify song of the day
 # Every hour, pull recent plays from Spotify and update data/spotify.json.
 # Needs repo secrets SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET, SPOTIFY_REFRESH_TOKEN
 # (set them with scripts/spotify_auth.py). Until they exist, the job skips quietly.
+# Note: GitHub never runs schedules in forked repos; this repo was detached from its
+# template fork on 2026-12-02 so the hourly cron below can fire.
 
 on:
   schedule:
