@@ -71,7 +71,7 @@
       }
       if (g.tiles.length) groups.push(g);
     }
-    groups.push({ title: "Courses I've taught", tiles: d.taught.map(t => ({ name: t.name, code: t.code, folder: t.folder.toUpperCase(), group: "taught", taught: true, sub: t.when })) });
+    groups.push({ title: "Teaching Assistantships", tiles: d.taught.map(t => ({ name: t.name, code: t.code, folder: t.folder.toUpperCase(), group: "taught", taught: true, sub: t.when })) });
     render();
     const el = location.hash ? document.getElementById(location.hash.slice(1).toUpperCase()) : null;
     if (el && el.classList.contains("has-res")) { toggle(el); el.scrollIntoView({ block: "center" }); }
