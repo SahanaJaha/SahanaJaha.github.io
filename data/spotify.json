@@ -2,29 +2,29 @@
   "configured": true,
   "timezone": "Asia/Kolkata",
   "songOfTheDay": {
-    "id": "61e6C5cn45yJLHlKdTZByy",
-    "name": "Don't Feel Like Feeling Sad Today",
-    "artists": "YUNGBLUD",
-    "album": "YUNGBLUD",
-    "image": "https://i.scdn.co/image/ab67616d00001e026d5c4bcaa05b3e1f822324ac",
-    "url": "https://open.spotify.com/track/61e6C5cn45yJLHlKdTZByy",
-    "ms": 116483,
-    "year": 2022,
-    "plays": 2,
+    "id": "1rOlTL4pKQ9Y1fURua4AJR",
+    "name": "My Body Is a Cage",
+    "artists": "Arcade Fire",
+    "album": "Neon Bible",
+    "image": "https://i.scdn.co/image/ab67616d00001e029e0e42aa866e5fa167b19608",
+    "url": "https://open.spotify.com/track/1rOlTL4pKQ9Y1fURua4AJR",
+    "ms": 287240,
+    "year": 2007,
+    "plays": 4,
     "day": "2026-12-01",
-    "isToday": true
+    "isToday": false
   },
-  "playsThatDay": 24,
+  "playsThatDay": 39,
   "lastPlayed": {
-    "id": "6NmEbJz0hXsoe5mogu23it",
-    "name": "Seven Devils",
-    "artists": "Florence + The Machine",
-    "album": "Ceremonials (Original Deluxe Version)",
-    "image": "https://i.scdn.co/image/ab67616d00001e026a8c1075f751a78e0b7799c7",
-    "url": "https://open.spotify.com/track/6NmEbJz0hXsoe5mogu23it",
-    "ms": 303253,
-    "year": 2011,
-    "at": "2026-12-01T12:12:04+00:00"
+    "id": "58ZPzwfyTiaBHwwNEZkyhb",
+    "name": "Different People",
+    "artists": "JESSIA",
+    "album": "Different People",
+    "image": "https://i.scdn.co/image/ab67616d00001e02b99f331f6f9b498b2da32da1",
+    "url": "https://open.spotify.com/track/58ZPzwfyTiaBHwwNEZkyhb",
+    "ms": 139241,
+    "year": 2024,
+    "at": "2026-12-01T17:30:01+00:00"
   },
   "topMonth": [
     {
@@ -46,6 +46,16 @@
       "url": "https://open.spotify.com/track/3PhzwF9SOkkMIoUSIxFtwo",
       "ms": 201306,
       "year": 2022
+    },
+    {
+      "id": "1rOlTL4pKQ9Y1fURua4AJR",
+      "name": "My Body Is a Cage",
+      "artists": "Arcade Fire",
+      "album": "Neon Bible",
+      "image": "https://i.scdn.co/image/ab67616d00001e029e0e42aa866e5fa167b19608",
+      "url": "https://open.spotify.com/track/1rOlTL4pKQ9Y1fURua4AJR",
+      "ms": 287240,
+      "year": 2007
     },
     {
       "id": "6LM4GLGYRAlTwNXzrxbgZP",
@@ -88,6 +98,26 @@
       "year": 2023
     },
     {
+      "id": "3cohjFTLMRmx8xQbd5dpX5",
+      "name": "Quitter",
+      "artists": "Cameron Whitcomb",
+      "album": "The Hard Way",
+      "image": "https://i.scdn.co/image/ab67616d00001e0272eb0e312f95b00c528a91c3",
+      "url": "https://open.spotify.com/track/3cohjFTLMRmx8xQbd5dpX5",
+      "ms": 161285,
+      "year": 2025
+    },
+    {
+      "id": "7E5S9WN0WCewbPLoDMBdn1",
+      "name": "Muse",
+      "artists": "Ella Red, VOILÀ",
+      "album": "Muse",
+      "image": "https://i.scdn.co/image/ab67616d00001e0231cb478dafafb84ea6501b14",
+      "url": "https://open.spotify.com/track/7E5S9WN0WCewbPLoDMBdn1",
+      "ms": 202909,
+      "year": 2026
+    },
+    {
       "id": "194fPHgAEfs7cdw0wOKqnv",
       "name": "Chemical Light",
       "artists": "Josie Edwards",
@@ -95,36 +125,6 @@
       "image": "https://i.scdn.co/image/ab67616d00001e02815e5c079d7641d60b51825d",
       "url": "https://open.spotify.com/track/194fPHgAEfs7cdw0wOKqnv",
       "ms": 226041,
-      "year": 2026
-    },
-    {
-      "id": "3fGW43fnu3OHEw6ohTC2Bw",
-      "name": "Our Song",
-      "artists": "Anne-Marie, Niall Horan",
-      "album": "Therapy",
-      "image": "https://i.scdn.co/image/ab67616d00001e02d7b9c27540000285866e8a69",
-      "url": "https://open.spotify.com/track/3fGW43fnu3OHEw6ohTC2Bw",
-      "ms": 163733,
-      "year": 2021
-    },
-    {
-      "id": "6fRF6BWLTrXe2x3XoHwV4A",
-      "name": "Don't Feel Right",
-      "artists": "Jonah Kagen",
-      "album": "Eternity of Anything",
-      "image": "https://i.scdn.co/image/ab67616d00001e0280f6563c6e13a64a9fb51f1c",
-      "url": "https://open.spotify.com/track/6fRF6BWLTrXe2x3XoHwV4A",
-      "ms": 210266,
-      "year": 2026
-    },
-    {
-      "id": "7tICCrK3CcyRFKza7yrR0z",
-      "name": "Homewrecker",
-      "artists": "sombr",
-      "album": "Homewrecker",
-      "image": "https://i.scdn.co/image/ab67616d00001e029a8d41dca4c7d0ef23d76dd7",
-      "url": "https://open.spotify.com/track/7tICCrK3CcyRFKza7yrR0z",
-      "ms": 209066,
       "year": 2026
     }
   ],
@@ -344,6 +344,11 @@
       "artists": "Mako, Grey, Sasha Alex Sloan, Arcane, League of Legends"
     },
     {
+      "id": "5GpEHUNI0T7L7H3DnAaBXh",
+      "name": "reckless driving",
+      "artists": "Lizzy McAlpine, Ben Kessler"
+    },
+    {
       "id": "1XwRuyt6x8GHpYPqwIprMK",
       "name": "Sad Songs",
       "artists": "Kyd the Band"
@@ -372,11 +377,6 @@
       "id": "11ZulcYY4lowvcQm4oe3VJ",
       "name": "Slumber Party (feat. Princess Nokia)",
       "artists": "Ashnikko, Princess Nokia"
-    },
-    {
-      "id": "5GpEHUNI0T7L7H3DnAaBXh",
-      "name": "reckless driving",
-      "artists": "Lizzy McAlpine, Ben Kessler"
     },
     {
       "id": "5G2f63n7IPVPPjfNIGih7Q",
@@ -539,22 +539,22 @@
     0,
     8,
     10,
+    6,
+    5,
     0,
     1,
-    0,
-    0,
-    0,
-    3
+    3,
+    4
   ],
-  "minutes": 156,
+  "minutes": 212,
   "listeningDays": 6,
   "historyDays": 30,
   "historySince": "2026-11-25",
   "avgYear": 2021,
   "decades": {
-    "2000s": 6,
+    "2000s": 7,
     "2010s": 5,
-    "2020s": 39
+    "2020s": 38
   },
-  "updated": "2026-12-01T12:31:14+00:00"
+  "updated": "2026-12-02T06:00:55+00:00"
 }
