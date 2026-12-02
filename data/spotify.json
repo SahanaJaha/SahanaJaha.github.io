@@ -2,29 +2,29 @@
   "configured": true,
   "timezone": "Asia/Kolkata",
   "songOfTheDay": {
-    "id": "1rOlTL4pKQ9Y1fURua4AJR",
-    "name": "My Body Is a Cage",
-    "artists": "Arcade Fire",
-    "album": "Neon Bible",
-    "image": "https://i.scdn.co/image/ab67616d00001e029e0e42aa866e5fa167b19608",
-    "url": "https://open.spotify.com/track/1rOlTL4pKQ9Y1fURua4AJR",
-    "ms": 287240,
-    "year": 2007,
-    "plays": 4,
-    "day": "2026-12-01",
-    "isToday": false
+    "id": "38RLObegC9ggpKPRVQDc1g",
+    "name": "AMERICAN HORROR SHOW",
+    "artists": "Snow Wife",
+    "album": "AMERICAN HORROR SHOW",
+    "image": "https://i.scdn.co/image/ab67616d00001e0255d0ed7a6d9b31949e81b178",
+    "url": "https://open.spotify.com/track/38RLObegC9ggpKPRVQDc1g",
+    "ms": 149391,
+    "year": 2023,
+    "plays": 1,
+    "day": "2026-12-02",
+    "isToday": true
   },
-  "playsThatDay": 39,
+  "playsThatDay": 33,
   "lastPlayed": {
-    "id": "58ZPzwfyTiaBHwwNEZkyhb",
-    "name": "Different People",
-    "artists": "JESSIA",
-    "album": "Different People",
-    "image": "https://i.scdn.co/image/ab67616d00001e02b99f331f6f9b498b2da32da1",
-    "url": "https://open.spotify.com/track/58ZPzwfyTiaBHwwNEZkyhb",
-    "ms": 139241,
-    "year": 2024,
-    "at": "2026-12-01T17:30:01+00:00"
+    "id": "38RLObegC9ggpKPRVQDc1g",
+    "name": "AMERICAN HORROR SHOW",
+    "artists": "Snow Wife",
+    "album": "AMERICAN HORROR SHOW",
+    "image": "https://i.scdn.co/image/ab67616d00001e0255d0ed7a6d9b31949e81b178",
+    "url": "https://open.spotify.com/track/38RLObegC9ggpKPRVQDc1g",
+    "ms": 149391,
+    "year": 2023,
+    "at": "2026-12-02T13:18:16+00:00"
   },
   "topMonth": [
     {
@@ -237,14 +237,14 @@
       "url": "https://open.spotify.com/artist/6Ad91Jof8Niiw0lGLLi3NW"
     },
     {
-      "name": "Josie Edwards",
-      "image": "https://i.scdn.co/image/ab676161000051749520f4058029b4b90375c363",
-      "url": "https://open.spotify.com/artist/70876OxjZoMWimkWA2Iduq"
-    },
-    {
       "name": "Cameron Whitcomb",
       "image": "https://i.scdn.co/image/ab67616100005174bca91af2352030d5f1cc32be",
       "url": "https://open.spotify.com/artist/6dhXvR5MsnlwYguRuqoapR"
+    },
+    {
+      "name": "Josie Edwards",
+      "image": "https://i.scdn.co/image/ab676161000051749520f4058029b4b90375c363",
+      "url": "https://open.spotify.com/artist/70876OxjZoMWimkWA2Iduq"
     },
     {
       "name": "Raynes",
@@ -510,15 +510,15 @@
     }
   ],
   "repeat": {
-    "id": "01VbCa15MmvNg3KMOfoHa2",
-    "name": "Loser",
-    "artists": "Sueco",
-    "album": "It Was Fun While It Lasted",
-    "image": "https://i.scdn.co/image/ab67616d00001e02255ad16137af86ce40c45886",
-    "url": "https://open.spotify.com/track/01VbCa15MmvNg3KMOfoHa2",
-    "ms": 133678,
-    "year": 2022,
-    "plays": 4
+    "id": "1rOlTL4pKQ9Y1fURua4AJR",
+    "name": "My Body Is a Cage",
+    "artists": "Arcade Fire",
+    "album": "Neon Bible",
+    "image": "https://i.scdn.co/image/ab67616d00001e029e0e42aa866e5fa167b19608",
+    "url": "https://open.spotify.com/track/1rOlTL4pKQ9Y1fURua4AJR",
+    "ms": 287240,
+    "year": 2007,
+    "plays": 5
   },
   "hours": [
     1,
@@ -533,28 +533,28 @@
     0,
     0,
     9,
-    3,
-    7,
-    7,
+    22,
+    12,
+    14,
     0,
     8,
-    10,
-    6,
+    11,
+    7,
     5,
     0,
     1,
     3,
     4
   ],
-  "minutes": 212,
-  "listeningDays": 6,
+  "minutes": 319,
+  "listeningDays": 7,
   "historyDays": 30,
   "historySince": "2026-11-25",
   "avgYear": 2021,
   "decades": {
-    "2000s": 7,
+    "2000s": 6,
     "2010s": 5,
-    "2020s": 38
+    "2020s": 39
   },
-  "updated": "2026-12-02T06:00:55+00:00"
+  "updated": "2026-12-02T13:35:36+00:00"
 }
