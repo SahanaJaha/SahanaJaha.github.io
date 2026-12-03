@@ -2,29 +2,29 @@
   "configured": true,
   "timezone": "Asia/Kolkata",
   "songOfTheDay": {
-    "id": "38RLObegC9ggpKPRVQDc1g",
-    "name": "AMERICAN HORROR SHOW",
-    "artists": "Snow Wife",
-    "album": "AMERICAN HORROR SHOW",
-    "image": "https://i.scdn.co/image/ab67616d00001e0255d0ed7a6d9b31949e81b178",
-    "url": "https://open.spotify.com/track/38RLObegC9ggpKPRVQDc1g",
-    "ms": 149391,
-    "year": 2023,
+    "id": "4C5KFe6rO6LFLWdsNEm7hP",
+    "name": "I Break Beautiful Things",
+    "artists": "Robert Grace",
+    "album": "Happy Sad Songs",
+    "image": "https://i.scdn.co/image/ab67616d00001e022af2e0a4a35b19a1d5a360af",
+    "url": "https://open.spotify.com/track/4C5KFe6rO6LFLWdsNEm7hP",
+    "ms": 119706,
+    "year": 2024,
     "plays": 1,
-    "day": "2026-12-02",
+    "day": "2026-12-03",
     "isToday": true
   },
-  "playsThatDay": 33,
+  "playsThatDay": 9,
   "lastPlayed": {
-    "id": "38RLObegC9ggpKPRVQDc1g",
-    "name": "AMERICAN HORROR SHOW",
-    "artists": "Snow Wife",
-    "album": "AMERICAN HORROR SHOW",
-    "image": "https://i.scdn.co/image/ab67616d00001e0255d0ed7a6d9b31949e81b178",
-    "url": "https://open.spotify.com/track/38RLObegC9ggpKPRVQDc1g",
-    "ms": 149391,
-    "year": 2023,
-    "at": "2026-12-02T13:18:16+00:00"
+    "id": "4C5KFe6rO6LFLWdsNEm7hP",
+    "name": "I Break Beautiful Things",
+    "artists": "Robert Grace",
+    "album": "Happy Sad Songs",
+    "image": "https://i.scdn.co/image/ab67616d00001e022af2e0a4a35b19a1d5a360af",
+    "url": "https://open.spotify.com/track/4C5KFe6rO6LFLWdsNEm7hP",
+    "ms": 119706,
+    "year": 2024,
+    "at": "2026-12-03T13:13:15+00:00"
   },
   "topMonth": [
     {
@@ -521,14 +521,14 @@
     "plays": 5
   },
   "hours": [
+    4,
     1,
     1,
     0,
     0,
     0,
     0,
-    0,
-    0,
+    1,
     0,
     0,
     0,
@@ -539,15 +539,15 @@
     0,
     8,
     11,
-    7,
+    11,
     5,
     0,
-    1,
-    3,
-    4
+    6,
+    7,
+    21
   ],
-  "minutes": 319,
-  "listeningDays": 7,
+  "minutes": 422,
+  "listeningDays": 8,
   "historyDays": 30,
   "historySince": "2026-11-25",
   "avgYear": 2021,
@@ -556,5 +556,5 @@
     "2010s": 5,
     "2020s": 39
   },
-  "updated": "2026-12-02T13:35:36+00:00"
+  "updated": "2026-12-03T16:03:53+00:00"
 }
