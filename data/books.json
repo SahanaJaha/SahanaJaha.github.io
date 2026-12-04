@@ -46,7 +46,8 @@
       "cover": "https://covers.openlibrary.org/b/id/15277622-L.jpg",
       "pages": 341,
       "status": "reading",
-      "started": "2026-12-05"
+      "started": "2026-12-05",
+      "progress": 25
     }
   ]
 }
