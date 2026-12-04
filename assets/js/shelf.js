@@ -93,7 +93,9 @@
         <div class="fs-inner">
           <div class="fs-top">
             <div class="fs-row">${pick.slice(0, 40).map(b => spine(b, 0.9)).join("")}</div>
-            <a class="bookend" href="library.html"><span>the</span>Library <i class="fa-solid fa-arrow-right"></i></a>
+            <a class="bookend tomb" href="library.html" aria-label="Enter the Library">
+              <span class="tomb-moon" aria-hidden="true">☾</span><span class="tomb-small">here lies</span>
+              <b>The Library</b><span class="tomb-small">enter if you dare</span></a>
           </div>
           <div class="plank"></div>
         </div>

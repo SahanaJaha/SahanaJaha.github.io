@@ -716,3 +716,27 @@ button.chip.on { background: var(--crimson); color: #fff; border-color: var(--cr
 .rec-hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .rec-msg { margin: 0; color: var(--ember); font-size: .88rem; }
 .rec-lede { margin: -6px 0 14px; }
+
+/* the Library link at the end of the footer shelf: a small gothic tombstone */
+.bookend.tomb { position: relative; height: 118px; width: 112px; padding: 14px 10px 10px; justify-content: flex-start; gap: 2px;
+  border-radius: 56px 56px 3px 3px; border: 1px solid #4b3a42; border-bottom: 0;
+  background:
+    radial-gradient(circle at 30% 70%, rgba(255,255,255,.05) 0 2px, transparent 3px),
+    radial-gradient(circle at 72% 40%, rgba(0,0,0,.25) 0 2px, transparent 3px),
+    radial-gradient(circle at 55% 85%, rgba(0,0,0,.2) 0 1.5px, transparent 2.5px),
+    linear-gradient(100deg, rgba(255,255,255,.08), transparent 35%, rgba(0,0,0,.35)),
+    linear-gradient(#4a3c43, #2b2228 60%, #1d161a);
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.08), inset -6px 0 10px rgba(0,0,0,.35), 0 -2px 18px -6px rgba(146, 34, 53, .35);
+  color: #cbbcc2; transform-origin: bottom center; transition: transform .3s, box-shadow .3s; }
+.bookend.tomb::before { content: ""; position: absolute; inset: 7px 7px 0; border-radius: 49px 49px 0 0; border: 1px solid rgba(0,0,0,.35);
+  border-bottom: 0; box-shadow: 0 1px 0 rgba(255,255,255,.05); pointer-events: none; } /* carved border */
+.bookend.tomb::after { content: ""; position: absolute; left: 22px; top: 46px; width: 14px; height: 22px; pointer-events: none; /* a hairline crack */
+  background: linear-gradient(115deg, transparent 45%, rgba(0,0,0,.45) 46% 50%, transparent 51%); opacity: .8; }
+.tomb-moon { font-size: .95rem; color: #d6b06a; line-height: 1; text-shadow: 0 0 8px rgba(214,176,106,.5); }
+.bookend.tomb .tomb-small { font-family: var(--serif); font-style: italic; font-size: .7rem; letter-spacing: .04em; text-transform: none; color: #a8979e; }
+.bookend.tomb b { font-family: var(--serif); font-weight: 600; font-size: 1.02rem; line-height: 1.05; text-align: center; text-transform: uppercase;
+  letter-spacing: .08em; color: #d9cdd2; text-shadow: 0 -1px 0 rgba(0,0,0,.7), 0 1px 0 rgba(255,255,255,.12); } /* engraved */
+.bookend.tomb:hover, .bookend.tomb:focus-visible { color: #fff; transform: rotate(-2deg); border-color: #6b5560;
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.1), inset -6px 0 10px rgba(0,0,0,.35), 0 -4px 26px -4px rgba(255, 61, 100, .55); }
+.bookend.tomb:hover b { color: #fff; }
+@media (prefers-reduced-motion: reduce) { .bookend.tomb { transition: none; } .bookend.tomb:hover { transform: none; } }
