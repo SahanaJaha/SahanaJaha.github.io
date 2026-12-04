@@ -24,7 +24,7 @@
  */
 
 // The public web-app URL. Approve/Decline links always use it, so they work from any account or device.
-const APP_URL = "https://script.google.com/macros/s/AKfycbwLrX6Qx1GMiqU5kjO6SHn0TdAhREtw2VHQXBNDZ0E28-O5ALWLjDjYjiy1eZIaXjMCTg/exec";
+const APP_URL = "https://script.google.com/macros/s/AKfycbzyvg7TV6CpZdQTcCvVGSZeORV00JIWJrZs1Wi8nYIzsnuvKfIdbmdlZxpHtTtyloi5Iw/exec";
 const MAX = { title: 150, author: 100, name: 60, why: 500 };
 const HOURLY_LIMIT = 30; // submissions per hour from everyone together, to blunt spam
 

@@ -19,7 +19,7 @@
 
   let books = [];
   // Google Apps Script web app behind "Recommend me a book" (scripts/recommendations.gs). Empty = section hidden.
-  const RECS_URL = "https://script.google.com/macros/s/AKfycbwLrX6Qx1GMiqU5kjO6SHn0TdAhREtw2VHQXBNDZ0E28-O5ALWLjDjYjiy1eZIaXjMCTg/exec";
+  const RECS_URL = "https://script.google.com/macros/s/AKfycbzyvg7TV6CpZdQTcCvVGSZeORV00JIWJrZs1Wi8nYIzsnuvKfIdbmdlZxpHtTtyloi5Iw/exec";
 
   function spine(b, k = 1) {
     const h = hash(b.title + b.author);
