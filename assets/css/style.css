@@ -85,9 +85,10 @@ strong { color: #fff0f3; font-weight: 600; }
 }
 .brand:hover { color: #fff; }
 /* menu = a row of book spines standing on the header's shelf; the current page is pulled out */
-.nav-wrap { padding-top: 18px; padding-bottom: 0; align-items: flex-end; }
+.nav-wrap { padding-top: 10px; padding-bottom: 0; align-items: flex-end; }
 .brand { padding-bottom: 12px; }
-.nav-links { display: flex; align-items: flex-end; gap: 3px; list-style: none; margin: 0; padding: 0; }
+.nav-links { display: flex; align-items: flex-end; gap: 3px; list-style: none; margin: 0; padding: 0; height: 60px; }
+.nav-links li { display: flex; align-items: flex-end; height: 100%; }
 .nav-links a.book {
   display: flex; align-items: center; height: var(--h); padding: 0 11px;
   color: #e6d3d9; font-family: var(--serif); font-size: 1rem; font-weight: 600; letter-spacing: .02em;
@@ -97,12 +98,12 @@ strong { color: #fff0f3; font-weight: 600; }
     linear-gradient(90deg, rgba(0,0,0,.4), transparent 16%, rgba(255,255,255,.07) 50%, transparent 84%, rgba(0,0,0,.4)),
     var(--c);
   box-shadow: inset 0 0 0 1px rgba(0,0,0,.35);
-  transition: transform .35s cubic-bezier(.2,.8,.3,1), filter .35s, color .2s, box-shadow .35s;
+  transition: height .35s cubic-bezier(.2,.8,.3,1), transform .35s cubic-bezier(.2,.8,.3,1), filter .35s, color .2s;
 }
-/* hover lifts a book a little off the shelf; the current page's book is pulled right up */
-.nav-links a.book:hover { color: #fff; transform: translateY(-4px); }
-.nav-links a.book.active { color: #fff; transform: translateY(-13px); filter: brightness(1.18);
-  box-shadow: inset 0 0 0 1px rgba(0,0,0,.35), 0 13px 10px -8px rgba(0,0,0,.75); }
+/* books stay standing on the shelf: hover nudges one up a little, and the current page's book
+   is pulled up tall (it grows from the shelf, so there's never a gap under it) */
+.nav-links a.book:hover { color: #fff; height: calc(var(--h) + 5px); }
+.nav-links a.book.active { color: #fff; height: calc(var(--h) + 14px); filter: brightness(1.18); }
 .nav-links a.book.play { color: #ffb3c1; }
 .site-header::after {   /* the shelf plank the spines stand on */
   content: ""; display: block; height: 8px;
@@ -129,8 +130,10 @@ strong { color: #fff0f3; font-weight: 600; }
       linear-gradient(to right, transparent 7px, rgba(214, 176, 106, .55) 7px 8px, transparent 8px calc(100% - 9px), rgba(214, 176, 106, .55) calc(100% - 9px) calc(100% - 8px), transparent 0),
       linear-gradient(rgba(255,255,255,.07), transparent 45%, rgba(0,0,0,.35)),
       var(--c); }
-  .nav-links a.book:hover { transform: translateX(4px); }
-  .nav-links a.book.active { transform: translateX(14px); }
+  .nav-links { height: auto; }
+  .nav-links li { height: auto; }
+  .nav-links a.book:hover { height: 40px; transform: translateX(4px); }
+  .nav-links a.book.active { height: 40px; transform: translateX(14px); }
 }
 @media (prefers-reduced-motion: reduce) { .nav-links a.book { transition: none; } }
 
