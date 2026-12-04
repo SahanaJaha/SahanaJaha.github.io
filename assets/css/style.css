@@ -1115,21 +1115,58 @@ button.chip.on { background: var(--crimson); color: #fff; border-color: var(--cr
 .ms-lines { font-family: var(--serif); font-size: .95rem; line-height: 1.45; white-space: pre-line; color: #3a2a2d; overflow: hidden;
   -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
 
-/* half-finished drafts */
+/* half-finished drafts: loose scrolls tossed on the desk */
 .dk-drafts { grid-area: drafts; }
-.dk-draft-row { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start; }
-.dk-draft { position: relative; width: min(250px, 100%); min-height: 150px; padding: 24px 18px 40px 34px; rotate: var(--r); color: #2c2340;
-  background:
-    linear-gradient(90deg, transparent 24px, rgba(196, 70, 90, .35) 24px 25px, transparent 25px),
-    repeating-linear-gradient(transparent 0 25px, rgba(70, 100, 150, .2) 25px 26px),
-    linear-gradient(#f4ecdc, #e9dfca);
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), 94% calc(100% - 6px), 86% calc(100% - 14px), 76% calc(100% - 4px), 66% calc(100% - 12px), 55% 100%, 44% calc(100% - 12px), 33% calc(100% - 4px), 22% calc(100% - 14px), 12% calc(100% - 5px), 0 calc(100% - 12px));
-  box-shadow: 0 10px 18px -8px rgba(0, 0, 0, .7); }
+.dk-draft-row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 26px 30px; padding: 6px 4px 10px; }
 .dk-draft-date { position: absolute; top: 7px; right: 12px; font-family: var(--mono); font-size: .56rem; letter-spacing: .08em; color: #7a6a7a; }
-.dk-draft-text, .dk-uf-text { font-family: "Caveat", cursive; font-size: 1.32rem; line-height: 26px; white-space: pre-wrap; }
-.dk-draft s, .dk-uf-text s { text-decoration-color: #8e1a2e; text-decoration-thickness: 2px; opacity: .65; }
+.dk-uf-text { font-family: "Caveat", cursive; font-size: 1.32rem; line-height: 28px; white-space: pre-wrap; }
+.dk-uf-text s { text-decoration-color: #8e1a2e; text-decoration-thickness: 2px; opacity: .65; }
 .dk-trail { color: rgba(44, 35, 64, .4); }
-.dk-draft.empty { color: #7a6a7a; }
+.scroll { all: unset; box-sizing: border-box; position: relative; cursor: pointer; display: flex; align-items: center; width: var(--w); max-width: 100%; height: 50px;
+  rotate: var(--r); translate: 0 var(--y); filter: drop-shadow(3px 7px 5px rgba(0, 0, 0, .55)); transition: rotate .35s, translate .35s, filter .35s; }
+.scroll:hover, .scroll:focus-visible { rotate: calc(var(--r) * .4); translate: 0 calc(var(--y) - 6px); filter: drop-shadow(5px 14px 9px rgba(0, 0, 0, .55)); }
+.scroll:focus-visible { outline: 2px solid #d6b06a; outline-offset: 6px; border-radius: 4px; }
+.scroll.empty { cursor: default; opacity: .75; }
+/* the unrolled tongue of parchment, curling slightly at its free end */
+.sc-sheet { flex: 1; min-width: 0; height: 36px; display: flex; align-items: center; padding: 0 12px 0 16px; overflow: hidden;
+  background:
+    linear-gradient(90deg, rgba(120, 90, 50, .28), transparent 9px),
+    linear-gradient(rgba(255, 255, 255, .25), transparent 30%, rgba(120, 90, 50, .14)),
+    linear-gradient(#efe3c8, #e0cda9);
+  clip-path: polygon(3% 4%, 30% 0, 62% 3%, 100% 0, 100% 100%, 64% 96%, 34% 100%, 4% 95%, 0 70%, 1.5% 40%); }
+.sc-peek { overflow: hidden; white-space: nowrap; font-family: "Caveat", cursive; font-size: 1.12rem; color: #3a2a3a;
+  -webkit-mask-image: linear-gradient(90deg, #000 70%, transparent); mask-image: linear-gradient(90deg, #000 70%, transparent); }
+/* the rolled-up part: a cylinder of parchment lying on the desk, tied with a crimson ribbon */
+.sc-roll { position: relative; flex: 0 0 30px; height: 50px; margin-left: -3px; border-radius: 9px;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 5px, rgba(110, 80, 40, .16) 5px 6px),
+    linear-gradient(90deg, #a48c63, #e9dcc0 30%, #f6ecd8 45%, #d9c7a2 70%, #8f7750); }
+.sc-tie { position: absolute; left: -4px; right: -4px; top: 50%; height: 7px; margin-top: -3.5px; border-radius: 2px;
+  background: linear-gradient(#c0364e, #7a1226); box-shadow: 0 1px 2px rgba(0, 0, 0, .4); }
+.sc-tie::after { content: ""; position: absolute; right: -14px; top: 2px; width: 18px; height: 4px; border-radius: 0 2px 2px 0;
+  background: linear-gradient(#a82c44, #6a0f20); rotate: 28deg; transform-origin: left center; }   /* a loose end of the ribbon */
+.scroll.empty .sc-roll .sc-tie { display: none; }
+/* unrolled to read in full */
+.dk-unroll { border: 0; padding: 0; background: none; width: 100%; max-width: min(520px, calc(100vw - 32px)); overflow: visible; }
+.dk-unroll::backdrop { background: rgb(var(--void-rgb) / .78); backdrop-filter: blur(3px); }
+.ur { display: flex; flex-direction: column; align-items: stretch; }
+.ur-roll { position: relative; z-index: 1; height: 26px; margin: 0 -10px; border-radius: 13px;
+  background: repeating-linear-gradient(transparent 0 5px, rgba(110, 80, 40, .14) 5px 6px), linear-gradient(#9c845b, #eadcc0 35%, #f6ecd8 50%, #d6c39d 72%, #85704a);
+  box-shadow: 0 6px 10px -4px rgba(0, 0, 0, .6); }
+.ur-roll::before, .ur-roll::after { content: ""; position: absolute; top: 3px; width: 12px; height: 20px; border-radius: 4px;
+  background: radial-gradient(circle at 40% 35%, #c0364e, #4a0a17); }
+.ur-roll::before { left: -9px; } .ur-roll::after { right: -9px; }
+.ur-sheet { position: relative; margin: -6px 0; padding: 34px 34px 30px; overflow-y: auto; max-height: 64vh; color: #2c2340;
+  background:
+    linear-gradient(90deg, rgba(120, 90, 50, .22), transparent 14px, transparent calc(100% - 14px), rgba(120, 90, 50, .22)),
+    radial-gradient(circle at 70% 20%, rgba(150, 110, 60, .1), transparent 40%),
+    repeating-linear-gradient(transparent 0 27px, rgba(120, 90, 60, .1) 27px 28px),
+    linear-gradient(#f1e5cb, #e3d1ad);
+  animation: ur-open .8s cubic-bezier(.3, .8, .3, 1); }
+.ur-sheet .dk-draft-date { top: 12px; right: 16px; }
+@keyframes ur-open { from { max-height: 0; padding-top: 0; padding-bottom: 0; } }
+.dk-unroll .dk-uf-close { margin-top: 18px; color: #e8cfa2; }
+@media (prefers-reduced-motion: reduce) { .ur-sheet { animation: none; } }
 
 /* props: inkwell and quill, a pocket watch, a candle in a brass holder. They stand on one line along the
    back of the desk, each with a soft contact shadow, and they respond to the visitor (see desk.js). */

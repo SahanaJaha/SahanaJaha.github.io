@@ -283,12 +283,24 @@
   function drafts(list) {
     const row = root.querySelector(".dk-draft-row");
     const live = list.filter(d => d.state !== "crumpled").sort((a, b) => (b.date || "").localeCompare(a.date || ""));
-    row.innerHTML = live.length ? live.slice(0, 4).map(d => `
-      <article class="dk-draft" style="--r:${(((hash(d.id || d.text) % 9) - 4) * 0.8).toFixed(1)}deg">
-        <span class="dk-draft-date">${pretty(d.date)}</span>
-        <div class="dk-draft-text">${ink(d.text)}<span class="dk-trail">…</span></div>
-      </article>`).join("")
-      : `<article class="dk-draft empty" style="--r:-1.5deg"><div class="dk-draft-text">nothing half-finished right now<span class="dk-trail">…</span></div></article>`;
+    // each draft is a loosely rolled scroll tossed on the desk: a few words peek out of the unrolled end,
+    // and clicking it unrolls the whole thing, however long
+    const peek = d => d.text.replace(/~~(.+?)~~/g, "").split(/\n/).map(x => x.trim()).filter(Boolean).slice(0, 2).join(" / ");
+    row.innerHTML = live.length ? live.slice(0, 6).map((d, i) => {
+      const h = hash(d.id || d.text);
+      const tilt = ((h % 23) - 11) * 0.9;                       // degrees, the same every visit
+      const len = 150 + Math.min(80, d.text.length / 6) + (h >>> 6) % 20;
+      return `<button class="scroll" type="button" data-draft="${i}" style="--r:${tilt.toFixed(1)}deg;--w:${Math.round(len)}px;--y:${(h >>> 11) % 14}px"
+        aria-label="Unroll a draft from ${pretty(d.date) || "some night"}">
+        <span class="sc-sheet"><span class="sc-peek">${esc(peek(d))}</span></span>
+        <span class="sc-roll"><span class="sc-tie"></span></span>
+      </button>`;
+    }).join("")
+      : `<div class="scroll empty" style="--r:-4deg;--w:200px;--y:0px"><span class="sc-sheet"><span class="sc-peek">nothing half-finished right now</span></span><span class="sc-roll"></span></div>`;
+    row.onclick = e => {
+      const b = e.target.closest("[data-draft]");
+      if (b) unroll(live[b.dataset.draft]);
+    };
 
     const scraps = list.filter(d => d.state === "crumpled").sort((a, b) => (b.date || "").localeCompare(a.date || "")).slice(0, 8);
     root.querySelector(".dk-balls").innerHTML = scraps.map((d, i) => {
@@ -303,6 +315,27 @@
       const b = e.target.closest("[data-scrap]");
       if (b) unfold(scraps[b.dataset.scrap]);
     };
+  }
+  let unrollDlg;
+  function unroll(d) {
+    if (!unrollDlg) {
+      unrollDlg = document.createElement("dialog");
+      unrollDlg.className = "dk-unroll";
+      document.body.append(unrollDlg);
+      unrollDlg.addEventListener("click", e => { if (e.target === unrollDlg || e.target.closest(".dk-uf-close")) unrollDlg.close(); });
+    }
+    unrollDlg.innerHTML = `
+      <div class="ur">
+        <span class="ur-roll"></span>
+        <div class="ur-sheet">
+          <span class="dk-draft-date">${pretty(d.date)} · unfinished</span>
+          <div class="dk-uf-text">${ink(d.text)}<span class="dk-trail">…</span></div>
+        </div>
+        <span class="ur-roll"></span>
+        <button class="dk-uf-close" type="button">roll it back up</button>
+      </div>`;
+    unrollDlg.showModal();
+    unrollDlg.querySelector(".ur-sheet").scrollTop = 0;
   }
   let unfoldDlg;
   function unfold(d) {
