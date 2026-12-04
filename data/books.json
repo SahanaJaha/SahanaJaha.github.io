@@ -11,6 +11,13 @@
       "status": "reading",
       "started": "2026-12-04",
       "progress": 10
+    },
+    {
+      "title": "Beartown",
+      "author": "Fredrik Backman",
+      "cover": "https://covers.openlibrary.org/b/id/11202500-L.jpg",
+      "pages": 432,
+      "status": "want"
     }
   ]
 }
