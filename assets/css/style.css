@@ -669,7 +669,7 @@ button.chip.on { background: var(--crimson); color: #fff; border-color: var(--cr
 .rec-form:focus-within { transform: rotate(0); }
 .rec-form::before { content: ""; position: absolute; top: 0; bottom: 0; left: 56px; width: 1px; background: rgba(255, 61, 100, .28); } /* margin rule */
 .rc-head { display: flex; justify-content: space-between; gap: 10px; font-family: var(--mono); font-size: .66rem; letter-spacing: .14em;
-  text-transform: uppercase; color: var(--ember); padding-left: 40px; margin-bottom: 8px; }
+  text-transform: uppercase; color: var(--ember); padding-left: 40px; padding-right: 80px; margin-bottom: 8px; }
 .rc-no { color: #d6b06a; }
 .rec-form h3 { padding-left: 40px; margin-bottom: 2px; font-size: 1.7rem; }
 .rc-sub { padding-left: 40px; color: var(--text-soft); font-size: .9rem; margin-bottom: 14px; padding-right: 90px; }
@@ -691,7 +691,7 @@ button.chip.on { background: var(--crimson); color: #fff; border-color: var(--cr
 .rc-pocket { position: absolute; top: 18px; right: -30px; width: 130px; padding: 4px 0; transform: rotate(35deg); text-align: center;
   background: rgba(214,176,106,.14); border-top: 1px solid rgba(214,176,106,.35); border-bottom: 1px solid rgba(214,176,106,.35); }
 .rc-pocket span { font-family: var(--mono); font-size: .56rem; letter-spacing: .2em; color: #d6b06a; }
-.rc-stamp { position: absolute; right: 34px; bottom: 30px; padding: 6px 16px; border: 3px double var(--glow); border-radius: 8px; color: var(--glow);
+.rc-stamp { position: absolute; right: 60px; top: 92px; padding: 6px 16px; border: 3px double var(--glow); border-radius: 8px; color: var(--glow);
   font-family: var(--mono); font-size: 1.2rem; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; text-align: center; line-height: 1.1;
   opacity: 0; transform: rotate(-14deg) scale(2.2); pointer-events: none; mix-blend-mode: screen; }
 .rc-stamp small { display: block; font-size: .55rem; letter-spacing: .3em; }
