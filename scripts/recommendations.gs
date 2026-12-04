@@ -7,7 +7,9 @@
  *    (Email with links is the fallback if Telegram isn't set up or fails.)
  * 2. The Telegram bot manages the whole Library: send a title to add a book, tap buttons to
  *    move it between shelves, rate it, favourite it, update progress; reply to a book with a
- *    note, "quote: ...", or "40%". Only messages from Sahana's own chat are obeyed.
+ *    note, "quote: ...", "margin: ...", or "40%". Only messages from Sahana's own chat are obeyed.
+ * 3. The Writing Desk (writing-desk.html): /draft puts a half-finished draft on the desk, /scrap
+ *    crumples one into the bin, /desk lists them with buttons. Stored in data/desk.json.
  *
  * Everything is stored in data/books.json of the website repo (read and written through the
  * GitHub API), so the website itself stays static and fast.
@@ -28,6 +30,7 @@
 const APP_URL = "https://script.google.com/macros/s/AKfycbzyvg7TV6CpZdQTcCvVGSZeORV00JIWJrZs1Wi8nYIzsnuvKfIdbmdlZxpHtTtyloi5Iw/exec";
 const REPO = "SahanaJaha/SahanaJaha.github.io";
 const BOOKS_PATH = "data/books.json";
+const DESK_PATH = "data/desk.json";
 const MAX = { title: 150, author: 100, name: 60, why: 500 };
 const HOURLY_LIMIT = 30; // visitor submissions per hour, all together, to blunt spam
 const TZ = "Asia/Kolkata";
@@ -47,11 +50,30 @@ const HELP = [
   "• Send me any book title (or “title by author”) to add it. I find the cover; you pick the shelf.",
   "• /nightstand /devoured /someday /doorstep: open a shelf, then tap a book.",
   "• On a book: buttons move it between shelves, rate it, favourite it, or bump the progress.",
-  "• Reply to a book with a note to save it as your review, “quote: …” for a favourite quote, or “40%” for progress.",
+  "• Reply to a book with a note to save it as your review, or “40%” for progress.",
+  "• Marginalia: reply to a book with “quote: the line // my note” (the note and a “p. 42” are optional). “margin: …” scribbles a note beside your latest quote; “unquote” removes it.",
   "• /find title: open a book you've logged.   /goal 30: set this year's reading challenge.",
+  "",
+  "✒️ <b>The writing desk</b>",
+  "• /draft your lines: lay a half-finished draft on the desk (new lines are fine, ~~strike~~ crosses words out).",
+  "• /scrap your lines: crumple one straight into the bin.   /desk: see them all, crumple, uncrumple or clear.",
+  "• Reply to a draft with new text to keep writing it.",
   "",
   "<i>I check my messages about once a minute, and the website updates a minute or two after a change.</i>",
 ].join("\n");
+
+const COMMANDS = [
+  { command: "nightstand", description: "🕯 What I'm reading" },
+  { command: "devoured", description: "📚 Books I've finished" },
+  { command: "someday", description: "🌙 The Someday Pile" },
+  { command: "doorstep", description: "💌 Recommended to me" },
+  { command: "find", description: "Open a book: /find title" },
+  { command: "goal", description: "Reading challenge: /goal 30" },
+  { command: "draft", description: "✒️ Lay a draft on the writing desk" },
+  { command: "scrap", description: "🗑 Crumple a draft into the bin" },
+  { command: "desk", description: "✒️ What's on the writing desk" },
+  { command: "help", description: "How this works" },
+];
 
 /* ======================= setup ======================= */
 
@@ -75,20 +97,18 @@ function connectTelegram() {
   if (!msg && !prop("TG_CHAT")) throw new Error("No message found. Open your bot in Telegram, press Start or send it 'hi', then run this again.");
   if (msg) PropertiesService.getScriptProperties().setProperty("TG_CHAT", String(msg.chat.id));
   if (updates.length) PropertiesService.getScriptProperties().setProperty("TG_OFFSET", String(updates[updates.length - 1].update_id + 1));
-  tg("setMyCommands", { commands: [
-    { command: "nightstand", description: "🕯 What I'm reading" },
-    { command: "devoured", description: "📚 Books I've finished" },
-    { command: "someday", description: "🌙 The Someday Pile" },
-    { command: "doorstep", description: "💌 Recommended to me" },
-    { command: "find", description: "Open a book: /find title" },
-    { command: "goal", description: "Reading challenge: /goal 30" },
-    { command: "help", description: "How this works" },
-  ] });
+  tg("setMyCommands", { commands: COMMANDS });
   if (!ScriptApp.getProjectTriggers().some(function (t) { return t.getHandlerFunction() === "poll"; })) {
     ScriptApp.newTrigger("poll").timeBased().everyMinutes(1).create();
   }
   say("✦ Hello from your Library! Recommendations will arrive here, and you can manage your shelves from this chat.\n\n" + HELP);
   if (!prop("GH_TOKEN")) say("⚠️ One more thing: add GH_TOKEN in Script Properties so I can update the website.");
+}
+
+// Run once after updating this script: refreshes the / menu in Telegram (nothing else changes).
+function refreshCommands() {
+  tg("setMyCommands", { commands: COMMANDS });
+  say("✦ I've learnt some new tricks: marginalia and the writing desk.\n\n" + HELP);
 }
 
 /* ======================= small helpers ======================= */
@@ -153,30 +173,37 @@ function gh(method, path, body) {
   const r = UrlFetchApp.fetch("https://api.github.com/repos/" + REPO + "/contents/" + path, opts);
   return { code: r.getResponseCode(), json: JSON.parse(r.getContentText() || "{}") };
 }
-function loadLibrary() {
-  const r = gh("get", BOOKS_PATH + "?ref=master");
-  if (r.code !== 200) throw new Error("Couldn't read the library from GitHub (" + r.code + ").");
+// Read a JSON file from the website repo (a missing file counts as empty).
+function loadJson(path) {
+  const r = gh("get", path + "?ref=master");
+  if (r.code === 404) return { data: {}, sha: null };
+  if (r.code !== 200) throw new Error("Couldn't read " + path + " from GitHub (" + r.code + ").");
   const raw = Utilities.newBlob(Utilities.base64Decode(r.json.content.replace(/\n/g, ""))).getDataAsString("UTF-8");
-  const data = JSON.parse(raw);
-  data.books = data.books || [];
-  data.challenge = data.challenge || {};
-  return { data: data, sha: r.json.sha };
+  return { data: JSON.parse(raw), sha: r.json.sha };
 }
-// Read books.json, let fn change it, write it back (retrying if something else committed meanwhile).
+// Read a JSON file, let fn change it, write it back (retrying if something else committed meanwhile).
 // fn returns false to skip saving.
-function changeLibrary(message, fn) {
+function changeJson(path, message, shape, fn) {
   for (let attempt = 0; attempt < 4; attempt++) {
-    const lib = loadLibrary();
-    const result = fn(lib.data);
+    const file = loadJson(path);
+    shape(file.data);
+    const result = fn(file.data);
     if (result === false) return false;
-    const content = Utilities.base64Encode(JSON.stringify(lib.data, null, 2) + "\n", Utilities.Charset.UTF_8);
-    const r = gh("put", BOOKS_PATH, { message: "Library: " + message, content: content, sha: lib.sha, branch: "master" });
+    const body = { message: message, content: Utilities.base64Encode(JSON.stringify(file.data, null, 2) + "\n", Utilities.Charset.UTF_8), branch: "master" };
+    if (file.sha) body.sha = file.sha;
+    const r = gh("put", path, body);
     if (r.code === 200 || r.code === 201) return result;
     if (r.code !== 409 && r.code !== 422) throw new Error("Couldn't save to GitHub (" + r.code + "): " + (r.json.message || ""));
     Utilities.sleep(1500);
   }
   throw new Error("GitHub was busy; please try that again.");
 }
+function shapeLibrary(data) { data.books = data.books || []; data.challenge = data.challenge || {}; }
+function shapeDesk(data) { data.drafts = data.drafts || []; }
+function loadLibrary() { const f = loadJson(BOOKS_PATH); shapeLibrary(f.data); return f; }
+function changeLibrary(message, fn) { return changeJson(BOOKS_PATH, "Library: " + message, shapeLibrary, fn); }
+function loadDesk() { const f = loadJson(DESK_PATH); shapeDesk(f.data); return f; }
+function changeDesk(message, fn) { return changeJson(DESK_PATH, "Desk: " + message, shapeDesk, fn); }
 function findById(data, id) { return data.books.filter(function (b) { return bookId(b) === id; })[0]; }
 
 /* ======================= Open Library lookup ======================= */
@@ -218,8 +245,13 @@ function cardText(b) {
   if (b.fav) out.push("✦ a favourite");
   if (b.why) out.push("💬 <i>“" + esc(b.why.slice(0, 200)) + "”</i>");
   if (b.review) out.push("✎ " + esc(b.review.slice(0, 300)) + (b.review.length > 300 ? "…" : ""));
-  if (b.quote) out.push("❝ <i>" + esc(b.quote.slice(0, 200)) + "</i>");
-  out.push("", "<i>Reply with a note, “quote: …”, or a % to update.</i>");
+  const notes = margins(b);
+  if (notes.length) {
+    const last = notes[notes.length - 1];
+    out.push("❝ <i>" + esc(last.quote.slice(0, 200)) + "</i>" + (last.page ? " (p. " + esc(last.page) + ")" : "") +
+      (last.note ? "\n    ✍️ " + esc(last.note.slice(0, 160)) : "") + (notes.length > 1 ? "\n    <i>+ " + (notes.length - 1) + " more in the margins</i>" : ""));
+  }
+  out.push("", "<i>Reply with a note, “quote: … // my note”, “margin: …”, or a % to update.</i>");
   return out.join("\n");
 }
 function cardKeyboard(b) {
@@ -262,9 +294,9 @@ function poll() {
 
 // Feedback while a tap is being handled: a toast, and a "⏳ Saving…" keyboard for changes
 // (which also stops double taps). If it fails, the card gets a retry button.
-const TOAST = { ad: "Shelving it…", mv: "Moving it…", rt: "Rating…", pg: "Updating progress…", fv: "Saving…",
+const TOAST = { dk: "Saving…", ad: "Shelving it…", mv: "Moving it…", rt: "Rating…", pg: "Updating progress…", fv: "Saving…",
   ry: "Removing…", rc: "Filing it…", nx: "Finding the next match…", ty: "Using your spelling…", op: "Opening…", sh: "Opening the shelf…" };
-const WRITES = ["ad", "mv", "rt", "pg", "fv", "ry", "rc"];
+const WRITES = ["ad", "mv", "rt", "pg", "fv", "ry", "rc", "dk"];
 function setKeyboard(msg, rows) {
   tg("editMessageReplyMarkup", { chat_id: msg.chat.id, message_id: msg.message_id, reply_markup: { inline_keyboard: rows } });
 }
@@ -293,6 +325,8 @@ function onText(m) {
   const t = m.text.trim();
   const replyId = m.reply_to_message && idFromMarkup(m.reply_to_message.reply_markup);
   if (replyId) return onReplyToBook(replyId, t, m.reply_to_message);
+  const draftId = m.reply_to_message && draftIdFromMarkup(m.reply_to_message.reply_markup);
+  if (draftId && t.charAt(0) !== "/") return rewriteDraft(draftId, t, m.reply_to_message);
 
   let k;
   if (/^\/(start|help)\b/.test(t)) return say(HELP);
@@ -300,8 +334,27 @@ function onText(m) {
   if ((k = /^\/(nightstand|devoured|someday|doorstep)\b/.exec(t))) return listShelf(COMMAND_SHELF[k[1]]);
   if ((k = /^\/goal\s+(\d+)/.exec(t))) return setGoal(+k[1]);
   if ((k = /^\/find\s+(.+)/.exec(t))) return findBook(k[1]);
+  if ((k = /^\/(draft|scrap)(?:@\w+)?\s+([\s\S]+)/.exec(t))) return addDraft(k[2], k[1] === "scrap" ? "crumpled" : "draft");
+  if (/^\/(draft|scrap)\b/.test(t)) return say("Write the lines right after the command, like:\n<code>/draft the moon keeps borrowing\nmy name at night</code>");
+  if (/^\/desk\b/.test(t)) return showDesk();
   if (t.charAt(0) === "/") return say("I don't know that one yet. Send /help to see what I can do.");
   return startSearch(t);
+}
+
+// Marginalia: b.margins = [{ quote, note, page }]. An old single b.quote is folded in the first time it's touched.
+function margins(b) { return (b.quote ? [{ quote: b.quote }] : []).concat(b.margins || []); }
+function foldQuote(b) { if (b.quote) { b.margins = [{ quote: b.quote }].concat(b.margins || []); delete b.quote; } b.margins = b.margins || []; }
+function parseQuote(text) {
+  let quote = text, note = "", page = "";
+  const split = quote.split(/\s+\/\/\s*/);
+  if (split.length > 1) { quote = split[0]; note = split.slice(1).join(" // "); }
+  const p = /^\s*\(?p(?:age|g)?\.?\s*(\d+)\)?[:,.]?\s+([\s\S]+)$/i.exec(quote) || /^([\s\S]+?)\s*\(?p(?:age|g)?\.?\s*(\d+)\)?\s*$/i.exec(quote);
+  if (p) { if (/^\d+$/.test(p[1])) { page = p[1]; quote = p[2]; } else { quote = p[1]; page = p[2]; } }
+  quote = quote.trim().replace(/^["“”']+|["“”']+$/g, "").trim();
+  const m = { quote: clean(quote, 600) };
+  if (note.trim()) m.note = clean(note, 300);
+  if (page) m.page = page;
+  return m;
 }
 
 function onReplyToBook(id, t, cardMsg) {
@@ -312,7 +365,24 @@ function onReplyToBook(id, t, cardMsg) {
     const book = findById(data, id);
     if (!book) return false;
     if ((k = /^(\d{1,3})\s*%$/.exec(t))) { book.progress = Math.min(100, +k[1]); label = "progress " + book.progress + "%"; }
-    else if ((k = /^quote:\s*([\s\S]+)/i.exec(t))) { book.quote = k[1].trim(); label = "quote saved"; }
+    else if ((k = /^quote:\s*([\s\S]+)/i.exec(t))) {
+      const m = parseQuote(k[1]);
+      if (!m.quote) return false;
+      foldQuote(book); book.margins.push(m);
+      label = "quote added to the margins" + (m.note ? ", with your note" : "");
+    }
+    else if ((k = /^(?:margin|marginalia|scribble):\s*([\s\S]+)/i.exec(t))) {
+      foldQuote(book);
+      if (!book.margins.length) { label = "no quote to write beside yet. Add one with “quote: …” first"; return book; }
+      book.margins[book.margins.length - 1].note = clean(k[1], 300);
+      label = "note scribbled in the margin";
+    }
+    else if (/^unquote\b/i.test(t)) {
+      foldQuote(book);
+      if (!book.margins.length) { label = "there were no quotes to remove"; return book; }
+      book.margins.pop(); if (!book.margins.length) delete book.margins;
+      label = "last quote removed";
+    }
     else { book.review = t; label = "note saved"; }
     return book;
   });
@@ -326,6 +396,7 @@ function onButton(data, msg) {
   const op = p[0], id = p[1];
   if (op === "ad" || op === "nx" || op === "ty" || op === "x") return searchButton(op, id, p[2], msg);
   if (op === "rc") return recButton(+p[1], p[2], msg);
+  if (op === "dk") return deskButton(p[1], p[2], msg);
   if (op === "sh") return listShelf(p[1]);
   if (op === "op") {
     const b = findById(loadLibrary().data, id);
@@ -453,6 +524,67 @@ function setGoal(n) {
   const year = Utilities.formatDate(new Date(), TZ, "yyyy");
   changeLibrary("reading challenge " + year + ": " + n, function (data) { data.challenge[year] = n; return true; });
   say("🎯 Your " + year + " reading challenge is now <b>" + n + "</b> books.");
+}
+
+/* ======================= the writing desk (data/desk.json) ======================= */
+// drafts: [{ id, text, date, state: "draft" | "crumpled" }]. "draft" lies on the desk, "crumpled" is in the bin.
+
+function draftText(d) {
+  const where = d.state === "crumpled" ? "🗑 In the bin" : "✒️ On the desk";
+  return where + " · " + pretty(d.date) + "\n\n<i>" + esc(d.text.slice(0, 1500)) + "</i>\n\n<i>Reply with new text to keep writing it.</i>";
+}
+function draftKeyboard(d) {
+  return [[d.state === "crumpled" ? btn("📃 Uncrumple", "dk:" + d.id + ":draft") : btn("🗑 Crumple it", "dk:" + d.id + ":crumpled"),
+    btn("✕ Clear away", "dk:" + d.id + ":rm")]];
+}
+function draftIdFromMarkup(markup) {
+  const rows = (markup && markup.inline_keyboard) || [];
+  for (let i = 0; i < rows.length; i++) for (let j = 0; j < rows[i].length; j++) {
+    const m = /^dk:([0-9a-f]{8}):/.exec(rows[i][j].callback_data || "");
+    if (m) return m[1];
+  }
+  return null;
+}
+function addDraft(text, state) {
+  const wait = say(state === "crumpled" ? "🗑 Crumpling…" : "✒️ Laying it on the desk…");
+  const d = changeDesk(state === "crumpled" ? "crumple a draft" : "add a draft", function (data) {
+    const draft = { id: Utilities.getUuid().replace(/-/g, "").slice(0, 8), text: String(text).trim().slice(0, 1500), date: today(), state: state };
+    data.drafts.push(draft);
+    return draft;
+  });
+  return wait ? edit(wait, draftText(d), draftKeyboard(d)) : say(draftText(d), draftKeyboard(d));
+}
+function rewriteDraft(id, text, cardMsg) {
+  const d = changeDesk("keep writing a draft", function (data) {
+    const draft = data.drafts.filter(function (x) { return x.id === id; })[0];
+    if (!draft) return false;
+    draft.text = String(text).trim().slice(0, 1500);
+    draft.date = today();
+    return draft;
+  });
+  if (!d) return say("That draft isn't on the desk anymore.");
+  edit(cardMsg, draftText(d), draftKeyboard(d));
+  say("✒️ Draft updated.");
+}
+function deskButton(id, action, msg) {
+  const d = changeDesk(action === "rm" ? "clear away a draft" : action === "crumpled" ? "crumple a draft" : "uncrumple a draft", function (data) {
+    const draft = data.drafts.filter(function (x) { return x.id === id; })[0];
+    if (!draft) return false;
+    if (action === "rm") { data.drafts.splice(data.drafts.indexOf(draft), 1); draft.gone = true; }
+    else draft.state = action === "crumpled" ? "crumpled" : "draft";
+    return draft;
+  });
+  if (!d) return edit(msg, "That draft isn't on the desk anymore.", []);
+  if (d.gone) return edit(msg, "✕ Cleared away.", []);
+  edit(msg, draftText(d), draftKeyboard(d));
+}
+function showDesk() {
+  const drafts = loadDesk().data.drafts.slice().sort(function (a, b) { return String(b.date || "").localeCompare(String(a.date || "")); });
+  if (!drafts.length) return say("✒️ The desk is clear and the bin is empty.\n\nSend <code>/draft your lines</code> to lay something out.");
+  const out = drafts.filter(function (d) { return d.state !== "crumpled"; }), bin = drafts.filter(function (d) { return d.state === "crumpled"; });
+  say("✒️ <b>The writing desk</b>: " + out.length + " on the desk, " + bin.length + " in the bin.");
+  drafts.slice(0, 12).forEach(function (d) { say(draftText(d), draftKeyboard(d)); });
+  if (drafts.length > 12) say("<i>Showing the newest 12.</i>");
 }
 
 /* ======================= instant mode (Telegram webhook via a relay) ======================= */
