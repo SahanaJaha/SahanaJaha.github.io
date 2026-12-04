@@ -48,6 +48,13 @@
       "status": "reading",
       "started": "2026-12-05",
       "progress": 25
+    },
+    {
+      "title": "The Emperor of Gladness",
+      "author": "Ocean Vuong",
+      "cover": "https://covers.openlibrary.org/b/id/15146234-L.jpg",
+      "pages": 416,
+      "status": "want"
     }
   ]
 }
