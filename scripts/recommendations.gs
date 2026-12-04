@@ -18,6 +18,8 @@
  *   GH_TOKEN  GitHub fine-grained token: SahanaJaha.github.io only, Contents read and write
  *
  * Setup: run setup(), then connectTelegram() (after pressing Start in your bot).
+ * Instant replies (optional): deploy scripts/telegram-relay.js as a Cloudflare Worker, put its address
+ *   in Script Properties as RELAY_URL, run useInstantMode(). useMinuteMode() switches back.
  * Web app deployment: Execute as Me, access Anyone. After editing this code:
  *   Deploy > Manage deployments > pencil > Version: New version > Deploy (keeps the URL).
  */
@@ -241,7 +243,7 @@ function idFromMarkup(markup) {
 
 /* ======================= Telegram: polling and commands ======================= */
 
-// Runs every minute (trigger made by connectTelegram).
+// Runs every minute in minute mode (trigger made by connectTelegram; removed by useInstantMode).
 function poll() {
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(5000)) return;
@@ -258,13 +260,29 @@ function poll() {
   }
 }
 
+// Feedback while a tap is being handled: a toast, and a "⏳ Saving…" keyboard for changes
+// (which also stops double taps). If it fails, the card gets a retry button.
+const TOAST = { ad: "Shelving it…", mv: "Moving it…", rt: "Rating…", pg: "Updating progress…", fv: "Saving…",
+  ry: "Removing…", rc: "Filing it…", nx: "Finding the next match…", ty: "Using your spelling…", op: "Opening…", sh: "Opening the shelf…" };
+const WRITES = ["ad", "mv", "rt", "pg", "fv", "ry", "rc"];
+function setKeyboard(msg, rows) {
+  tg("editMessageReplyMarkup", { chat_id: msg.chat.id, message_id: msg.message_id, reply_markup: { inline_keyboard: rows } });
+}
+
 function handleUpdate(u) {
   const chat = prop("TG_CHAT");
   if (u.callback_query) {
-    const q = u.callback_query;
+    const q = u.callback_query, data = q.data || "", op = data.split(":")[0];
     if (!q.message || String(q.message.chat.id) !== chat) return;
-    tg("answerCallbackQuery", { callback_query_id: q.id });
-    return onButton(q.data || "", q.message);
+    if (op === "noop") return tg("answerCallbackQuery", { callback_query_id: q.id, text: "Still working on it…" });
+    tg("answerCallbackQuery", { callback_query_id: q.id, text: TOAST[op] || "" });
+    if (WRITES.indexOf(op) >= 0) setKeyboard(q.message, [[btn("⏳ Saving…", "noop")]]);
+    try {
+      return onButton(data, q.message);
+    } catch (e) {
+      if (WRITES.indexOf(op) >= 0) setKeyboard(q.message, [[btn("⚠️ That failed. Tap to try again", data)]]);
+      throw e;
+    }
   }
   const m = u.message;
   if (!m || String(m.chat.id) !== chat || !m.text) return; // only Sahana's own chat
@@ -288,6 +306,8 @@ function onText(m) {
 
 function onReplyToBook(id, t, cardMsg) {
   let k, label;
+  const wait = say("✎ Saving…");
+  const done = function (html) { return wait ? edit(wait, html, []) : say(html); };
   const b = changeLibrary("update a book", function (data) {
     const book = findById(data, id);
     if (!book) return false;
@@ -296,9 +316,9 @@ function onReplyToBook(id, t, cardMsg) {
     else { book.review = t; label = "note saved"; }
     return book;
   });
-  if (!b) return say("I couldn't find that book anymore.");
+  if (!b) return done("I couldn't find that book anymore.");
   showCard(b, cardMsg);
-  say("✎ " + label + " for <b>" + esc(b.title) + "</b>.");
+  done("✎ " + label + " for <b>" + esc(b.title) + "</b>.");
 }
 
 function onButton(data, msg) {
@@ -352,10 +372,11 @@ function moveTo(book, status) {
 /* ----- adding a book: search, pick the right edition, pick a shelf ----- */
 
 function startSearch(query) {
+  const wait = say("🔎 Looking up <b>" + esc(query) + "</b>…");
   const results = searchBooks(query);
   const token = Utilities.getUuid().slice(0, 8);
   CacheService.getScriptCache().put("s:" + token, JSON.stringify({ q: query, results: results.length ? results : [typedBook(query)], i: 0, found: results.length > 0 }), 21600);
-  showCandidate(token, null);
+  showCandidate(token, wait);
 }
 function showCandidate(token, msg) {
   const raw = CacheService.getScriptCache().get("s:" + token);
@@ -434,9 +455,49 @@ function setGoal(n) {
   say("🎯 Your " + year + " reading challenge is now <b>" + n + "</b> books.");
 }
 
+/* ======================= instant mode (Telegram webhook via a relay) ======================= */
+// Telegram can't call Apps Script directly (Google answers with a redirect, which Telegram treats as
+// an error), so a tiny Cloudflare Worker (scripts/telegram-relay.js) answers Telegram at once and
+// forwards each update here as ?tg=<secret>.
+
+// Put your Worker's address in Script Properties as RELAY_URL, then run this.
+function useInstantMode() {
+  const url = prop("RELAY_URL");
+  if (!url) throw new Error("Add RELAY_URL (your Cloudflare Worker address) in Script Properties first.");
+  const store = PropertiesService.getScriptProperties();
+  let secret = prop("TG_SECRET");
+  if (!secret) { secret = Utilities.getUuid().replace(/-/g, ""); store.setProperty("TG_SECRET", secret); }
+  if (!tg("setWebhook", { url: url, secret_token: secret, allowed_updates: ["message", "callback_query"] })) {
+    throw new Error("Telegram didn't accept the relay address. Check RELAY_URL.");
+  }
+  ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === "poll") ScriptApp.deleteTrigger(t); });
+  say("⚡ Instant mode is on. I'll answer right away now.");
+}
+// Back to checking once a minute (if the relay ever stops working).
+function useMinuteMode() {
+  tg("deleteWebhook", {});
+  if (!ScriptApp.getProjectTriggers().some(function (t) { return t.getHandlerFunction() === "poll"; })) {
+    ScriptApp.newTrigger("poll").timeBased().everyMinutes(1).create();
+  }
+  say("🕰 Back to checking my messages once a minute.");
+}
+function onWebhook(e) {
+  if (!prop("TG_SECRET") || e.parameter.tg !== prop("TG_SECRET")) return text("no");
+  const u = JSON.parse((e.postData && e.postData.contents) || "{}");
+  const cache = CacheService.getScriptCache();
+  if (!u.update_id || cache.get("u:" + u.update_id)) return text("ok"); // each update once
+  cache.put("u:" + u.update_id, "1", 21600);
+  const lock = LockService.getScriptLock();
+  lock.waitLock(25000); // one change at a time, so shelves never get out of step
+  try { handleUpdate(u); } catch (err) { console.log(err.stack || err); say("⚠️ " + esc(err.message || err)); }
+  finally { lock.releaseLock(); }
+  return text("ok");
+}
+
 /* ======================= visitor recommendations ======================= */
 
 function doPost(e) {
+  if (e && e.parameter && e.parameter.tg !== undefined) return onWebhook(e);
   const p = (e && e.parameter) || {};
   if (p.website || p.hp_shelfmark) return text("ok"); // honeypot: bots fill hidden fields
   const title = clean(p.title, MAX.title), author = clean(p.author, MAX.author);
