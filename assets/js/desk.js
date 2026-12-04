@@ -380,13 +380,13 @@
     </section>
 
     <section class="hg-panel" aria-label="Study hourglass">
-      <div class="hg" aria-hidden="true">
-        <div class="hg-glass">
-          <div class="hg-bulb top"><span class="hg-sand"></span></div>
-          <div class="hg-bulb bottom"><span class="hg-sand"></span></div>
+      <button class="hg" type="button" aria-label="Turn the hourglass to start">
+        <span class="hg-glass" aria-hidden="true">
+          <span class="hg-bulb top"><span class="hg-sand"></span></span>
+          <span class="hg-bulb bottom"><span class="hg-sand"></span></span>
           <span class="hg-stream"></span>
-        </div>
-      </div>
+        </span>
+      </button>
       <div class="hg-side">
         <div class="hg-k">Study hourglass</div>
         <div class="hg-time" role="timer">0:00:00</div>
@@ -550,10 +550,13 @@
     const frac = (ms % HOUR) / HOUR;
     hg.style.setProperty("--frac", frac.toFixed(4));
     hg.classList.toggle("running", T.running);
+    hg.classList.toggle("resting", !T.running && ms > 0);   // paused: laid on its side, so the sand stops
+    hg.setAttribute("aria-label", T.running ? "Lay the hourglass on its side to pause" : ms ? "Stand the hourglass up to carry on" : "Turn the hourglass to start");
     tools.querySelector(".hg-time").textContent = clock(ms);
     const left = HOUR - (ms % HOUR);
     tools.querySelector(".hg-sub").textContent = !ms ? "Turn the hourglass to begin."
-      : `${Math.ceil(left / 60000)} min to your ${T.awarded ? "next" : "first"} keepsake${T.running ? "" : " · paused"}`;
+      : T.running ? `${Math.ceil(left / 60000)} min to your ${T.awarded ? "next" : "first"} keepsake`
+      : `Resting on its side · ${Math.ceil(left / 60000)} min to go when you stand it up`;
     const today = (store.studied[dayKey()] || 0) + ms;
     const total = Object.values(store.studied).reduce((s, v) => s + v, 0) + ms;
     tools.querySelector(".hg-today").textContent = total >= 60000 ? `Today ${short(today)} · all time ${short(total)}` : "";
@@ -561,14 +564,18 @@
     document.title = T.running ? `⏳ ${clock(ms)} · Writing Desk` : baseTitle;
   }
   const baseTitle = document.title;
-  goBtn.addEventListener("click", () => {
+  function startStop(turn) {
     if (T.running) { T.banked = elapsed(); T.running = false; }
     else {
+      if (turn && !elapsed() && !reduce) { hg.classList.remove("flip"); void hg.offsetWidth; hg.classList.add("flip"); }   // a fresh start: turn it over
       T.running = true; T.since = Date.now();
       try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); } catch (e) { /* ignore */ }   // unlock sound on this tap
     }
     save(); tick();
-  });
+  }
+  goBtn.addEventListener("click", () => startStop(false));
+  hg.addEventListener("click", () => startStop(true));
+  hg.addEventListener("animationend", () => hg.classList.remove("flip"));
   tools.querySelector(".hg-stop").addEventListener("click", () => {
     const ms = elapsed();
     if (!ms) return;

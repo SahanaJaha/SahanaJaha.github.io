@@ -1328,7 +1328,13 @@ button.chip.on { background: var(--crimson); color: #fff; border-color: var(--cr
 .hg-panel { display: grid; grid-template-columns: auto 1fr; gap: 18px 26px; align-items: center; padding: 26px; border-radius: 12px; color: var(--text);
   background: repeating-linear-gradient(91deg, transparent 0 21px, rgba(0, 0, 0, .13) 22px, transparent 25px 57px), linear-gradient(#3d1a21, #260f14);
   box-shadow: inset 0 2px 0 rgba(255, 220, 200, .08), 0 16px 30px -14px rgba(0, 0, 0, .65); }
-.hg { --frac: 0; position: relative; width: 92px; height: 164px; }
+.hg { --frac: 0; position: relative; display: block; width: 92px; height: 164px; padding: 0; border: 0; background: none; font: inherit; color: inherit;
+  cursor: pointer; -webkit-tap-highlight-color: transparent; transition: rotate .7s cubic-bezier(.5, 0, .3, 1.2), scale .2s; }
+.hg:hover { scale: 1.04; }
+.hg:active { scale: .97; }
+.hg:focus-visible { outline: 2px solid #d6b06a; outline-offset: 8px; border-radius: 8px; }
+.hg.resting { rotate: 90deg; }
+.hg-glass, .hg-bulb, .hg-sand, .hg-stream { display: block; }
 .hg::before, .hg::after { content: ""; position: absolute; left: -4px; right: -4px; height: 12px; border-radius: 3px; z-index: 2;
   background: linear-gradient(#f3d48f, #8a6a32); box-shadow: 0 2px 4px rgba(0, 0, 0, .5); }
 .hg::before { top: 0; } .hg::after { bottom: 0; }
