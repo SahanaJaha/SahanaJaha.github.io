@@ -98,12 +98,26 @@ strong { color: #fff0f3; font-weight: 600; }
     linear-gradient(90deg, rgba(0,0,0,.4), transparent 16%, rgba(255,255,255,.07) 50%, transparent 84%, rgba(0,0,0,.4)),
     var(--c);
   box-shadow: inset 0 0 0 1px rgba(0,0,0,.35);
-  transition: height .35s cubic-bezier(.2,.8,.3,1), transform .35s cubic-bezier(.2,.8,.3,1), filter .35s, color .2s;
+  transition: --lift .35s cubic-bezier(.2,.8,.3,1), transform .35s cubic-bezier(.2,.8,.3,1), filter .35s, color .2s;
 }
-/* books stay standing on the shelf: hover nudges one up a little, and the current page's book
-   is pulled up tall (it grows from the shelf, so there's never a gap under it) */
-.nav-links a.book:hover { color: #fff; height: calc(var(--h) + 5px); }
-.nav-links a.book.active { color: #fff; height: calc(var(--h) + 14px); filter: brightness(1.18); }
+/* pulling a book: it lifts off the shelf and the gap underneath shows more of its spine (::after),
+   so it never floats. Hover lifts a little; the current page's book is pulled right up, and its
+   bookmark has slipped out and hangs over the shelf edge (::before). */
+@property --lift { syntax: "<length>"; inherits: true; initial-value: 0px; }
+.nav-links a.book { position: relative; --lift: 0px; transform: translateY(calc(var(--lift) * -1)); }
+.nav-links a.book::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 100%; height: var(--lift); pointer-events: none;
+  background: linear-gradient(90deg, rgba(0,0,0,.4), transparent 16%, rgba(255,255,255,.07) 50%, transparent 84%, rgba(0,0,0,.4)), var(--c);
+  box-shadow: inset 1px 0 0 rgba(0,0,0,.35), inset -1px 0 0 rgba(0,0,0,.35);
+}
+.nav-links a.book:hover { color: #fff; --lift: 5px; }
+.nav-links a.book.active { color: #fff; --lift: 14px; filter: brightness(1.18); }
+.nav-links a.book.active::before {
+  content: ""; position: absolute; left: 50%; top: calc(100% + var(--lift) - 1px); width: 9px; height: 26px; margin-left: -4px;
+  background: linear-gradient(90deg, #9c7a33, #e8c77f 45%, #b8913f); z-index: 2; pointer-events: none;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 76%, 0 100%); transform: rotate(12deg); transform-origin: top center;
+  filter: drop-shadow(0 2px 2px rgba(0,0,0,.6));
+}
 .nav-links a.book.play { color: #ffb3c1; }
 .site-header::after {   /* the shelf plank the spines stand on */
   content: ""; display: block; height: 8px;
@@ -132,8 +146,9 @@ strong { color: #fff0f3; font-weight: 600; }
       var(--c); }
   .nav-links { height: auto; }
   .nav-links li { height: auto; }
-  .nav-links a.book:hover { height: 40px; transform: translateX(4px); }
-  .nav-links a.book.active { height: 40px; transform: translateX(14px); }
+  .nav-links a.book::after, .nav-links a.book.active::before { display: none; }
+  .nav-links a.book:hover { transform: translateX(4px); }
+  .nav-links a.book.active { transform: translateX(14px); }
 }
 @media (prefers-reduced-motion: reduce) { .nav-links a.book { transition: none; } }
 
