@@ -993,3 +993,4 @@ button.chip.on { background: var(--crimson); color: #fff; border-color: var(--cr
   border: 1px solid var(--line); }
 @media (max-width: 1060px) { .sky { margin: 0 10px 10px auto; } .nav-toggle { margin-bottom: 10px; } }
 @media (prefers-reduced-motion: reduce) { .sky-face, .sky-face::before, .sky-face::after, .sky-btn { transition: none; } }
+.nav-wrap > .brand { order: 0; } .nav-wrap > .nav-links { order: 1; } .nav-wrap > .sky { order: 2; } .nav-wrap > .nav-toggle { order: 3; }
