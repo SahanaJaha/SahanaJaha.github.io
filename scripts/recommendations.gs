@@ -65,8 +65,9 @@ function telegram(textHtml, buttons) {
   return r.getResponseCode() === 200;
 }
 
-const clean = (v, n) => String(v || "").replace(/[\u0000-\u001f]+/g, " ").trim().slice(0, n);
-const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const ESCAPES = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+function clean(value, max) { return String(value || "").replace(/[\u0000-\u001f]+/g, " ").trim().slice(0, max); }
+function esc(str) { return String(str).replace(/[&<>"']/g, function (ch) { return ESCAPES[ch]; }); }
 
 // A visitor sends a recommendation.
 function doPost(e) {
@@ -146,8 +147,8 @@ function list() {
     .reverse(); // newest first
 }
 
-const text = s => ContentService.createTextOutput(s);
-const json = o => ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
-const page = msg => HtmlService.createHtmlOutput(
+function text(str) { return ContentService.createTextOutput(str); }
+function json(obj) { return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON); }
+function page(msg) { return HtmlService.createHtmlOutput(
   `<div style="font-family:Georgia,serif;font-size:18px;max-width:520px;margin:60px auto;padding:0 20px;line-height:1.5">${msg}
-   <p><a href="https://sahanajaha.github.io/library.html" target="_blank">Open the Library →</a></p></div>`).setTitle("Library");
+   <p><a href="https://sahanajaha.github.io/library.html" target="_blank">Open the Library →</a></p></div>`).setTitle("Library"); }
