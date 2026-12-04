@@ -3,7 +3,8 @@
    - home sidebar bookcase (#bookcase): reading now + favourites
    - a shelf of spines above the footer on every other page
    Clicking any spine or cover opens the book as an open-book card.
-   New books arrive through the "Log a book" GitHub issue form (scripts/log_book.py). */
+   New books arrive through the "Log a book" issue form in the private study-guides repo,
+   which runs scripts/log_book.py from this repo. */
 
 (() => {
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -17,6 +18,8 @@
   const THIS_YEAR = String(new Date().getFullYear());
 
   let books = [];
+  // Google Apps Script web app behind "Recommend me a book" (scripts/recommendations.gs). Empty = section hidden.
+  const RECS_URL = "";
 
   function spine(b, k = 1) {
     const h = hash(b.title + b.author);
@@ -48,6 +51,7 @@
     const when = b.status === "reading"
       ? `Reading now${b.progress ? ` · ${b.progress}% in` : ""}${b.started ? ` · since ${date(b.started)}` : ""}`
       : b.status === "want" ? "On the wishlist"
+      : b.status === "rec" ? `Recommended${b.from ? ` by ${esc(b.from)}` : ""}${b.date ? ` · ${date(b.date)}` : ""}`
       : `Finished${b.finished ? ` ${date(b.finished)}` : ""}`;
     dlg.innerHTML = `
       <button class="bk-close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
@@ -62,8 +66,8 @@
           ${b.tags?.length ? `<div class="bk-tags">${b.tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>` : ""}
         </div>
         <div class="bk-right">
-          <div class="bk-kicker">Marginalia</div>
-          ${b.review ? b.review.split(/\n{2,}/).map(p => `<p class="bk-note">${esc(p)}</p>`).join("") : `<p class="bk-note dim">No notes in the margins yet.</p>`}
+          <div class="bk-kicker">${b.status === "rec" ? "Why I should read it" : "Marginalia"}</div>
+          ${b.status === "rec" ? `<p class="bk-note ${b.why ? "" : "dim"}">${esc(b.why || "No reason given. A mystery recommendation.")}</p>` : b.review ? b.review.split(/\n{2,}/).map(p => `<p class="bk-note">${esc(p)}</p>`).join("") : `<p class="bk-note dim">No notes in the margins yet.</p>`}
           ${b.quote ? `<blockquote class="bk-quote">${esc(b.quote)}</blockquote>` : ""}
         </div>
       </div>`;
@@ -181,6 +185,46 @@
     });
   }
 
+  /* ---------- Recommended to me + the visitor form (Library page) ---------- */
+  function recommendations() {
+    const el = document.getElementById("recs");
+    if (!el || !RECS_URL) return;
+    el.innerHTML = `
+      <h2 class="section-title"><span class="glyph">✦</span>Recommended to me</h2>
+      <div class="rec-shelf"><p class="dim">Checking the mailbox…</p></div>
+      <form class="card rec-form" autocomplete="off">
+        <h3>Recommend me a book</h3>
+        <p class="dim">Something you think I'd love? Leave it here. I read every one, and the ones I pick up go on the shelf above.</p>
+        <div class="rec-grid">
+          <label>Title<input name="title" required maxlength="150"></label>
+          <label>Author<input name="author" required maxlength="100"></label>
+          <label>Your name <small>(optional)</small><input name="name" maxlength="60"></label>
+          <label class="rec-hp" aria-hidden="true">Website<input name="website" tabindex="-1"></label>
+        </div>
+        <label>Why I should read it <small>(optional)</small><textarea name="why" maxlength="500" rows="3"></textarea></label>
+        <button class="btn" type="submit"><i class="fa-solid fa-feather-pointed"></i> Send it my way</button>
+        <p class="rec-msg" role="status"></p>
+      </form>`;
+
+    const shelf = el.querySelector(".rec-shelf");
+    fetch(`${RECS_URL}?a=list`).then(r => r.json()).then(list => {
+      const recs = list.map(r => { const b = { ...r, status: "rec", i: books.length }; books.push(b); return b; });
+      shelf.innerHTML = recs.length
+        ? `<div class="lib-row">${recs.map(b => `<div class="slot">${spine(b, 1.1)}</div>`).join("")}</div>`
+        : `<p class="dim">No recommendations on the shelf yet. Be the first.</p>`;
+    }).catch(() => { shelf.innerHTML = `<p class="dim">The recommendations shelf is out of reach right now.</p>`; });
+
+    const form = el.querySelector(".rec-form"), msg = form.querySelector(".rec-msg"), btn = form.querySelector("button");
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      btn.disabled = true; msg.textContent = "Sending…";
+      fetch(RECS_URL, { method: "POST", mode: "no-cors", body: new URLSearchParams(new FormData(form)) })
+        .then(() => { form.reset(); msg.textContent = "Thank you! It's in my inbox now ✦"; })
+        .catch(() => { msg.textContent = "That didn't go through. Please try again in a bit."; })
+        .finally(() => { btn.disabled = false; });
+    });
+  }
+
   fetch("data/books.json", { cache: "no-cache" }).then(r => r.json()).then(d => {
     books = (d.books || []).map((b, i) => ({ ...b, i }));
     footerShelf();
@@ -189,5 +233,5 @@
   }).catch(() => {
     const el = document.getElementById("library");
     if (el) el.innerHTML = `<p class="dim">Couldn't open the library.</p>`;
-  });
+  }).finally(recommendations);
 })();
