@@ -1118,12 +1118,12 @@ button.chip.on { background: var(--crimson); color: #fff; border-color: var(--cr
 /* half-finished drafts */
 .dk-drafts { grid-area: drafts; }
 .dk-draft-row { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start; }
-.dk-draft { position: relative; width: min(250px, 100%); min-height: 150px; padding: 24px 18px 34px 34px; rotate: var(--r); color: #2c2340;
+.dk-draft { position: relative; width: min(250px, 100%); min-height: 150px; padding: 24px 18px 40px 34px; rotate: var(--r); color: #2c2340;
   background:
     linear-gradient(90deg, transparent 24px, rgba(196, 70, 90, .35) 24px 25px, transparent 25px),
     repeating-linear-gradient(transparent 0 25px, rgba(70, 100, 150, .2) 25px 26px),
     linear-gradient(#f4ecdc, #e9dfca);
-  clip-path: polygon(0 0, 100% 0, 100% 92%, 94% 96%, 86% 92%, 76% 97%, 66% 93%, 55% 98%, 44% 93%, 33% 97%, 22% 92%, 12% 97%, 0 93%);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), 94% calc(100% - 6px), 86% calc(100% - 14px), 76% calc(100% - 4px), 66% calc(100% - 12px), 55% 100%, 44% calc(100% - 12px), 33% calc(100% - 4px), 22% calc(100% - 14px), 12% calc(100% - 5px), 0 calc(100% - 12px));
   box-shadow: 0 10px 18px -8px rgba(0, 0, 0, .7); }
 .dk-draft-date { position: absolute; top: 7px; right: 12px; font-family: var(--mono); font-size: .56rem; letter-spacing: .08em; color: #7a6a7a; }
 .dk-draft-text, .dk-uf-text { font-family: "Caveat", cursive; font-size: 1.32rem; line-height: 26px; white-space: pre-wrap; }
