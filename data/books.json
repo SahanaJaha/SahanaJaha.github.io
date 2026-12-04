@@ -39,6 +39,14 @@
       "cover": "https://covers.openlibrary.org/b/id/15227635-L.jpg",
       "pages": 368,
       "status": "want"
+    },
+    {
+      "title": "King of Greed",
+      "author": "Ana Huang",
+      "cover": "https://covers.openlibrary.org/b/id/15277622-L.jpg",
+      "pages": 341,
+      "status": "reading",
+      "started": "2026-12-05"
     }
   ]
 }
