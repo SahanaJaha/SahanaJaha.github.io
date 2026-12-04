@@ -26,6 +26,61 @@ const QUOTES = [
   "“Even in the dark, some states are reachable.”",
 ];
 
+/* ---------- time of day ----------
+   Four looks, palest to darkest. "auto" follows the visitor's clock; the sky window in the header
+   lets them pick one. The inline script in each page's <head> applies it before first paint. */
+const PHASES = ["morning", "afternoon", "evening", "midnight"];
+const PHASE_LABEL = {
+  morning: ["Morning", "pale light, dust in a sunbeam"],
+  afternoon: ["Afternoon", "rose and sand, a high sun"],
+  evening: ["Evening", "dusk, and fireflies"],
+  midnight: ["Midnight", "candlelight and embers"],
+};
+function clockPhase(d = new Date()) {
+  const h = d.getHours();
+  return h >= 5 && h < 12 ? "morning" : h >= 12 && h < 17 ? "afternoon" : h >= 17 && h < 21 ? "evening" : "midnight";
+}
+function savedPhase() { try { return localStorage.getItem("phase") || "auto"; } catch { return "auto"; } }
+let phaseTimer;
+function applyPhase(choice, animate) {
+  const phase = choice === "auto" ? clockPhase() : choice;
+  const root = document.documentElement;
+  if (animate && root.dataset.phase !== phase) {
+    root.classList.add("phase-shift");
+    clearTimeout(phaseTimer);
+    phaseTimer = setTimeout(() => root.classList.remove("phase-shift"), 1000);
+  }
+  root.dataset.phase = phase;
+  const face = document.querySelector(".sky-btn .sky-face");
+  if (face) face.dataset.face = phase;
+  const btn = document.querySelector(".sky-btn");
+  if (btn) btn.setAttribute("aria-label", `Time of day: ${PHASE_LABEL[phase][0]}${choice === "auto" ? ", following the clock" : ""}. Change it`);
+  document.querySelectorAll(".sky-menu [data-choice]").forEach(b => b.setAttribute("aria-checked", String(b.dataset.choice === choice)));
+}
+function skyToggle() {
+  const wrap = document.querySelector(".sky");
+  if (!wrap) return;
+  const btn = wrap.querySelector(".sky-btn"), menu = wrap.querySelector(".sky-menu");
+  const close = () => { menu.hidden = true; btn.setAttribute("aria-expanded", "false"); };
+  btn.addEventListener("click", e => {
+    e.stopPropagation();
+    const open = menu.hidden;
+    menu.hidden = !open;
+    btn.setAttribute("aria-expanded", String(open));
+  });
+  menu.addEventListener("click", e => {
+    const b = e.target.closest("[data-choice]");
+    if (!b) return;
+    try { localStorage.setItem("phase", b.dataset.choice); } catch { /* private mode: still switch for this page */ }
+    applyPhase(b.dataset.choice, true);
+    close();
+  });
+  document.addEventListener("click", e => { if (!wrap.contains(e.target)) close(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+  applyPhase(savedPhase(), false);
+  setInterval(() => { if (savedPhase() === "auto") applyPhase("auto", true); }, 60000); // drift with the clock
+}
+
 function currentPage() {
   const p = location.pathname.split("/").pop();
   return p === "" ? "index.html" : p;
@@ -39,6 +94,16 @@ function renderHeader() {
   <header class="site-header">
     <nav class="nav-wrap" aria-label="Main">
       <a class="brand" href="index.html"><span class="sigil">SJ</span>Sahana Jahagirdar</a>
+      <div class="sky">
+        <button class="sky-btn" aria-haspopup="true" aria-expanded="false"><span class="sky-face" data-face="midnight"></span></button>
+        <div class="sky-menu" role="menu" hidden>
+          <div class="sky-title">Time of day</div>
+          ${PHASES.map(p => `<button role="menuitemradio" data-choice="${p}"><span class="sky-face" data-face="${p}"></span>
+            <span class="sky-txt"><b>${PHASE_LABEL[p][0]}</b><small>${PHASE_LABEL[p][1]}</small></span></button>`).join("")}
+          <button role="menuitemradio" data-choice="auto" class="sky-auto"><span class="sky-clock"><i class="fa-regular fa-clock"></i></span>
+            <span class="sky-txt"><b>Follow the clock</b><small>shifts with the time where you are</small></span></button>
+        </div>
+      </div>
       <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
       <ul class="nav-links">
         ${NAV.map(([href, label, cls], i) =>
@@ -93,14 +158,24 @@ function embers() {
     a: Math.random() * 0.6 + 0.2,
     t: Math.random() * Math.PI * 2,
   });
+  // morning: golden dust drifting down a sunbeam; afternoon: lazy warm motes;
+  // evening: blinking fireflies; midnight: rising embers
+  const STYLE = {
+    morning: { c: "214, 150, 60", up: -0.35, wander: 0.25, blink: false },
+    afternoon: { c: "222, 128, 84", up: 0.15, wander: 0.35, blink: false },
+    evening: { c: "222, 255, 150", up: 0.25, wander: 0.6, blink: true },
+    midnight: { c: "255, 80, 110", up: 1, wander: 0.15, blink: false },
+  };
   const tick = () => {
     ctx.clearRect(0, 0, w, h);
+    const st = STYLE[document.documentElement.dataset.phase] || STYLE.midnight;
     for (const p of parts) {
-      p.y -= p.vy; p.t += 0.01; p.x += p.vx + Math.sin(p.t) * 0.15;
-      if (p.y < -10) Object.assign(p, spawn(false));
+      p.y -= p.vy * st.up; p.t += 0.01; p.x += p.vx + Math.sin(p.t) * st.wander;
+      if (p.y < -10 || p.y > h + 12) Object.assign(p, spawn(false), st.up < 0 ? { y: -10 } : {});
+      const a = st.blink ? p.a * Math.max(0, Math.sin(p.t * 3 + p.r)) ** 2 : p.a;
       const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4);
-      g.addColorStop(0, `rgba(255, 80, 110, ${p.a})`);
-      g.addColorStop(1, "rgba(146, 34, 53, 0)");
+      g.addColorStop(0, `rgba(${st.c}, ${a})`);
+      g.addColorStop(1, `rgba(${st.c}, 0)`);
       ctx.fillStyle = g;
       ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 4, 0, Math.PI * 2); ctx.fill();
     }
@@ -185,6 +260,7 @@ function filters() {
 }
 
 renderHeader();
+skyToggle();
 renderFooter();
 embers();
 reveals();

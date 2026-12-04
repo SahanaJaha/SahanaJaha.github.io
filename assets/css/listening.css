@@ -2,13 +2,13 @@
 .lr-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 @media (max-width: 760px) { .lr-grid { grid-template-columns: 1fr; } }
 .lr-panel { position: relative; padding: 22px 24px; border-radius: var(--radius); border: 1px solid var(--line);
-  background: linear-gradient(160deg, rgba(39, 10, 22, .92), rgba(18, 4, 8, .92)); }
+  background: linear-gradient(160deg, rgb(var(--plum-rgb) / .92), rgb(var(--ink-rgb) / .92)); }
 .lr-wide { grid-column: 1 / -1; }
 .lr-panel h4 { font-size: 1.45rem; margin-bottom: 8px; }
 .lr-sub { color: var(--text-soft); font-size: .92rem; margin: 6px 0 0; }
 .lr-sub b { color: var(--text); }
 .lr-big { font-family: var(--serif); font-size: 3.4rem; font-weight: 600; line-height: 1; color: var(--glow);
-  text-shadow: 0 0 24px rgba(255, 61, 100, .35); margin-top: 6px; }
+  text-shadow: 0 0 24px rgb(var(--glow-rgb) / .35); margin-top: 6px; }
 .lr-big small { font-size: 1.4rem; color: var(--text-soft); }
 .lr-embed iframe { margin-top: 14px; border-radius: 12px; display: block; }
 .lr-panel .btn { margin-top: 14px; }
@@ -21,7 +21,7 @@
 
 /* crossover */
 .lr-crossover ul { list-style: none; padding: 0; margin: 10px 0 0; }
-.lr-crossover li { padding: 6px 0; border-bottom: 1px dashed rgba(146, 34, 53, .3); }
+.lr-crossover li { padding: 6px 0; border-bottom: 1px dashed rgb(var(--crimson-rgb) / .3); }
 .lr-crossover li span { color: var(--text-dim); font-size: .85rem; margin-left: 8px; }
 
 /* moon */
@@ -47,7 +47,7 @@
 .lr-col-head { font-family: var(--serif); font-size: 1.15rem; margin-bottom: 6px; }
 .lr-col-head small { font-family: var(--mono); font-size: .7rem; color: var(--text-dim); margin-left: 6px; text-transform: uppercase; letter-spacing: .1em; }
 .lr-flames ol { list-style: none; margin: 0; padding: 0; }
-.lr-flames li { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid rgba(146,34,53,.15); }
+.lr-flames li { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid rgb(var(--crimson-rgb) / .15); }
 .lr-flames .rank { font-family: var(--mono); color: var(--ember); width: 14px; }
 .lr-flames .mini { width: 36px; height: 36px; border-radius: 6px; object-fit: cover; flex-shrink: 0; }
 .lr-flames .cover-blank.mini { display: grid; place-items: center; background: var(--mauve); color: var(--text-dim); font-size: .75rem; }
@@ -61,8 +61,8 @@
 
 /* séance circle */
 .seance { position: relative; width: min(100%, 300px); aspect-ratio: 1; margin: 18px auto 30px; }
-.seance-ring { position: absolute; inset: 12%; border-radius: 50%; border: 1px dashed rgba(146, 34, 53, .6);
-  box-shadow: 0 0 40px rgba(146, 34, 53, .25) inset; animation: spin 60s linear infinite; }
+.seance-ring { position: absolute; inset: 12%; border-radius: 50%; border: 1px dashed rgb(var(--crimson-rgb) / .6);
+  box-shadow: 0 0 40px rgb(var(--crimson-rgb) / .25) inset; animation: spin 60s linear infinite; }
 .seance-centre { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 2rem; color: var(--crimson);
   text-shadow: 0 0 16px var(--glow); animation: pulse 3s ease-in-out infinite; }
 @keyframes pulse { 50% { opacity: .45; } }
@@ -90,8 +90,8 @@
   background:
     conic-gradient(from 25deg, rgba(255,255,255,.22), transparent 10%, transparent 40%, rgba(255,255,255,.16) 50%, transparent 60%, transparent 90%, rgba(255,255,255,.22)),
     repeating-radial-gradient(circle, #2e2328 0 1.5px, #45363d 1.5px 3px);
-  box-shadow: 0 0 0 2px #7a5f6a, 0 0 26px rgba(255, 61, 100, .35); transition: box-shadow .3s; }
-.wheel-disc:hover { box-shadow: 0 0 0 2px #7a5f6a, 0 0 36px rgba(255, 61, 100, .6); }
+  box-shadow: 0 0 0 2px #7a5f6a, 0 0 26px rgb(var(--glow-rgb) / .35); transition: box-shadow .3s; }
+.wheel-disc:hover { box-shadow: 0 0 0 2px #7a5f6a, 0 0 36px rgb(var(--glow-rgb) / .6); }
 .wheel-disc:focus-visible { outline: 2px solid var(--glow); outline-offset: 4px; }
 .wheel-label { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle, #d4475e, var(--crimson) 70%);
   font-family: var(--mono); font-size: .72rem; letter-spacing: .18em; color: #fff; }

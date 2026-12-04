@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>/* time of day, before first paint (see site.js) */(function(){var c="auto";try{c=localStorage.getItem("phase")||"auto"}catch(e){}var h=new Date().getHours();document.documentElement.dataset.phase=c!=="auto"?c:h>=5&&h<12?"morning":h>=12&&h<17?"afternoon":h>=17&&h<21?"evening":"midnight"})();</script>
   <title>Arcade · Sahana Jahagirdar</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="assets/css/style.css?v=33">
+  <link rel="stylesheet" href="assets/css/style.css?v=34">
   <link rel="stylesheet" href="assets/css/automata.css?v=4">
   <link rel="stylesheet" href="assets/css/games.css?v=1">
 </head>
@@ -41,7 +42,7 @@
   </div>
 </main>
 <div id="site-footer"></div>
-<script src="assets/js/site.js?v=5"></script>
+<script src="assets/js/site.js?v=6"></script>
 <script src="assets/js/shelf.js?v=10"></script>
 </body>
 </html>

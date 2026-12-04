@@ -8,14 +8,14 @@
 .ag-stats { display: flex; gap: 12px; flex-shrink: 0; }
 .ag-stats > div {
   text-align: center; border: 1px solid var(--line); border-radius: 10px; padding: 6px 14px; min-width: 64px;
-  background: rgba(9, 2, 5, .5);
+  background: rgb(var(--void-rgb) / .5);
 }
 .ag-stats span { display: block; font-family: var(--mono); font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--text-dim); }
 .ag-stats b { font-family: var(--sans); font-weight: 500; font-size: 1.4rem; color: var(--text); }
 @media (max-width: 600px) { .ag-top { flex-direction: column; } }
 
 .ag-svg { width: 100%; height: auto; display: block; margin: 8px 0 4px; max-height: 420px; }
-.ag-edge path { stroke: rgba(146, 34, 53, .75); stroke-width: 1.6; transition: stroke .2s, stroke-width .2s; }
+.ag-edge path { stroke: rgb(var(--crimson-rgb) / .75); stroke-width: 1.6; transition: stroke .2s, stroke-width .2s; }
 .ag-edge text { fill: var(--text-soft); font-family: var(--mono); font-size: 13px; }
 .ag-edge.hot path { stroke: var(--glow); stroke-width: 3; }
 .ag-edge.hot text { fill: #fff; }
