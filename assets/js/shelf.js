@@ -24,7 +24,7 @@
     const h = hash(b.title + b.author);
     const height = 76 + (h >>> 4) % 25;                       // % of the shelf height
     const width = Math.round((22 + Math.min(14, b.title.length * 0.45) + (h >>> 9) % 5) * k);
-    return `<button class="spine ${b.status === "want" ? "want" : ""}" data-book="${b.i}"
+    return `<button class="spine ${b.status === "want" ? "want" : ""} ${b.status === "reading" ? "reading" : ""}" data-book="${b.i}"
       style="--c:${colour(b)};--h:${height}%;--w:${width}px" title="${esc(b.title)} · ${esc(b.author)}"
       aria-label="${esc(b.title)} by ${esc(b.author)}">
       ${b.status === "reading" ? `<span class="bkmk" aria-hidden="true"></span>` : ""}

@@ -62,10 +62,56 @@
           <div class="dk-draft-row"></div>
         </section>
 
-        <div class="dk-props" aria-hidden="true">
-          <span class="dk-ring"></span>
-          <span class="dk-inkwell"><i class="fa-solid fa-feather-pointed"></i></span>
-          <span class="dk-candle"><span class="nt-candle"><i></i></span></span>
+        <div class="dk-props">
+          <button class="dk-prop dk-ink" type="button" aria-label="Dip the quill (types a new line)">
+            <svg viewBox="0 0 96 132" aria-hidden="true">
+              <defs>
+                <radialGradient id="dkGlass" cx=".32" cy=".28" r=".85"><stop offset="0" stop-color="#4a3a4e"/><stop offset=".5" stop-color="#1b111d"/><stop offset="1" stop-color="#060308"/></radialGradient>
+                <linearGradient id="dkBrass" x1="0" x2="1"><stop offset="0" stop-color="#5e4520"/><stop offset=".45" stop-color="#e2c27a"/><stop offset=".7" stop-color="#a8813f"/><stop offset="1" stop-color="#5e4520"/></linearGradient>
+                <linearGradient id="dkVane" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#9c8f80"/><stop offset=".45" stop-color="#ddd2c2"/><stop offset="1" stop-color="#f6f0e6"/></linearGradient>
+              </defs>
+              <g class="dk-quill">
+                <path d="M45 84 C 54 58, 70 30, 90 6" fill="none" stroke="#c9bba6" stroke-width="1.4" stroke-linecap="round"/>
+                <path d="M53 60 C 50 44, 62 24, 90 6 C 80 22, 68 40, 56 58 Z" fill="url(#dkVane)" opacity=".95"/>
+                <path d="M57 64 C 71 54, 84 34, 90 6 C 82 24, 72 44, 56 60 Z" fill="url(#dkVane)" opacity=".8"/>
+                <path d="M58 52 l-5 -3 M62 46 l-6 -4 M66 40 l-6 -5 M71 33 l-5 -6 M60 56 l6 -1 M65 50 l7 -1 M70 43 l7 -2 M75 36 l6 -3" stroke="rgba(110,95,85,.4)" stroke-width=".6"/>
+              </g>
+              <rect x="33" y="62" width="30" height="7" rx="2" fill="url(#dkBrass)"/>
+              <rect x="36" y="68" width="24" height="10" rx="2" fill="#120a14"/>
+              <path d="M16 86 Q16 77 26 77 H70 Q80 77 80 86 V118 Q80 128 70 128 H26 Q16 128 16 118 Z" fill="url(#dkGlass)"/>
+              <path d="M16 112 H80 V118 Q80 128 70 128 H26 Q16 128 16 118 Z" fill="rgba(20,8,28,.6)"/>
+              <rect x="22" y="84" width="3.5" height="30" rx="1.7" fill="rgba(255,255,255,.14)"/>
+              <path d="M24 82 Q25 79.5 29 79.5" stroke="rgba(255,255,255,.3)" stroke-width="2" stroke-linecap="round" fill="none"/>
+              <rect x="70" y="88" width="2" height="22" rx="1" fill="rgba(255,255,255,.06)"/>
+            </svg>
+          </button>
+          <button class="dk-prop dk-watch" type="button" aria-label="Pocket watch">
+            <svg viewBox="0 0 100 124" aria-hidden="true">
+              <defs>
+                <radialGradient id="dkCase" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#f6dc96"/><stop offset=".5" stop-color="#b38a42"/><stop offset="1" stop-color="#5a4019"/></radialGradient>
+                <radialGradient id="dkFace" cx=".45" cy=".4" r=".75"><stop offset="0" stop-color="#f7efe0"/><stop offset="1" stop-color="#ddd0b8"/></radialGradient>
+              </defs>
+              <circle cx="50" cy="9" r="6.5" fill="none" stroke="url(#dkBrass)" stroke-width="2.6"/>
+              <rect x="45" y="14" width="10" height="9" rx="2.5" fill="url(#dkBrass)"/>
+              <circle cx="50" cy="73" r="45" fill="url(#dkCase)"/>
+              <circle cx="50" cy="73" r="39.5" fill="none" stroke="rgba(60,40,15,.55)" stroke-width="1.2"/>
+              <circle cx="50" cy="73" r="37" fill="url(#dkFace)"/>
+              <g class="dk-ticks" stroke="#3a2a24" stroke-linecap="round"></g>
+              <text x="50" y="49" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="9" font-weight="600" fill="#3a2a24">XII</text>
+              <line class="dk-h" x1="50" y1="73" x2="50" y2="54" stroke="#2a1a16" stroke-width="2.6" stroke-linecap="round"/>
+              <line class="dk-m" x1="50" y1="73" x2="50" y2="45" stroke="#2a1a16" stroke-width="1.6" stroke-linecap="round"/>
+              <line class="dk-s" x1="50" y1="79" x2="50" y2="43" stroke="#8e1a2e" stroke-width=".8" stroke-linecap="round"/>
+              <circle cx="50" cy="73" r="2.2" fill="#8e1a2e"/>
+              <ellipse cx="38" cy="58" rx="16" ry="9" fill="rgba(255,255,255,.18)" transform="rotate(-30 38 58)"/>
+            </svg>
+          </button>
+          <button class="dk-prop dk-cdl" type="button" aria-label="Blow out the candle" aria-pressed="false">
+            <span class="cdl-flame"><span class="cdl-fl"></span></span>
+            <span class="cdl-smoke" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="cdl-wick"></span>
+            <span class="cdl-wax"></span>
+            <span class="cdl-holder"></span>
+          </button>
         </div>
       </div>
       <div class="desk-edge"></div>
@@ -145,6 +191,76 @@
     typing = setTimeout(step, 450);
   }
   root.querySelector(".tw-return").addEventListener("click", typeLine);
+
+  /* ---------- the props: they notice you ----------
+     - the candle flame leans away from the pointer and flutters when it moves fast nearby;
+       click to blow it out (the desk goes dim, a wisp of smoke) and again to relight
+     - the pocket watch keeps the visitor's real time
+     - dipping the quill in the ink types a fresh line */
+  const deskTop = root.querySelector(".desk-top");
+  const cdl = root.querySelector(".dk-cdl"), flame = cdl.querySelector(".cdl-flame");
+  let lean = 0, want = 0, flutter = 0, lastX = 0, lastY = 0, lastT = 0, raf = 0;
+  function placeGlow() {
+    const d = deskTop.getBoundingClientRect(), f = flame.getBoundingClientRect();
+    deskTop.style.setProperty("--lx", `${f.left + f.width / 2 - d.left}px`);
+    deskTop.style.setProperty("--ly", `${f.top + f.height / 2 - d.top}px`);
+  }
+  function animateFlame() {
+    lean += (want - lean) * 0.12;
+    flutter *= 0.92;
+    want *= 0.96;
+    flame.style.setProperty("--lean", `${lean.toFixed(2)}deg`);
+    flame.style.setProperty("--stretch", (1 + flutter * 0.25 + Math.abs(lean) / 90).toFixed(3));
+    flame.style.setProperty("--wobble", `${((Math.random() - 0.5) * flutter * 8).toFixed(2)}deg`);
+    raf = Math.abs(lean) > 0.05 || Math.abs(want) > 0.05 || flutter > 0.02 ? requestAnimationFrame(animateFlame) : 0;
+  }
+  if (!reduce) addEventListener("pointermove", e => {
+    if (cdl.classList.contains("out")) return;
+    const f = flame.getBoundingClientRect();
+    const dx = e.clientX - (f.left + f.width / 2), dy = e.clientY - (f.top + f.height / 2);
+    const dist = Math.hypot(dx, dy);
+    const near = Math.max(0, 1 - dist / 280);
+    if (!near) return;
+    const now = performance.now(), dt = Math.max(16, now - lastT);
+    const speed = Math.min(3, Math.hypot(e.clientX - lastX, e.clientY - lastY) / dt);
+    lastX = e.clientX; lastY = e.clientY; lastT = now;
+    want = Math.max(-28, Math.min(28, (dx > 0 ? 1 : -1) * near * (14 + speed * 10)));   // lean away from the pointer
+    flutter = Math.min(1, flutter + near * speed * 0.5);
+    if (!raf) raf = requestAnimationFrame(animateFlame);
+  }, { passive: true });
+  cdl.addEventListener("click", () => {
+    const out = !cdl.classList.contains("out");
+    cdl.classList.toggle("out", out);
+    cdl.classList.remove("relit"); void cdl.offsetWidth;
+    if (!out) cdl.classList.add("relit");
+    deskTop.classList.toggle("dim", out);
+    cdl.setAttribute("aria-pressed", out);
+    cdl.setAttribute("aria-label", out ? "Light the candle" : "Blow out the candle");
+  });
+  placeGlow();
+  addEventListener("resize", placeGlow);
+  setTimeout(placeGlow, 800);
+
+  const watch = root.querySelector(".dk-watch svg");
+  watch.querySelector(".dk-ticks").innerHTML = Array.from({ length: 12 }, (_, i) =>
+    i ? `<line x1="50" y1="39" x2="50" y2="${i % 3 ? 42 : 44}" stroke-width="${i % 3 ? 0.8 : 1.4}" transform="rotate(${i * 30} 50 73)"/>` : "").join("");
+  const hands = ["h", "m", "s"].map(k => watch.querySelector(".dk-" + k));
+  function setWatch() {
+    const d = new Date(), s = d.getSeconds(), m = d.getMinutes() + s / 60, h = (d.getHours() % 12) + m / 60;
+    [h * 30, m * 6, s * 6].forEach((a, i) => hands[i].setAttribute("transform", `rotate(${a} 50 73)`));
+    root.querySelector(".dk-watch").setAttribute("aria-label", `Pocket watch: ${d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}`);
+  }
+  setWatch();
+  setInterval(setWatch, 1000);
+  root.querySelector(".dk-watch").addEventListener("click", e => {
+    const w = e.currentTarget; w.classList.remove("tilt"); void w.offsetWidth; w.classList.add("tilt");
+  });
+
+  const inkwell = root.querySelector(".dk-ink");
+  inkwell.addEventListener("click", () => {
+    inkwell.classList.remove("dip"); void inkwell.offsetWidth; inkwell.classList.add("dip");
+    setTimeout(typeLine, reduce ? 0 : 650);
+  });
 
   /* ---------- manuscript pile: the newest poems ---------- */
   const SPOTS = [[20, 44, -2.5], [2, 14, -7], [28, 0, 5], [8, 30, 3.5], [16, 58, -4.5]];   // x %, y px, tilt

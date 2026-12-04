@@ -620,6 +620,7 @@ button.chip.on { background: var(--crimson); color: #fff; border-color: var(--cr
 .spine-star { font-size: .6rem; color: #d6b06a; margin-top: 4px; }
 /* books I'm reading keep a satin ribbon bookmark: it slips out from between the pages at the top,
    folds over the top edge and hangs down the side of the spine (clear of the title), ending in a swallowtail */
+.spine.reading { padding-left: 9px; }   /* room for the ribbon, so it never touches the title */
 .bkmk { position: absolute; top: -4px; left: 2px; width: 6px; height: 46%; pointer-events: none;
   filter: drop-shadow(1px 1px 1px rgb(0 0 0 / .65)); }
 .bkmk::before { content: ""; position: absolute; inset: 4px 0 0;              /* the hanging length */
@@ -1130,19 +1131,58 @@ button.chip.on { background: var(--crimson); color: #fff; border-color: var(--cr
 .dk-trail { color: rgba(44, 35, 64, .4); }
 .dk-draft.empty { color: #7a6a7a; }
 
-/* props: a coffee ring, the inkwell and quill, a candle */
-.dk-props { grid-area: props; position: relative; min-height: 150px; }
-.dk-ring { position: absolute; left: 8%; top: 18px; width: 92px; height: 92px; border-radius: 50%;
-  border: 5px solid rgba(70, 32, 18, .4); box-shadow: inset 0 0 6px rgba(70, 32, 18, .35); filter: blur(.4px); rotate: 20deg;
-  clip-path: polygon(0 0, 100% 0, 100% 70%, 60% 100%, 0 100%); }
-.dk-inkwell { position: absolute; right: 26%; bottom: 10px; width: 66px; height: 52px; border-radius: 16px 16px 10px 10px;
-  background: radial-gradient(circle at 32% 28%, #57364d, #10070d 70%); box-shadow: 0 10px 14px -6px rgba(0, 0, 0, .8), inset 0 -4px 8px rgba(0, 0, 0, .5); }
-.dk-inkwell::before { content: ""; position: absolute; left: 50%; top: -9px; width: 30px; height: 11px; margin-left: -15px; border-radius: 3px;
-  background: linear-gradient(#f3d48f, #8a6a32); }
-.dk-inkwell i { position: absolute; left: 14px; bottom: 34px; font-size: 4.4rem; color: #efe4d2; rotate: 8deg;
-  filter: drop-shadow(4px 6px 4px rgba(0, 0, 0, .5)); }
-.dk-candle { position: absolute; right: 8%; bottom: 10px; width: 26px; height: 44px; }
-.dk-candle .nt-candle { height: 44px; }
+/* props: inkwell and quill, a pocket watch, a candle in a brass holder. They stand on one line along the
+   back of the desk, each with a soft contact shadow, and they respond to the visitor (see desk.js). */
+.dk-props { grid-area: props; display: flex; align-items: flex-end; justify-content: space-evenly; gap: 18px; padding: 20px 0 6px; align-self: end; }
+.dk-prop { all: unset; position: relative; cursor: pointer; display: block; isolation: isolate; }
+.dk-prop::after { content: ""; position: absolute; left: 8%; right: 8%; bottom: -5px; height: 10px; border-radius: 50%; z-index: -1;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, .65), transparent); }
+.dk-prop:focus-visible { outline: 2px solid #d6b06a; outline-offset: 6px; border-radius: 6px; }
+.dk-prop svg { display: block; filter: drop-shadow(3px 5px 6px rgba(0, 0, 0, .45)); }
+.dk-ink svg { width: 84px; height: auto; }
+.dk-quill { transform-origin: 45px 84px; transition: transform .2s; }
+.dk-ink:hover .dk-quill { transform: rotate(-3deg); }
+.dk-ink.dip .dk-quill { animation: dk-dip .65s ease-in-out; }
+@keyframes dk-dip { 40% { transform: translate(-2px, 9px) rotate(2deg); } 70% { transform: translate(0, -3px) rotate(-2deg); } }
+.dk-watch svg { width: 86px; height: auto; transform-origin: 50% 100%; }
+.dk-watch.tilt svg { animation: dk-tilt .7s ease; }
+@keyframes dk-tilt { 30% { rotate: -8deg; } 60% { rotate: 5deg; } }
+.dk-s { transition: transform .15s cubic-bezier(.4, 2.2, .6, 1); }
+
+.dk-cdl { width: 58px; height: 150px; }
+.cdl-holder { position: absolute; left: 0; right: 0; bottom: 0; height: 16px; border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 30%, #f3d48f, #a8813f 50%, #4a3416); box-shadow: inset 0 -2px 3px rgba(0, 0, 0, .4); }
+.cdl-holder::before { content: ""; position: absolute; left: 50%; bottom: 7px; width: 24px; height: 12px; margin-left: -12px; border-radius: 3px 3px 6px 6px;
+  background: linear-gradient(90deg, #6e5124, #e2c27a 45%, #8a6a32); }
+.cdl-holder::after { content: ""; position: absolute; right: -9px; bottom: 4px; width: 14px; height: 12px; border: 3px solid #a8813f; border-left: 0; border-radius: 0 8px 8px 0; }
+.cdl-wax { position: absolute; left: 50%; bottom: 17px; width: 15px; height: 92px; margin-left: -7.5px; border-radius: 3px 3px 1px 1px;
+  background: linear-gradient(90deg, #cbbca2, #f6eedf 40%, #fffaf0 55%, #d8cab0); }
+.cdl-wax::before { content: ""; position: absolute; left: 2px; top: 0; width: 4px; height: 16px; border-radius: 0 0 3px 3px; background: #fbf4e6; }  /* a drip */
+.cdl-wax::after { content: ""; position: absolute; right: 1px; top: 0; width: 3px; height: 9px; border-radius: 0 0 2px 2px; background: #f1e7d4; }
+.cdl-wick { position: absolute; left: 50%; bottom: 108px; width: 2px; height: 7px; margin-left: -1px; background: #2a1a12; border-radius: 1px; }
+.cdl-flame { --lean: 0deg; --stretch: 1; --wobble: 0deg; position: absolute; left: 50%; bottom: 113px; width: 14px; height: 30px; margin-left: -7px;
+  transform-origin: 50% 100%; transform: skewX(var(--lean)) rotate(var(--wobble)) scaleY(var(--stretch)); transition: opacity .25s; }
+.cdl-fl { position: absolute; inset: 0; border-radius: 50% 50% 45% 45% / 62% 62% 38% 38%;
+  background: radial-gradient(ellipse at 50% 82%, #fff 0 12%, #ffeeb0 22%, #ffb347 48%, rgba(255, 110, 40, .55) 64%, transparent 74%);
+  box-shadow: 0 -4px 22px 6px rgba(255, 170, 80, .28); transform-origin: 50% 100%; animation: cdl-flicker 2.6s ease-in-out infinite; }
+.cdl-fl::after { content: ""; position: absolute; left: 50%; bottom: 3px; width: 6px; height: 8px; margin-left: -3px; border-radius: 50%;
+  background: radial-gradient(rgba(110, 150, 255, .75), transparent 70%); }
+@keyframes cdl-flicker { 0%, 100% { scale: 1 1; } 22% { scale: .96 1.05; } 47% { scale: 1.03 .95; } 71% { scale: .97 1.03; } }
+.cdl-smoke { position: absolute; left: 50%; bottom: 114px; width: 0; height: 0; }
+.cdl-smoke i { position: absolute; left: -3px; bottom: 0; width: 6px; height: 6px; border-radius: 50%; background: rgba(210, 200, 200, .5); opacity: 0; filter: blur(2px); }
+.dk-cdl.out .cdl-flame { opacity: 0; }
+.dk-cdl.out .cdl-smoke i { animation: cdl-smoke 2.2s ease-out forwards; }
+.dk-cdl.out .cdl-smoke i:nth-child(2) { animation-delay: .25s; } .dk-cdl.out .cdl-smoke i:nth-child(3) { animation-delay: .5s; }
+@keyframes cdl-smoke { 0% { opacity: .8; translate: 0 0; scale: 1; } 100% { opacity: 0; translate: 10px -70px; scale: 5; } }
+.dk-cdl.relit .cdl-flame { animation: cdl-relight .5s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes cdl-relight { from { opacity: 0; scale: .2; } }
+/* the candle lights the desk around it; blowing it out dims the desk */
+.desk-top::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; transition: opacity .8s;
+  background: radial-gradient(420px 300px at var(--lx, 85%) var(--ly, 70%), rgba(255, 180, 100, .13), transparent 70%); }
+.desk-top::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 30; opacity: 0; transition: opacity .8s;
+  background: radial-gradient(900px 600px at var(--lx, 85%) var(--ly, 70%), rgba(5, 1, 3, .15), rgba(5, 1, 3, .55)); }
+.desk-top.dim::after { opacity: 0; }
+.desk-top.dim::before { opacity: 1; }
 
 /* the bin */
 .dk-binwrap { position: absolute; right: 44px; top: 30px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
@@ -1179,8 +1219,9 @@ button.chip.on { background: var(--crimson); color: #fff; border-color: var(--cr
 @keyframes dk-uncrumple { from { scale: .2; rotate: -25deg; filter: blur(4px); opacity: 0; } }
 
 @media (max-width: 860px) {
-  .desk-top { grid-template-columns: 1fr; grid-template-areas: "tw" "pile" "drafts"; padding: 26px 16px 24px; gap: 30px; }
-  .dk-props { display: none; }
+  .desk-top { grid-template-columns: 1fr; grid-template-areas: "tw" "pile" "drafts" "props"; padding: 26px 16px 24px; gap: 30px; }
+  .dk-props { gap: 8px; }
+  .dk-ink svg { width: 70px; } .dk-watch svg { width: 72px; }
   .dk-pile { min-height: 340px; }
   .ms { width: 80%; }
   .tw-key { width: 18px; height: 18px; font-size: .5rem; }
