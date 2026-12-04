@@ -102,21 +102,42 @@
       </section>`);
   }
 
-  /* ---------- home sidebar bookcase ---------- */
+  /* ---------- home sidebar: the nightstand ----------
+     On top, the books I'm reading lie in a messy pile (each a little off-centre and tilted, but
+     the same every visit) beside a candle. Below the drawer, an open shelf holds the Someday Pile. */
   function bookcase() {
     const el = document.getElementById("bookcase");
     if (!el) return;
-    const rows = [
-      ["On the nightstand", books.filter(b => b.status === "reading")],
-      ["Favourites", books.filter(b => b.fav && b.status === "read")],
-    ].filter(([, list]) => list.length);
-    if (!rows.length) return;
-    el.innerHTML = `<div class="mini-kicker">✦ The bookcase</div>` + rows.map(([name, list]) => `
-      <div class="bc-shelf">
-        <div class="bc-label">${name}</div>
-        <div class="bc-row">${list.slice(0, 8).map(b => spine(b, 0.8)).join("")}</div>
-        <div class="plank thin"></div>
-      </div>`).join("") + `<a class="mini-more" href="library.html">Browse the whole library →</a>`;
+    const reading = books.filter(b => b.status === "reading").sort((a, b) => (b.started || "").localeCompare(a.started || ""));
+    const someday = books.filter(b => b.status === "want");
+    if (!reading.length && !someday.length) return;
+    const pile = reading.slice(0, 6).map(b => {
+      const h = hash(b.title + b.author);
+      const width = 62 + h % 30;                    // % of the tabletop
+      const shift = ((h >>> 5) % 25) - 12;          // px off-centre
+      const tilt = (((h >>> 10) % 9) - 4) * 0.55;   // degrees
+      const thick = 19 + (h >>> 14) % 7;            // px
+      return `<button class="nt-book" data-book="${b.i}" title="${esc(b.title)} · ${esc(b.author)}"
+        style="--c:${colour(b)};width:${width}%;height:${thick}px;translate:${shift}px 0;rotate:${tilt}deg">
+        <span>${esc(b.title)}</span></button>`;
+    }).join("");
+    el.innerHTML = `
+      <div class="mini-kicker">✦ The nightstand</div>
+      <div class="nt">
+        <div class="nt-pile">
+          ${pile || `<p class="nt-empty">nothing on the go</p>`}
+          <span class="nt-candle" aria-hidden="true"><i></i></span>
+        </div>
+        <div class="nt-top"></div>
+        <div class="nt-body">
+          <div class="nt-drawer"><span class="nt-knob"></span><span>someday ↓</span><span class="nt-knob"></span></div>
+          <div class="nt-shelf" aria-label="The Someday Pile">
+            ${someday.length ? someday.slice(0, 14).map(b => spine(b, 0.6)).join("") : `<span class="nt-empty">the someday pile is empty</span>`}
+          </div>
+        </div>
+        <div class="nt-legs"><i></i><i></i></div>
+      </div>
+      <a class="mini-more" href="library.html">Browse the whole library →</a>`;
     el.hidden = false;
   }
 
