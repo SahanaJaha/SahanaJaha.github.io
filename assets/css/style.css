@@ -848,7 +848,9 @@ button.chip.on { background: var(--crimson); color: #fff; border-color: var(--cr
     radial-gradient(circle, rgba(215, 205, 200, .07) 0 .6px, transparent 1.1px),
     linear-gradient(90deg, rgba(0, 0, 0, .4), rgba(195, 185, 182, .12) 50%, rgba(0, 0, 0, .4)),
     linear-gradient(transparent 5px, rgba(214, 176, 106, .3) 5px 6px, transparent 6px calc(100% - 6px), rgba(214, 176, 106, .3) calc(100% - 6px) calc(100% - 5px), transparent 0); }
-.tb.lean { transform-origin: bottom left; rotate: -15deg; margin-left: 2px; }
+/* a leaning book pivots on its bottom-left corner; its top-left corner rests on the neighbour's side,
+   so its foot sits h·sin(15°) ≈ 15px away from that neighbour */
+.tb.lean { transform-origin: bottom left; rotate: -15deg; margin-left: 15px; }
 @media (max-width: 600px) { .dusty.far { display: none; } .dusty.upright { left: auto !important; right: 8%; } }
 .cab-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
 .cab-feet { display: none; }
