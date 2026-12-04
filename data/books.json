@@ -2,5 +2,14 @@
   "challenge": {
     "2026": 24
   },
-  "books": []
+  "books": [
+    {
+      "title": "Milk Blood Heat",
+      "author": "Dantiel W. Moniz",
+      "cover": "https://covers.openlibrary.org/b/id/10405726-L.jpg",
+      "pages": 208,
+      "status": "reading",
+      "started": "2026-12-04"
+    }
+  ]
 }
