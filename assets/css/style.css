@@ -994,3 +994,11 @@ button.chip.on { background: var(--crimson); color: #fff; border-color: var(--cr
 @media (max-width: 1060px) { .sky { margin: 0 10px 10px auto; } .nav-toggle { margin-bottom: 10px; } }
 @media (prefers-reduced-motion: reduce) { .sky-face, .sky-face::before, .sky-face::after, .sky-btn { transition: none; } }
 .nav-wrap > .brand { order: 0; } .nav-wrap > .nav-links { order: 1; } .nav-wrap > .sky { order: 2; } .nav-wrap > .nav-toggle { order: 3; }
+/* dark objects (the reader's card, the open book, the cabinet's cubbies) keep their midnight inks
+   whatever the time of day, so their text stays readable on their own dark surfaces */
+.rec-form, .book-card, .cubby {
+  --void: #090205; --plum: #270a16; --wine: #51111f; --crimson: #922235; --ember: #d1495f; --glow: #ff3d64;
+  --text: #ecdfe3; --text-soft: #c4aeb6; --text-dim: #8f7480; --line: rgba(146, 34, 53, .35); --strong: #fff0f3;
+  --void-rgb: 9 2 5; --plum-rgb: 39 10 22; --wine-rgb: 81 17 31; --crimson-rgb: 146 34 53; --glow-rgb: 255 61 100; --text-rgb: 236 217 222;
+  color: var(--text); }
+.sky-txt { padding-right: 18px; }
