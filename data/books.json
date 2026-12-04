@@ -9,7 +9,8 @@
       "cover": "https://covers.openlibrary.org/b/id/10405726-L.jpg",
       "pages": 208,
       "status": "reading",
-      "started": "2026-12-04"
+      "started": "2026-12-04",
+      "progress": 10
     }
   ]
 }
