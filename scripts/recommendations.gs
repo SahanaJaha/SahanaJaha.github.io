@@ -1,78 +1,444 @@
 /**
- * Book recommendations for the Library page (Google Apps Script, runs in Sahana's Google account).
+ * Sahana's Library bot (Google Apps Script, runs in Sahana's Google account).
  *
- * Visitors send a book from the reader's card on library.html. It lands in the "Inbox" tab
- * of this spreadsheet and Sahana gets a Telegram message with Approve / Decline buttons
- * (or an email, if Telegram isn't connected or fails). Approved books move to the "Shelf"
- * tab, which the website reads (?a=list) and shows as "Recommended to me". Nothing
- * unapproved is ever shown publicly.
+ * 1. Visitor recommendations: the reader's card on library.html POSTs here. The book is
+ *    matched on Open Library (official title + cover) and sent to Sahana on Telegram with
+ *    buttons: onto the "Left on my doorstep" shelf, straight to "The Someday Pile", or decline.
+ *    (Email with links is the fallback if Telegram isn't set up or fails.)
+ * 2. The Telegram bot manages the whole Library: send a title to add a book, tap buttons to
+ *    move it between shelves, rate it, favourite it, update progress; reply to a book with a
+ *    note, "quote: ...", or "40%". Only messages from Sahana's own chat are obeyed.
  *
- * Setup (once):
- *   1. sheets.new, name it "Book recommendations".
- *   2. Extensions > Apps Script, replace everything with this file, Save.
- *   3. Pick "setup" in the function menu, Run, allow the permissions.
- *   4. Deploy > New deployment > type "Web app":
- *        Execute as: Me     Who has access: Anyone
- *      Deploy, and copy the Web app URL (ends in /exec) into APP_URL below and RECS_URL in assets/js/shelf.js.
- * Telegram (optional, recommended):
- *   5. In Telegram, message @BotFather: /newbot, pick a name, copy the token it gives you.
- *   6. Apps Script > Project Settings (gear) > Script Properties > Add: TG_TOKEN = that token.
- *   7. Open your new bot in Telegram and press Start (or send it "hi").
- *   8. Pick "connectTelegram" in the function menu and Run. Your bot says hello.
- * After editing this code: Deploy > Manage deployments > pencil > Version: New version > Deploy
- * (keeps the same URL).
+ * Everything is stored in data/books.json of the website repo (read and written through the
+ * GitHub API), so the website itself stays static and fast.
+ *
+ * Script Properties (Project Settings > Script Properties):
+ *   TG_TOKEN  Telegram bot token from @BotFather
+ *   TG_CHAT   filled in by connectTelegram()
+ *   GH_TOKEN  GitHub fine-grained token: SahanaJaha.github.io only, Contents read and write
+ *
+ * Setup: run setup(), then connectTelegram() (after pressing Start in your bot).
+ * Web app deployment: Execute as Me, access Anyone. After editing this code:
+ *   Deploy > Manage deployments > pencil > Version: New version > Deploy (keeps the URL).
  */
 
-// The public web-app URL. Approve/Decline links always use it, so they work from any account or device.
+// The public web-app URL (email Approve/Decline links use it).
 const APP_URL = "https://script.google.com/macros/s/AKfycbzyvg7TV6CpZdQTcCvVGSZeORV00JIWJrZs1Wi8nYIzsnuvKfIdbmdlZxpHtTtyloi5Iw/exec";
+const REPO = "SahanaJaha/SahanaJaha.github.io";
+const BOOKS_PATH = "data/books.json";
 const MAX = { title: 150, author: 100, name: 60, why: 500 };
-const HOURLY_LIMIT = 30; // submissions per hour from everyone together, to blunt spam
+const HOURLY_LIMIT = 30; // visitor submissions per hour, all together, to blunt spam
+const TZ = "Asia/Kolkata";
+
+// Shelf names match the website.
+const SHELVES = {
+  reading: { name: "On the nightstand", short: "Nightstand", icon: "🕯" },
+  read: { name: "Devoured", short: "Devoured", icon: "📚" },
+  want: { name: "The Someday Pile", short: "Someday", icon: "🌙" },
+  rec: { name: "Left on my doorstep", short: "Doorstep", icon: "💌" },
+};
+const COMMAND_SHELF = { nightstand: "reading", devoured: "read", someday: "want", doorstep: "rec" };
+
+const HELP = [
+  "✦ <b>Your Library bot</b>",
+  "",
+  "• Send me any book title (or “title by author”) to add it. I find the cover; you pick the shelf.",
+  "• /nightstand /devoured /someday /doorstep: open a shelf, then tap a book.",
+  "• On a book: buttons move it between shelves, rate it, favourite it, or bump the progress.",
+  "• Reply to a book with a note to save it as your review, “quote: …” for a favourite quote, or “40%” for progress.",
+  "• /find title: open a book you've logged.   /goal 30: set this year's reading challenge.",
+  "",
+  "<i>I check my messages about once a minute, and the website updates a minute or two after a change.</i>",
+].join("\n");
+
+/* ======================= setup ======================= */
 
 function setup() {
   const ss = SpreadsheetApp.getActive();
   const inbox = ss.getSheetByName("Inbox") || ss.insertSheet("Inbox");
   if (inbox.getLastRow() === 0) inbox.appendRow(["Received", "Title", "Author", "From", "Why", "Status", "Key"]);
-  const shelf = ss.getSheetByName("Shelf") || ss.insertSheet("Shelf");
-  if (shelf.getLastRow() === 0) shelf.appendRow(["Approved", "Title", "Author", "From", "Why"]);
+  inbox.getRange(1, 8, 1, 4).setValues([["Matched title", "Matched author", "Cover", "Pages"]]);
   const blank = ss.getSheetByName("Sheet1");
-  if (blank && ss.getSheets().length > 2 && blank.getLastRow() === 0) ss.deleteSheet(blank);
-  MailApp.getRemainingDailyQuota(); // asks for the email permission now rather than on the first visitor
-  UrlFetchApp.fetch("https://api.telegram.org", { muteHttpExceptions: true }); // and the "connect to external service" one
+  if (blank && ss.getSheets().length > 1 && blank.getLastRow() === 0) ss.deleteSheet(blank);
+  MailApp.getRemainingDailyQuota();                                          // email permission
+  UrlFetchApp.fetch("https://api.telegram.org", { muteHttpExceptions: true }); // outside-services permission
+  ScriptApp.getProjectTriggers();                                            // triggers permission
 }
 
-// Run once after messaging your bot: finds your chat with it and remembers it.
+// Run once after pressing Start in your bot: remembers your chat, adds the / menu, starts listening.
 function connectTelegram() {
-  const props = PropertiesService.getScriptProperties();
-  const token = props.getProperty("TG_TOKEN");
-  if (!token) throw new Error("Add TG_TOKEN in Project Settings > Script Properties first.");
-  const res = JSON.parse(UrlFetchApp.fetch(`https://api.telegram.org/bot${token}/getUpdates`).getContentText());
-  const msg = (res.result || []).map(u => u.message).filter(Boolean).pop();
-  if (!msg) throw new Error("No message found. Open your bot in Telegram, press Start or send it 'hi', then run this again.");
-  props.setProperty("TG_CHAT", String(msg.chat.id));
-  telegram("✦ Hello from your Library! Book recommendations will arrive here.", null);
-  Logger.log("Connected to Telegram chat " + msg.chat.id);
+  if (!prop("TG_TOKEN")) throw new Error("Add TG_TOKEN in Project Settings > Script Properties first.");
+  const updates = tg("getUpdates", { timeout: 0 }) || [];
+  const msg = updates.map(function (u) { return u.message; }).filter(Boolean).pop();
+  if (!msg && !prop("TG_CHAT")) throw new Error("No message found. Open your bot in Telegram, press Start or send it 'hi', then run this again.");
+  if (msg) PropertiesService.getScriptProperties().setProperty("TG_CHAT", String(msg.chat.id));
+  if (updates.length) PropertiesService.getScriptProperties().setProperty("TG_OFFSET", String(updates[updates.length - 1].update_id + 1));
+  tg("setMyCommands", { commands: [
+    { command: "nightstand", description: "🕯 What I'm reading" },
+    { command: "devoured", description: "📚 Books I've finished" },
+    { command: "someday", description: "🌙 The Someday Pile" },
+    { command: "doorstep", description: "💌 Recommended to me" },
+    { command: "find", description: "Open a book: /find title" },
+    { command: "goal", description: "Reading challenge: /goal 30" },
+    { command: "help", description: "How this works" },
+  ] });
+  if (!ScriptApp.getProjectTriggers().some(function (t) { return t.getHandlerFunction() === "poll"; })) {
+    ScriptApp.newTrigger("poll").timeBased().everyMinutes(1).create();
+  }
+  say("✦ Hello from your Library! Recommendations will arrive here, and you can manage your shelves from this chat.\n\n" + HELP);
+  if (!prop("GH_TOKEN")) say("⚠️ One more thing: add GH_TOKEN in Script Properties so I can update the website.");
 }
 
-// Sends a Telegram message with optional link buttons. Returns true if it went through.
-function telegram(textHtml, buttons) {
-  const props = PropertiesService.getScriptProperties();
-  const token = props.getProperty("TG_TOKEN"), chat = props.getProperty("TG_CHAT");
-  if (!token || !chat) return false;
-  const body = { chat_id: chat, text: textHtml, parse_mode: "HTML", disable_web_page_preview: true };
-  if (buttons) body.reply_markup = JSON.stringify({ inline_keyboard: [buttons] });
-  const r = UrlFetchApp.fetch(`https://api.telegram.org/bot${token}/sendMessage`,
-    { method: "post", payload: body, muteHttpExceptions: true });
-  return r.getResponseCode() === 200;
-}
+/* ======================= small helpers ======================= */
 
 const ESCAPES = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+function esc(str) { return String(str == null ? "" : str).replace(/[&<>"']/g, function (ch) { return ESCAPES[ch]; }); }
 function clean(value, max) { return String(value || "").replace(/[\u0000-\u001f]+/g, " ").trim().slice(0, max); }
-function esc(str) { return String(str).replace(/[&<>"']/g, function (ch) { return ESCAPES[ch]; }); }
+function norm(str) { return String(str || "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim(); }
+function prop(name) { return PropertiesService.getScriptProperties().getProperty(name); }
+function today() { return Utilities.formatDate(new Date(), TZ, "yyyy-MM-dd"); }
+function stars(n) { return n ? "★".repeat(n) + "☆".repeat(5 - n) : ""; }
+function pretty(iso) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || "");
+  return m ? Utilities.formatDate(new Date(+m[1], m[2] - 1, +m[3], 12), TZ, "d MMM yyyy") : "";
+}
+// Stable short id for a book, used in Telegram buttons.
+function bookId(b) {
+  const bytes = Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, norm(b.title) + "|" + norm(b.author), Utilities.Charset.UTF_8);
+  return bytes.slice(0, 5).map(function (x) { return ((x + 256) % 256).toString(16).padStart(2, "0"); }).join("");
+}
+function text(str) { return ContentService.createTextOutput(str); }
+function json(obj) { return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON); }
+function page(msg) {
+  return HtmlService.createHtmlOutput(
+    '<div style="font-family:Georgia,serif;font-size:18px;max-width:520px;margin:60px auto;padding:0 20px;line-height:1.5">' + msg +
+    '<p><a href="https://sahanajaha.github.io/library.html" target="_blank">Open the Library →</a></p></div>').setTitle("Library");
+}
 
-// A visitor sends a recommendation.
+/* ======================= Telegram ======================= */
+
+function tg(method, payload) {
+  const token = prop("TG_TOKEN");
+  if (!token) return null;
+  const r = UrlFetchApp.fetch("https://api.telegram.org/bot" + token + "/" + method, {
+    method: "post", contentType: "application/json", payload: JSON.stringify(payload || {}), muteHttpExceptions: true,
+  });
+  const res = JSON.parse(r.getContentText() || "{}");
+  if (!res.ok) console.log(method + " failed: " + r.getContentText());
+  return res.ok ? res.result : null;
+}
+function preview(cover) { return cover ? { url: cover, show_above_text: true, prefer_large_media: true } : { is_disabled: true }; }
+function say(html, keyboard, cover) {
+  const chat = prop("TG_CHAT");
+  if (!chat) return null;
+  return tg("sendMessage", { chat_id: chat, text: html, parse_mode: "HTML", link_preview_options: preview(cover),
+    reply_markup: { inline_keyboard: keyboard || [] } });
+}
+function edit(msg, html, keyboard, cover) {
+  return tg("editMessageText", { chat_id: msg.chat.id, message_id: msg.message_id, text: html, parse_mode: "HTML",
+    link_preview_options: preview(cover), reply_markup: { inline_keyboard: keyboard || [] } });
+}
+function btn(label, data) { return { text: label, callback_data: data }; }
+
+/* ======================= GitHub: data/books.json ======================= */
+
+function gh(method, path, body) {
+  const token = prop("GH_TOKEN");
+  if (!token) throw new Error("GH_TOKEN is missing in Script Properties, so I can't update the website.");
+  const opts = { method: method, muteHttpExceptions: true, headers: {
+    Authorization: "Bearer " + token, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" } };
+  if (body) { opts.contentType = "application/json"; opts.payload = JSON.stringify(body); }
+  const r = UrlFetchApp.fetch("https://api.github.com/repos/" + REPO + "/contents/" + path, opts);
+  return { code: r.getResponseCode(), json: JSON.parse(r.getContentText() || "{}") };
+}
+function loadLibrary() {
+  const r = gh("get", BOOKS_PATH + "?ref=master");
+  if (r.code !== 200) throw new Error("Couldn't read the library from GitHub (" + r.code + ").");
+  const raw = Utilities.newBlob(Utilities.base64Decode(r.json.content.replace(/\n/g, ""))).getDataAsString("UTF-8");
+  const data = JSON.parse(raw);
+  data.books = data.books || [];
+  data.challenge = data.challenge || {};
+  return { data: data, sha: r.json.sha };
+}
+// Read books.json, let fn change it, write it back (retrying if something else committed meanwhile).
+// fn returns false to skip saving.
+function changeLibrary(message, fn) {
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const lib = loadLibrary();
+    const result = fn(lib.data);
+    if (result === false) return false;
+    const content = Utilities.base64Encode(JSON.stringify(lib.data, null, 2) + "\n", Utilities.Charset.UTF_8);
+    const r = gh("put", BOOKS_PATH, { message: "Library: " + message, content: content, sha: lib.sha, branch: "master" });
+    if (r.code === 200 || r.code === 201) return result;
+    if (r.code !== 409 && r.code !== 422) throw new Error("Couldn't save to GitHub (" + r.code + "): " + (r.json.message || ""));
+    Utilities.sleep(1500);
+  }
+  throw new Error("GitHub was busy; please try that again.");
+}
+function findById(data, id) { return data.books.filter(function (b) { return bookId(b) === id; })[0]; }
+
+/* ======================= Open Library lookup ======================= */
+
+function searchBooks(query) {
+  let params = { q: query };
+  const m = /^(.*?)\s+by\s+(.+)$/i.exec(query);
+  if (m) params = { title: m[1], author: m[2] };
+  const qs = Object.keys(params).map(function (k) { return k + "=" + encodeURIComponent(params[k]); }).join("&");
+  try {
+    const r = UrlFetchApp.fetch("https://openlibrary.org/search.json?" + qs +
+      "&limit=5&fields=title,author_name,cover_i,number_of_pages_median,first_publish_year", { muteHttpExceptions: true });
+    return (JSON.parse(r.getContentText()).docs || []).map(function (d) {
+      return {
+        title: d.title, author: (d.author_name || [""])[0], year: d.first_publish_year || "",
+        cover: d.cover_i ? "https://covers.openlibrary.org/b/id/" + d.cover_i + "-L.jpg" : "",
+        pages: d.number_of_pages_median || 0,
+      };
+    });
+  } catch (e) {
+    console.log("Open Library lookup failed: " + e);
+    return [];
+  }
+}
+function typedBook(query) {
+  const m = /^(.*?)\s+by\s+(.+)$/i.exec(query);
+  return { title: (m ? m[1] : query).trim(), author: m ? m[2].trim() : "", cover: "", pages: 0, year: "" };
+}
+
+/* ======================= the book card ======================= */
+
+function cardText(b) {
+  const s = SHELVES[b.status] || SHELVES.want;
+  let line = s.icon + " " + s.name;
+  if (b.status === "reading") line += (b.progress ? " · " + b.progress + "%" : "") + (b.started ? " · since " + pretty(b.started) : "");
+  if (b.status === "read") line += (b.finished ? " · " + pretty(b.finished) : "") + (b.rating ? " · " + stars(b.rating) : "");
+  if (b.from) line += " · from " + esc(b.from);
+  const out = ["<b>" + esc(b.title) + "</b>" + (b.author ? "\n" + esc(b.author) : ""), "", line];
+  if (b.fav) out.push("✦ a favourite");
+  if (b.why) out.push("💬 <i>“" + esc(b.why.slice(0, 200)) + "”</i>");
+  if (b.review) out.push("✎ " + esc(b.review.slice(0, 300)) + (b.review.length > 300 ? "…" : ""));
+  if (b.quote) out.push("❝ <i>" + esc(b.quote.slice(0, 200)) + "</i>");
+  out.push("", "<i>Reply with a note, “quote: …”, or a % to update.</i>");
+  return out.join("\n");
+}
+function cardKeyboard(b) {
+  const id = bookId(b), rows = [];
+  rows.push(["reading", "read", "want"].filter(function (st) { return st !== b.status; })
+    .map(function (st) { return btn(SHELVES[st].icon + " " + SHELVES[st].short, "mv:" + id + ":" + st); }));
+  if (b.status === "read") rows.push([1, 2, 3, 4, 5].map(function (n) { return btn((b.rating === n ? "●" : "") + n + "★", "rt:" + id + ":" + n); }));
+  if (b.status === "reading") rows.push([btn("+10%", "pg:" + id + ":10"), btn("+25%", "pg:" + id + ":25"), btn("✓ Finished!", "mv:" + id + ":read")]);
+  rows.push([btn(b.fav ? "✧ Unfavourite" : "✦ Favourite", "fv:" + id), btn("🗑 Remove", "rm:" + id)]);
+  return rows;
+}
+function showCard(b, msg) { return msg ? edit(msg, cardText(b), cardKeyboard(b), b.cover) : say(cardText(b), cardKeyboard(b), b.cover); }
+function idFromMarkup(markup) {
+  const rows = (markup && markup.inline_keyboard) || [];
+  for (let i = 0; i < rows.length; i++) for (let j = 0; j < rows[i].length; j++) {
+    const m = /^(?:mv|rt|fv|pg|rm):([0-9a-f]{10})/.exec(rows[i][j].callback_data || "");
+    if (m) return m[1];
+  }
+  return null;
+}
+
+/* ======================= Telegram: polling and commands ======================= */
+
+// Runs every minute (trigger made by connectTelegram).
+function poll() {
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(5000)) return;
+  try {
+    const store = PropertiesService.getScriptProperties();
+    const updates = tg("getUpdates", { offset: Number(store.getProperty("TG_OFFSET") || 0), timeout: 0,
+      allowed_updates: ["message", "callback_query"] }) || [];
+    updates.forEach(function (u) {
+      store.setProperty("TG_OFFSET", String(u.update_id + 1)); // move on first, so one bad update can't loop forever
+      try { handleUpdate(u); } catch (e) { console.log(e.stack || e); say("⚠️ " + esc(e.message || e)); }
+    });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function handleUpdate(u) {
+  const chat = prop("TG_CHAT");
+  if (u.callback_query) {
+    const q = u.callback_query;
+    if (!q.message || String(q.message.chat.id) !== chat) return;
+    tg("answerCallbackQuery", { callback_query_id: q.id });
+    return onButton(q.data || "", q.message);
+  }
+  const m = u.message;
+  if (!m || String(m.chat.id) !== chat || !m.text) return; // only Sahana's own chat
+  onText(m);
+}
+
+function onText(m) {
+  const t = m.text.trim();
+  const replyId = m.reply_to_message && idFromMarkup(m.reply_to_message.reply_markup);
+  if (replyId) return onReplyToBook(replyId, t, m.reply_to_message);
+
+  let k;
+  if (/^\/(start|help)\b/.test(t)) return say(HELP);
+  if (/^\/(shelves|library)\b/.test(t)) return showShelves();
+  if ((k = /^\/(nightstand|devoured|someday|doorstep)\b/.exec(t))) return listShelf(COMMAND_SHELF[k[1]]);
+  if ((k = /^\/goal\s+(\d+)/.exec(t))) return setGoal(+k[1]);
+  if ((k = /^\/find\s+(.+)/.exec(t))) return findBook(k[1]);
+  if (t.charAt(0) === "/") return say("I don't know that one yet. Send /help to see what I can do.");
+  return startSearch(t);
+}
+
+function onReplyToBook(id, t, cardMsg) {
+  let k, label;
+  const b = changeLibrary("update a book", function (data) {
+    const book = findById(data, id);
+    if (!book) return false;
+    if ((k = /^(\d{1,3})\s*%$/.exec(t))) { book.progress = Math.min(100, +k[1]); label = "progress " + book.progress + "%"; }
+    else if ((k = /^quote:\s*([\s\S]+)/i.exec(t))) { book.quote = k[1].trim(); label = "quote saved"; }
+    else { book.review = t; label = "note saved"; }
+    return book;
+  });
+  if (!b) return say("I couldn't find that book anymore.");
+  showCard(b, cardMsg);
+  say("✎ " + label + " for <b>" + esc(b.title) + "</b>.");
+}
+
+function onButton(data, msg) {
+  const p = data.split(":");
+  const op = p[0], id = p[1];
+  if (op === "ad" || op === "nx" || op === "ty" || op === "x") return searchButton(op, id, p[2], msg);
+  if (op === "rc") return recButton(+p[1], p[2], msg);
+  if (op === "sh") return listShelf(p[1]);
+  if (op === "op") {
+    const b = findById(loadLibrary().data, id);
+    return b ? showCard(b) : say("That book isn't in the library anymore.");
+  }
+  if (op === "rm") {
+    return edit(msg, msg.text ? esc(msg.text.split("\n")[0]) + "\n\nRemove this book from the library?" : "Remove this book?",
+      [[btn("🗑 Yes, remove it", "ry:" + id), btn("Keep it", "bk:" + id)]]);
+  }
+  if (op === "ry") {
+    const gone = changeLibrary("remove a book", function (data) {
+      const book = findById(data, id);
+      if (!book) return false;
+      data.books.splice(data.books.indexOf(book), 1);
+      return book;
+    });
+    return edit(msg, gone ? "🗑 Removed <b>" + esc(gone.title) + "</b>." : "Already gone.", []);
+  }
+  if (op === "bk") {
+    const b = findById(loadLibrary().data, id);
+    return b ? showCard(b, msg) : edit(msg, "That book isn't in the library anymore.", []);
+  }
+
+  // mv / rt / fv / pg: change one book, then redraw its card
+  const b = changeLibrary(op === "mv" ? "move a book" : "update a book", function (data) {
+    const book = findById(data, id);
+    if (!book) return false;
+    if (op === "mv") moveTo(book, p[2]);
+    if (op === "rt") book.rating = +p[2];
+    if (op === "fv") book.fav = !book.fav;
+    if (op === "pg") book.progress = Math.min(100, (+book.progress || 0) + (+p[2]));
+    return book;
+  });
+  if (!b) return edit(msg, "That book isn't in the library anymore.", []);
+  showCard(b, msg);
+}
+
+function moveTo(book, status) {
+  book.status = status;
+  if (status === "reading" && !book.started) book.started = today();
+  if (status === "read") { if (!book.finished) book.finished = today(); delete book.progress; }
+}
+
+/* ----- adding a book: search, pick the right edition, pick a shelf ----- */
+
+function startSearch(query) {
+  const results = searchBooks(query);
+  const token = Utilities.getUuid().slice(0, 8);
+  CacheService.getScriptCache().put("s:" + token, JSON.stringify({ q: query, results: results.length ? results : [typedBook(query)], i: 0, found: results.length > 0 }), 21600);
+  showCandidate(token, null);
+}
+function showCandidate(token, msg) {
+  const raw = CacheService.getScriptCache().get("s:" + token);
+  if (!raw) return msg ? edit(msg, "That search expired. Send the title again.", []) : null;
+  const s = JSON.parse(raw), c = s.results[s.i];
+  const head = s.found ? "" : "I couldn't find <b>" + esc(s.q) + "</b> online, so here it is as you typed it.\n\n";
+  const html = head + "<b>" + esc(c.title) + "</b>" + (c.author ? "\n" + esc(c.author) : "") +
+    (c.year || c.pages ? "\n<i>" + [c.year, c.pages ? c.pages + " pages" : ""].filter(Boolean).join(" · ") + "</i>" : "") +
+    "\n\nWhich shelf?";
+  const rows = [[btn("🕯 Nightstand", "ad:" + token + ":reading"), btn("📚 Devoured", "ad:" + token + ":read"), btn("🌙 Someday", "ad:" + token + ":want")]];
+  const more = [];
+  if (s.i + 1 < s.results.length) more.push(btn("↻ Not this one", "nx:" + token));
+  if (s.found) more.push(btn("✎ As I typed it", "ty:" + token));
+  more.push(btn("✗ Cancel", "x:" + token));
+  rows.push(more);
+  return msg ? edit(msg, html, rows, c.cover) : say(html, rows, c.cover);
+}
+function searchButton(op, token, status, msg) {
+  const cache = CacheService.getScriptCache();
+  const raw = cache.get("s:" + token);
+  if (op === "x") { cache.remove("s:" + token); return edit(msg, "Cancelled.", []); }
+  if (!raw) return edit(msg, "That search expired. Send the title again.", []);
+  const s = JSON.parse(raw);
+  if (op === "nx") s.i = Math.min(s.i + 1, s.results.length - 1);
+  if (op === "ty") { s.results = [typedBook(s.q)]; s.i = 0; s.found = true; }
+  if (op === "nx" || op === "ty") { cache.put("s:" + token, JSON.stringify(s), 21600); return showCandidate(token, msg); }
+
+  const c = s.results[s.i];
+  const b = changeLibrary("add “" + c.title + "”", function (data) {
+    const book = { title: c.title, author: c.author };
+    let existing = findById(data, bookId(book));
+    if (!existing) {
+      existing = book;
+      if (c.cover) existing.cover = c.cover;
+      if (c.pages) existing.pages = c.pages;
+      data.books.push(existing);
+    }
+    moveTo(existing, status);
+    return existing;
+  });
+  cache.remove("s:" + token);
+  showCard(b, msg);
+}
+
+/* ----- shelves, find, goal ----- */
+
+function showShelves() {
+  const books = loadLibrary().data.books;
+  const rows = ["reading", "read", "want", "rec"].map(function (st) {
+    const n = books.filter(function (b) { return b.status === st; }).length;
+    return [btn(SHELVES[st].icon + " " + SHELVES[st].name + " (" + n + ")", "sh:" + st)];
+  });
+  say("<b>Your shelves</b>", rows);
+}
+function listShelf(status) {
+  const s = SHELVES[status];
+  if (!s) return say("No such shelf.");
+  let books = loadLibrary().data.books.filter(function (b) { return b.status === status; });
+  if (status === "read") books.sort(function (a, b) { return String(b.finished || "").localeCompare(String(a.finished || "")); });
+  if (!books.length) return say(s.icon + " <b>" + s.name + "</b> is empty.");
+  const rows = books.slice(0, 60).map(function (b) {
+    return [btn((b.fav ? "✦ " : "") + b.title.slice(0, 40) + (b.author ? " · " + b.author.split(" ").pop() : ""), "op:" + bookId(b))];
+  });
+  say(s.icon + " <b>" + s.name + "</b> (" + books.length + ")" + (books.length > 60 ? "\n<i>Showing the first 60.</i>" : ""), rows);
+}
+function findBook(query) {
+  const q = norm(query);
+  const hits = loadLibrary().data.books.filter(function (b) { return norm(b.title).indexOf(q) >= 0 || norm(b.author).indexOf(q) >= 0; });
+  if (!hits.length) return say("Nothing called “" + esc(query) + "” in the library. Send just the title to add it.");
+  if (hits.length === 1) return showCard(hits[0]);
+  say("Which one?", hits.slice(0, 20).map(function (b) { return [btn(b.title.slice(0, 50), "op:" + bookId(b))]; }));
+}
+function setGoal(n) {
+  const year = Utilities.formatDate(new Date(), TZ, "yyyy");
+  changeLibrary("reading challenge " + year + ": " + n, function (data) { data.challenge[year] = n; return true; });
+  say("🎯 Your " + year + " reading challenge is now <b>" + n + "</b> books.");
+}
+
+/* ======================= visitor recommendations ======================= */
+
 function doPost(e) {
   const p = (e && e.parameter) || {};
-  if (p.website || p.hp_shelfmark) return text("ok");     // honeypot: bots fill hidden fields
+  if (p.website || p.hp_shelfmark) return text("ok"); // honeypot: bots fill hidden fields
   const title = clean(p.title, MAX.title), author = clean(p.author, MAX.author);
   if (!title) return text("missing title");
 
@@ -82,73 +448,89 @@ function doPost(e) {
   cache.put("count", String(n + 1), 3600);
 
   const name = clean(p.name, MAX.name), why = clean(p.why, MAX.why);
+  const match = searchBooks(author ? title + " by " + author : title)[0] || {};
   const key = Utilities.getUuid();
   const inbox = SpreadsheetApp.getActive().getSheetByName("Inbox");
-  inbox.appendRow([new Date(), title, author, name, why, "waiting", key]);
+  inbox.appendRow([new Date(), title, author, name, why, "waiting", key, match.title || "", match.author || "", match.cover || "", match.pages || ""]);
   const row = inbox.getLastRow();
-  const href = a => `${APP_URL || ScriptApp.getService().getUrl()}?a=${a}&r=${row}&k=${key}`;
 
-  const sent = telegram(
-    `📚 <b>${esc(title)}</b>${author ? ` by ${esc(author)}` : ""}\n` +
-    `<i>recommended by ${esc(name || "someone anonymous")}</i>` +
-    (why ? `\n\n“${esc(why)}”` : ""),
-    [{ text: "✓ Approve", url: href("approve") }, { text: "✗ Decline", url: href("decline") }]);
-  if (sent) return text("ok");
+  const shown = match.title ? match : { title: title, author: author };
+  const typedDiffers = !!match.title && norm(match.title) !== norm(title);
+  const html = "💌 <b>New recommendation</b>\n\n<b>" + esc(shown.title) + "</b>" + (shown.author ? "\n" + esc(shown.author) : "") +
+    (typedDiffers ? "\n<i>(they wrote “" + esc(title) + "”" + (author ? " by " + esc(author) : "") + ")</i>" : "") +
+    "\n\nfrom <b>" + esc(name || "someone anonymous") + "</b>" + (why ? "\n💬 <i>“" + esc(why) + "”</i>" : "");
+  const rows = [[btn("💌 Onto my doorstep", "rc:" + row + ":rec"), btn("🌙 Someday pile", "rc:" + row + ":want")]];
+  rows.push((typedDiffers ? [btn("✎ Use their spelling", "rc:" + row + ":typed")] : []).concat([btn("✗ Decline", "rc:" + row + ":no")]));
+  if (say(html, rows, match.cover)) return text("ok");
 
-  const link = (a, label, colour) =>
-    `<a href="${href(a)}" style="display:inline-block;padding:10px 18px;margin-right:8px;border-radius:8px;background:${colour};color:#fff;text-decoration:none;font-weight:600">${label}</a>`;
+  // fallback: email with links
+  const href = function (a) { return (APP_URL || ScriptApp.getService().getUrl()) + "?a=" + a + "&r=" + row + "&k=" + key; };
+  const link = function (a, label, colour) {
+    return '<a href="' + href(a) + '" style="display:inline-block;padding:10px 18px;margin-right:8px;border-radius:8px;background:' +
+      colour + ';color:#fff;text-decoration:none;font-weight:600">' + label + "</a>";
+  };
   MailApp.sendEmail({
     to: Session.getEffectiveUser().getEmail(),
-    subject: `📚 Book recommendation: ${title}${author ? " by " + author : ""}`,
-    htmlBody: `<div style="font-family:Georgia,serif;font-size:16px;line-height:1.5">
-      <p>Someone recommended a book on your website:</p>
-      <p style="font-size:20px"><b>${esc(title)}</b>${author ? " by " + esc(author) : ""}</p>
-      <p>From: ${esc(name || "anonymous")}</p>
-      ${why ? `<blockquote style="border-left:3px solid #922235;margin:0;padding-left:12px;font-style:italic">${esc(why)}</blockquote>` : ""}
-      <p style="margin-top:22px">${link("approve", "✓ Approve: put it on my shelf", "#922235")}${link("decline", "Decline", "#555")}</p>
-    </div>`,
+    subject: "📚 Book recommendation: " + shown.title + (shown.author ? " by " + shown.author : ""),
+    htmlBody: '<div style="font-family:Georgia,serif;font-size:16px;line-height:1.5">' +
+      "<p>Someone recommended a book on your website:</p>" +
+      '<p style="font-size:20px"><b>' + esc(shown.title) + "</b>" + (shown.author ? " by " + esc(shown.author) : "") + "</p>" +
+      "<p>From: " + esc(name || "anonymous") + "</p>" +
+      (why ? '<blockquote style="border-left:3px solid #922235;margin:0;padding-left:12px;font-style:italic">' + esc(why) + "</blockquote>" : "") +
+      '<p style="margin-top:22px">' + link("approve", "✓ Onto my doorstep shelf", "#922235") + link("decline", "Decline", "#555") + "</p></div>",
   });
   return text("ok");
 }
 
-// Approve / decline links (from Telegram or email), and the public list the website reads.
+// Decide on recommendation `row`: "rec" (doorstep shelf), "want" (Someday pile), "typed" (doorstep, their spelling), "no".
+function decideRec(row, action) {
+  const inbox = SpreadsheetApp.getActive().getSheetByName("Inbox");
+  if (!(row > 1 && row <= inbox.getLastRow())) return { ok: false, msg: "That recommendation wasn't found." };
+  const v = inbox.getRange(row, 1, 1, 11).getValues()[0];
+  const title = v[1], author = v[2], from = v[3], why = v[4], status = v[5];
+  if (status !== "waiting") return { ok: false, msg: "Already " + esc(status) + ": <b>" + esc(title) + "</b>." };
+  if (action === "no") {
+    inbox.getRange(row, 6).setValue("declined");
+    return { ok: true, msg: "✗ Declined <b>" + esc(title) + "</b>. It won't appear on the site." };
+  }
+  const useMatch = action !== "typed" && !!v[7];
+  const book = { title: String(useMatch ? v[7] : title), author: String(useMatch ? v[8] : author) };
+  const b = changeLibrary("recommended “" + book.title + "”", function (data) {
+    let existing = findById(data, bookId(book));
+    if (!existing) {
+      existing = book;
+      existing.status = action === "want" ? "want" : "rec";
+      if (useMatch && v[9]) existing.cover = String(v[9]);
+      if (useMatch && v[10]) existing.pages = +v[10];
+      data.books.push(existing);
+    }
+    if (from) existing.from = String(from);
+    if (why) existing.why = String(why);
+    existing.recommended = today();
+    return existing;
+  });
+  inbox.getRange(row, 6).setValue(action === "want" ? "approved (someday)" : "approved");
+  const shelf = SHELVES[b.status] || SHELVES.rec;
+  return { ok: true, book: b, msg: shelf.icon + " <b>" + esc(b.title) + "</b> is on " + shelf.name + ". It shows on the site in a minute or two." };
+}
+function recButton(row, action, msg) {
+  const r = decideRec(row, action);
+  if (r.book) return edit(msg, r.msg + "\n\n" + cardText(r.book), cardKeyboard(r.book), r.book.cover);
+  edit(msg, r.msg, []);
+}
+
+// Email links, and an old list endpoint kept so cached pages don't break.
 function doGet(e) {
   const p = (e && e.parameter) || {};
-  if (p.a === "list") return json(list());
-
+  if (p.a === "list") return json([]);
   const inbox = SpreadsheetApp.getActive().getSheetByName("Inbox");
-  const r = Number(p.r);
-  if (!(r > 1 && r <= inbox.getLastRow())) return page("That recommendation wasn't found.");
-  const [when, title, author, name, why, status, key] = inbox.getRange(r, 1, 1, 7).getValues()[0];
-  if (!p.k || p.k !== key) return page("That link isn't valid.");
-  if (status !== "waiting") return page(`Already ${status}: <b>${esc(title)}</b>.`);
-
-  if (p.a === "approve") {
-    SpreadsheetApp.getActive().getSheetByName("Shelf").appendRow([new Date(), title, author, name, why]);
-    inbox.getRange(r, 6).setValue("approved");
-    return page(`✦ <b>${esc(title)}</b> is on your “Recommended to me” shelf. It shows on the site within a minute.`);
+  const row = Number(p.r);
+  if (!(row > 1 && row <= inbox.getLastRow())) return page("That recommendation wasn't found.");
+  if (!p.k || p.k !== inbox.getRange(row, 7).getValue()) return page("That link isn't valid.");
+  if (p.a !== "approve" && p.a !== "decline") return page("Unknown action.");
+  try {
+    return page(decideRec(row, p.a === "approve" ? "rec" : "no").msg);
+  } catch (err) {
+    return page("⚠️ " + esc(err.message || err));
   }
-  if (p.a === "decline") {
-    inbox.getRange(r, 6).setValue("declined");
-    return page(`Declined <b>${esc(title)}</b>. It won't appear on the site.`);
-  }
-  return page("Unknown action.");
 }
-
-function list() {
-  const shelf = SpreadsheetApp.getActive().getSheetByName("Shelf");
-  if (!shelf || shelf.getLastRow() < 2) return [];
-  return shelf.getRange(2, 1, shelf.getLastRow() - 1, 5).getValues()
-    .filter(r => r[1])
-    .map(([when, title, author, name, why]) => ({
-      title: String(title), author: String(author), from: String(name), why: String(why),
-      date: when instanceof Date ? when.toISOString().slice(0, 10) : "",
-    }))
-    .reverse(); // newest first
-}
-
-function text(str) { return ContentService.createTextOutput(str); }
-function json(obj) { return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON); }
-function page(msg) { return HtmlService.createHtmlOutput(
-  `<div style="font-family:Georgia,serif;font-size:18px;max-width:520px;margin:60px auto;padding:0 20px;line-height:1.5">${msg}
-   <p><a href="https://sahanajaha.github.io/library.html" target="_blank">Open the Library →</a></p></div>`).setTitle("Library"); }

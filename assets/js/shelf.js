@@ -48,11 +48,13 @@
       document.body.append(dlg);
       dlg.addEventListener("click", e => { if (e.target === dlg || e.target.closest(".bk-close")) dlg.close(); });
     }
+    const fromLine = b.from ? ` · recommended by ${esc(b.from)}` : "";
     const when = b.status === "reading"
-      ? `Reading now${b.progress ? ` · ${b.progress}% in` : ""}${b.started ? ` · since ${date(b.started)}` : ""}`
-      : b.status === "want" ? "On the wishlist"
-      : b.status === "rec" ? `Recommended${b.from ? ` by ${esc(b.from)}` : ""}${b.date ? ` · ${date(b.date)}` : ""}`
-      : `Finished${b.finished ? ` ${date(b.finished)}` : ""}`;
+      ? `On the nightstand${b.progress ? ` · ${b.progress}% in` : ""}${b.started ? ` · since ${date(b.started)}` : ""}`
+      : b.status === "want" ? `On the Someday Pile${fromLine}`
+      : b.status === "rec" ? `Left on my doorstep${b.from ? ` by ${esc(b.from)}` : ""}${b.recommended ? ` · ${date(b.recommended)}` : ""}`
+      : `Devoured${b.finished ? ` ${date(b.finished)}` : ""}${fromLine}`;
+    const showWhy = b.why && !b.review;
     dlg.innerHTML = `
       <button class="bk-close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
       <div class="bk-pages">
@@ -66,8 +68,8 @@
           ${b.tags?.length ? `<div class="bk-tags">${b.tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>` : ""}
         </div>
         <div class="bk-right">
-          <div class="bk-kicker">${b.status === "rec" ? "Why I should read it" : "Marginalia"}</div>
-          ${b.status === "rec" ? `<p class="bk-note ${b.why ? "" : "dim"}">${esc(b.why || "No reason given. A mystery recommendation.")}</p>` : b.review ? b.review.split(/\n{2,}/).map(p => `<p class="bk-note">${esc(p)}</p>`).join("") : `<p class="bk-note dim">No notes in the margins yet.</p>`}
+          <div class="bk-kicker">${b.status === "rec" || showWhy ? "Why I should read it" : "Marginalia"}</div>
+          ${b.status === "rec" || showWhy ? `<p class="bk-note ${b.why ? "" : "dim"}">${esc(b.why || "No reason given. A mystery recommendation.")}</p>` : b.review ? b.review.split(/\n{2,}/).map(p => `<p class="bk-note">${esc(p)}</p>`).join("") : `<p class="bk-note dim">No notes in the margins yet.</p>`}
           ${b.quote ? `<blockquote class="bk-quote">${esc(b.quote)}</blockquote>` : ""}
         </div>
       </div>`;
@@ -134,8 +136,8 @@
     // shelves: one per year finished (newest first), then undated, then the wishlist
     const years = [...new Set(read.map(b => (b.finished || "").slice(0, 4)))].sort().reverse();
     const shelves = [
-      ...years.map(y => [y ? `Read in ${y}` : "Read, once upon a time", read.filter(b => (b.finished || "").slice(0, 4) === y).sort(byFinished)]),
-      ["Want to read", want],
+      ...years.map(y => [y ? `Devoured in ${y}` : "Devoured, once upon a time", read.filter(b => (b.finished || "").slice(0, 4) === y).sort(byFinished)]),
+      ["The Someday Pile", want],
     ].filter(([, l]) => l.length);
 
     el.innerHTML = `
@@ -190,7 +192,8 @@
     const el = document.getElementById("recs");
     if (!el || !RECS_URL) return;
     el.innerHTML = `
-      <h2 class="section-title"><span class="glyph">✦</span>Recommended to me</h2>
+      <h2 class="section-title"><span class="glyph">✦</span>Left on my doorstep</h2>
+      <p class="dim rec-lede">Books friends and strangers have recommended to me.</p>
       <div class="rec-shelf"><p class="dim">Checking the mailbox…</p></div>
       <form class="rec-form" autocomplete="off">
         <div class="rc-pocket" aria-hidden="true"><span>DATE DUE</span></div>
@@ -213,12 +216,11 @@
       </form>`;
 
     const shelf = el.querySelector(".rec-shelf");
-    fetch(`${RECS_URL}?a=list`).then(r => r.json()).then(list => {
-      const recs = list.map(r => { const b = { ...r, status: "rec", i: books.length }; books.push(b); return b; });
-      shelf.innerHTML = recs.length
-        ? `<div class="lib-row">${recs.map(b => `<div class="slot">${spine(b, 1.1)}</div>`).join("")}</div>`
-        : `<p class="dim">No recommendations on the shelf yet. Be the first.</p>`;
-    }).catch(() => { shelf.innerHTML = `<p class="dim">The recommendations shelf is out of reach right now.</p>`; });
+    // approved recommendations live in books.json with status "rec" (added from Telegram)
+    const recs = books.filter(b => b.status === "rec").sort((a, b) => (b.recommended || "").localeCompare(a.recommended || ""));
+    shelf.innerHTML = recs.length
+      ? `<div class="lib-row">${recs.map(b => `<div class="slot">${spine(b, 1.1)}</div>`).join("")}</div>`
+      : `<p class="dim">Nothing on the doorstep yet. Be the first to leave something.</p>`;
 
     const form = el.querySelector(".rec-form"), msg = form.querySelector(".rec-msg"), btn = form.querySelector("button");
     form.addEventListener("submit", e => {
