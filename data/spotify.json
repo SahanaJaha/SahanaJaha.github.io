@@ -10,21 +10,21 @@
     "url": "https://open.spotify.com/track/1kjBdAD69OPGhpUxxXblyn",
     "ms": 224932,
     "year": 2012,
-    "plays": 1,
+    "plays": 2,
     "day": "2026-12-04",
     "isToday": true
   },
-  "playsThatDay": 3,
+  "playsThatDay": 7,
   "lastPlayed": {
-    "id": "1kjBdAD69OPGhpUxxXblyn",
-    "name": "Temporary Bliss",
-    "artists": "The Cab",
-    "album": "Symphony Soldier",
-    "image": "https://i.scdn.co/image/ab67616d00001e02bf2c6f713c5c6327b1e493cb",
-    "url": "https://open.spotify.com/track/1kjBdAD69OPGhpUxxXblyn",
-    "ms": 224932,
-    "year": 2012,
-    "at": "2026-12-04T08:03:12+00:00"
+    "id": "2kzjGOEXIR6cGHe4xTFGo5",
+    "name": "WHERE IS MY HUSBAND! - Live at The Fashion Awards 2025",
+    "artists": "RAYE",
+    "album": "WHERE IS MY HUSBAND!",
+    "image": "https://i.scdn.co/image/ab6742d3000053b726ddc40b385e4bed6a301047",
+    "url": "https://open.spotify.com/track/2kzjGOEXIR6cGHe4xTFGo5",
+    "ms": 238325,
+    "year": 2026,
+    "at": "2026-12-04T10:37:13+00:00"
   },
   "topMonth": [
     {
@@ -536,8 +536,8 @@
     22,
     13,
     14,
-    0,
-    8,
+    2,
+    10,
     11,
     11,
     5,
@@ -546,7 +546,7 @@
     9,
     22
   ],
-  "minutes": 440,
+  "minutes": 454,
   "listeningDays": 9,
   "historyDays": 30,
   "historySince": "2026-11-25",
@@ -556,5 +556,5 @@
     "2010s": 5,
     "2020s": 39
   },
-  "updated": "2026-12-04T08:55:36+00:00"
+  "updated": "2026-12-04T11:01:18+00:00"
 }
