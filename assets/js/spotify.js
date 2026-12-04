@@ -11,7 +11,7 @@ const LISTENING_PANELS = [
   "crossover",   // poems whose soundtrack I'm still listening to
   "moon",        // night-owl moon: share of plays between midnight and 4 am
   "repeat",      // repeat offender: most replayed song in 30 days
-  "headphones",  // hours in headphones (≈ Interstellars)
+  "headphones",  // hours in headphones (≈ screenings of The Imitation Game)
   "flames",      // old flames vs new obsessions (all-time vs this month)
   "seance",      // top artists in a séance circle
   "hours",       // when I listen: plays per hour
@@ -179,13 +179,13 @@ const LISTENING_PANELS = [
 
   P.headphones = d => {
     if (!d.minutes) return "";
-    const hrs = d.minutes / 60, inter = d.minutes / 169;
+    const hrs = d.minutes / 60, inter = d.minutes / 114; // The Imitation Game runs 114 minutes
     return `
       <section class="lr-panel lr-headphones">
         <h4>Hours in headphones</h4>
         <div class="lr-big">${hrs >= 10 ? Math.round(hrs) : hrs.toFixed(1)}<small> h</small></div>
         <p class="lr-sub">over ${plural(d.listeningDays || 0, "day")} of listening, or roughly
-          <b>${inter >= 10 ? Math.round(inter) : inter.toFixed(1)}</b> back-to-back screenings of <em>Interstellar</em>.</p>
+          <b>${inter >= 10 ? Math.round(inter) : inter.toFixed(1)}</b> back-to-back screenings of <em>The Imitation Game</em>.</p>
         <div class="lr-reels" aria-hidden="true">${"<i class='fa-solid fa-film'></i>".repeat(Math.min(12, Math.max(1, Math.round(inter))))}</div>
       </section>`;
   };

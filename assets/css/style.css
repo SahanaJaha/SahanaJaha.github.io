@@ -85,7 +85,7 @@ strong { color: #fff0f3; font-weight: 600; }
 }
 .brand:hover { color: #fff; }
 /* menu = a row of book spines standing on the header's shelf; the current page is pulled out */
-.nav-wrap { padding-bottom: 0; align-items: flex-end; }
+.nav-wrap { padding-top: 18px; padding-bottom: 0; align-items: flex-end; }
 .brand { padding-bottom: 12px; }
 .nav-links { display: flex; align-items: flex-end; gap: 3px; list-style: none; margin: 0; padding: 0; }
 .nav-links a.book {
@@ -97,10 +97,12 @@ strong { color: #fff0f3; font-weight: 600; }
     linear-gradient(90deg, rgba(0,0,0,.4), transparent 16%, rgba(255,255,255,.07) 50%, transparent 84%, rgba(0,0,0,.4)),
     var(--c);
   box-shadow: inset 0 0 0 1px rgba(0,0,0,.35);
-  transition: transform .25s cubic-bezier(.3,1.4,.5,1), color .2s, box-shadow .2s;
+  transition: transform .35s cubic-bezier(.2,.8,.3,1), filter .35s, color .2s, box-shadow .35s;
 }
-.nav-links a.book:hover { color: #fff; transform: rotate(-3deg) translateY(-2px); }
-.nav-links a.book.active { color: #fff; transform: translateY(-9px); box-shadow: inset 0 0 0 1px var(--glow), 0 6px 14px -4px rgba(255, 61, 100, .45); }
+/* hover lifts a book a little off the shelf; the current page's book is pulled right up */
+.nav-links a.book:hover { color: #fff; transform: translateY(-4px); }
+.nav-links a.book.active { color: #fff; transform: translateY(-13px); filter: brightness(1.18);
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,.35), 0 13px 10px -8px rgba(0,0,0,.75); }
 .nav-links a.book.play { color: #ffb3c1; }
 .site-header::after {   /* the shelf plank the spines stand on */
   content: ""; display: block; height: 8px;
