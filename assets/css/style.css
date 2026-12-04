@@ -733,8 +733,8 @@ button.chip.on { background: var(--crimson); color: #fff; border-color: var(--cr
 .rec-lede { margin: -6px 0 14px; }
 
 /* the Library link at the end of the footer shelf: a small gothic tombstone */
-.bookend.tomb { position: relative; height: 118px; width: 112px; padding: 14px 10px 10px; justify-content: flex-start; gap: 2px;
-  border-radius: 56px 56px 3px 3px; border: 1px solid #4b3a42; border-bottom: 0;
+.bookend.tomb { position: relative; height: 138px; width: 128px; padding: 16px 12px 10px; justify-content: flex-start; gap: 2px;
+  border-radius: 64px 64px 3px 3px; border: 1px solid #4b3a42; border-bottom: 0;
   background:
     radial-gradient(circle at 30% 70%, rgba(255,255,255,.05) 0 2px, transparent 3px),
     radial-gradient(circle at 72% 40%, rgba(0,0,0,.25) 0 2px, transparent 3px),
@@ -743,14 +743,25 @@ button.chip.on { background: var(--crimson); color: #fff; border-color: var(--cr
     linear-gradient(#4a3c43, #2b2228 60%, #1d161a);
   box-shadow: inset 0 2px 0 rgba(255,255,255,.08), inset -6px 0 10px rgba(0,0,0,.35), 0 -2px 18px -6px rgba(146, 34, 53, .35);
   color: #cbbcc2; transform-origin: bottom center; transition: transform .3s, box-shadow .3s; }
-.bookend.tomb::before { content: ""; position: absolute; inset: 7px 7px 0; border-radius: 49px 49px 0 0; border: 1px solid rgba(0,0,0,.35);
+.bookend.tomb::before { content: ""; position: absolute; inset: 7px 7px 0; border-radius: 57px 57px 0 0; border: 1px solid rgba(0,0,0,.35);
   border-bottom: 0; box-shadow: 0 1px 0 rgba(255,255,255,.05); pointer-events: none; } /* carved border */
-.bookend.tomb::after { content: ""; position: absolute; left: 22px; top: 46px; width: 14px; height: 22px; pointer-events: none; /* a hairline crack */
+.bookend.tomb::after { content: ""; position: absolute; left: 20px; top: 70px; width: 14px; height: 22px; pointer-events: none; /* a hairline crack */
   background: linear-gradient(115deg, transparent 45%, rgba(0,0,0,.45) 46% 50%, transparent 51%); opacity: .8; }
 .tomb-moon { font-size: .95rem; color: #d6b06a; line-height: 1; text-shadow: 0 0 8px rgba(214,176,106,.5); }
 .bookend.tomb .tomb-small { font-family: var(--serif); font-style: italic; font-size: .7rem; letter-spacing: .04em; text-transform: none; color: #a8979e; }
 .bookend.tomb b { font-family: var(--serif); font-weight: 600; font-size: 1.02rem; line-height: 1.05; text-align: center; text-transform: uppercase;
-  letter-spacing: .08em; color: #d9cdd2; text-shadow: 0 -1px 0 rgba(0,0,0,.7), 0 1px 0 rgba(255,255,255,.12); } /* engraved */
+  letter-spacing: .08em; color: #d9cdd2; text-shadow: 0 -1px 0 rgba(0,0,0,.7), 0 1px 0 rgba(255,255,255,.12); margin-top: 2px; } /* engraved */
+.bookend.tomb .tomb-small { text-align: center; line-height: 1.15; max-width: 90px; margin-top: 3px; }
+/* the magical book: glowing, floating, with twinkling sparks */
+.tomb-book { position: relative; display: block; font-size: 1.05rem; color: #e8c77f; line-height: 1; margin-bottom: 4px;
+  filter: drop-shadow(0 0 6px rgba(232, 199, 127, .75)); animation: tomb-float 3.2s ease-in-out infinite; }
+.tomb-book::before, .tomb-book::after { content: "✦"; position: absolute; font-size: .5rem; color: #ffe6a8; animation: tomb-twinkle 2.4s ease-in-out infinite; }
+.tomb-book::before { left: -9px; top: -6px; }
+.tomb-book::after { right: -10px; top: -2px; animation-delay: 1.2s; font-size: .42rem; }
+@keyframes tomb-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes tomb-twinkle { 0%, 100% { opacity: .15; transform: scale(.7); } 50% { opacity: 1; transform: scale(1.1); } }
+.bookend.tomb:hover .tomb-book { filter: drop-shadow(0 0 10px rgba(255, 214, 140, 1)); }
+@media (prefers-reduced-motion: reduce) { .tomb-book, .tomb-book::before, .tomb-book::after { animation: none; } }
 .bookend.tomb:hover, .bookend.tomb:focus-visible { color: #fff; transform: rotate(-2deg); border-color: #6b5560;
   box-shadow: inset 0 2px 0 rgba(255,255,255,.1), inset -6px 0 10px rgba(0,0,0,.35), 0 -4px 26px -4px rgba(255, 61, 100, .55); }
 .bookend.tomb:hover b { color: #fff; }
