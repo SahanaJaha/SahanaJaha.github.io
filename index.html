@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="assets/css/style.css?v=27">
+  <link rel="stylesheet" href="assets/css/style.css?v=28">
 </head>
 <body>
 <div id="site-header"></div>
@@ -66,15 +66,52 @@
 
 
       <h2 class="section-title"><span class="glyph">✦</span>Explore</h2>
-      <div class="grid-cards reveal">
-        <a class="tile" href="research.html"><i class="fa-solid fa-diagram-project"></i><h4>Research</h4><p>Internships, papers and talks.</p></a>
-        <a class="tile" href="side-quests.html"><i class="fa-solid fa-scroll"></i><h4>Academic Side-Quests</h4><p>Projects, reading groups, mentoring.</p></a>
-        <a class="tile" href="courses.html"><i class="fa-solid fa-book-open"></i><h4>Courses</h4><p>What I've studied and taught.</p></a>
-        <a class="tile" href="poetry.html"><i class="fa-solid fa-feather-pointed"></i><h4>Poetry</h4><p>Verses, mostly nocturnal.</p></a>
-        <a class="tile" href="library.html"><i class="fa-solid fa-book-bookmark"></i><h4>The Library</h4><p>What I'm reading, and what's next.</p></a>
-        <a class="tile" href="thoughts.html"><i class="fa-solid fa-moon"></i><h4>Thought Pieces</h4><p>Essays and half-formed ideas.</p></a>
-        <a class="tile" href="automata.html"><i class="fa-solid fa-circle-nodes"></i><h4>Play: Herd the Tokens</h4><p>A small game based on my automata research.</p></a>
-        <a class="tile" href="listening.html"><i class="fa-solid fa-record-vinyl"></i><h4>The Listening Room</h4><p>What's spinning, and what it says about me.</p></a>
+      <!-- a cabinet of curiosities: one glass-fronted cubby per section -->
+      <div class="cabinet reveal">
+        <div class="cab-crown" aria-hidden="true"><span>Curiosities</span></div>
+        <div class="cab-grid">
+          <a class="cubby cub-flask" href="research.html">
+            <span class="cub-obj"><i class="fa-solid fa-flask"></i></span>
+            <span class="cub-plaque">Research</span><span class="cub-note">Internships, papers and talks.</span>
+            <span class="cub-glass" aria-hidden="true"></span>
+          </a>
+          <a class="cubby cub-scroll" href="side-quests.html">
+            <span class="cub-obj"><i class="fa-solid fa-scroll"></i></span>
+            <span class="cub-plaque">Academic Side-Quests</span><span class="cub-note">Projects, reading groups, mentoring.</span>
+            <span class="cub-glass" aria-hidden="true"></span>
+          </a>
+          <a class="cubby cub-compass" href="courses.html">
+            <span class="cub-obj"><i class="fa-solid fa-compass-drafting"></i></span>
+            <span class="cub-plaque">Courses</span><span class="cub-note">What I've studied and taught.</span>
+            <span class="cub-glass" aria-hidden="true"></span>
+          </a>
+          <a class="cubby cub-book" href="library.html">
+            <span class="cub-obj"><i class="fa-solid fa-book-open"></i></span>
+            <span class="cub-plaque">The Library</span><span class="cub-note">What I'm reading, and what's next.</span>
+            <span class="cub-glass" aria-hidden="true"></span>
+          </a>
+          <a class="cubby cub-quill" href="poetry.html">
+            <span class="cub-obj"><i class="fa-solid fa-feather-pointed"></i></span>
+            <span class="cub-plaque">Poetry</span><span class="cub-note">Verses, mostly nocturnal.</span>
+            <span class="cub-glass" aria-hidden="true"></span>
+          </a>
+          <a class="cubby cub-skull" href="thoughts.html">
+            <span class="cub-obj"><i class="fa-solid fa-skull"></i></span>
+            <span class="cub-plaque">Thought Pieces</span><span class="cub-note">Essays and half-formed ideas.</span>
+            <span class="cub-glass" aria-hidden="true"></span>
+          </a>
+          <a class="cubby cub-knight" href="automata.html">
+            <span class="cub-obj"><i class="fa-solid fa-chess-knight"></i></span>
+            <span class="cub-plaque">Play: Herd the Tokens</span><span class="cub-note">A small game based on my automata research.</span>
+            <span class="cub-glass" aria-hidden="true"></span>
+          </a>
+          <a class="cubby cub-record" href="listening.html">
+            <span class="cub-obj"><i class="fa-solid fa-record-vinyl"></i></span>
+            <span class="cub-plaque">The Listening Room</span><span class="cub-note">What's spinning, and what it says about me.</span>
+            <span class="cub-glass" aria-hidden="true"></span>
+          </a>
+        </div>
+        <div class="cab-feet" aria-hidden="true"><i></i><i></i></div>
       </div>
     </div>
   </div>
