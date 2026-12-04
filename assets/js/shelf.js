@@ -192,18 +192,24 @@
     el.innerHTML = `
       <h2 class="section-title"><span class="glyph">✦</span>Recommended to me</h2>
       <div class="rec-shelf"><p class="dim">Checking the mailbox…</p></div>
-      <form class="card rec-form" autocomplete="off">
-        <h3>Recommend me a book</h3>
-        <p class="dim">Something you think I'd love? Leave it here. I read every one, and the ones I pick up go on the shelf above.</p>
-        <div class="rec-grid">
-          <label>Title<input name="title" required maxlength="150"></label>
-          <label>Author<input name="author" required maxlength="100"></label>
-          <label>Your name <small>(optional)</small><input name="name" maxlength="60"></label>
-          <label class="rec-hp" aria-hidden="true">Website<input name="website" tabindex="-1"></label>
+      <form class="rec-form" autocomplete="off">
+        <div class="rc-pocket" aria-hidden="true"><span>DATE DUE</span></div>
+        <div class="rc-head">
+          <span class="rc-kicker">Library of Sahana J. · Reader's card</span>
+          <span class="rc-no">No. ${String(Math.floor(Math.random() * 900) + 100)}</span>
         </div>
-        <label>Why I should read it <small>(optional)</small><textarea name="why" maxlength="500" rows="3"></textarea></label>
-        <button class="btn" type="submit"><i class="fa-solid fa-feather-pointed"></i> Send it my way</button>
-        <p class="rec-msg" role="status"></p>
+        <h3>Recommend me a book</h3>
+        <p class="rc-sub">Something you think I'd love? Write it on the card. I read every one, and the ones I pick up go on the shelf above.</p>
+        <label class="rc-line"><span>Title</span><input name="title" required maxlength="150" placeholder="the book that changed your mind"></label>
+        <label class="rc-line"><span>Author</span><input name="author" required maxlength="100" placeholder="who wrote it"></label>
+        <label class="rc-line"><span>Signed</span><input name="name" maxlength="60" placeholder="your name (optional)"></label>
+        <label class="rec-hp" aria-hidden="true">Website<input name="website" tabindex="-1"></label>
+        <label class="rc-line rc-why"><span>Because…</span><textarea name="why" maxlength="500" rows="3" placeholder="why I should read it (optional)"></textarea></label>
+        <div class="rc-foot">
+          <button class="rc-send" type="submit"><span class="rc-seal">✦</span> Slip it into the returns box</button>
+          <p class="rec-msg" role="status"></p>
+        </div>
+        <div class="rc-stamp" aria-hidden="true">Received<small>with thanks</small></div>
       </form>`;
 
     const shelf = el.querySelector(".rec-shelf");
@@ -219,7 +225,11 @@
       e.preventDefault();
       btn.disabled = true; msg.textContent = "Sending…";
       fetch(RECS_URL, { method: "POST", mode: "no-cors", body: new URLSearchParams(new FormData(form)) })
-        .then(() => { form.reset(); msg.textContent = "Thank you! It's in my inbox now ✦"; })
+        .then(() => {
+          form.reset(); msg.textContent = "Thank you! It's in my inbox now ✦";
+          form.classList.remove("stamped"); void form.offsetWidth; form.classList.add("stamped");
+          setTimeout(() => form.classList.remove("stamped"), 4200);
+        })
         .catch(() => { msg.textContent = "That didn't go through. Please try again in a bit."; })
         .finally(() => { btn.disabled = false; });
     });
