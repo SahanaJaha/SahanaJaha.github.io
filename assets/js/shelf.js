@@ -22,8 +22,7 @@
 
   function spine(b, k = 1) {
     const h = hash(b.title + b.author);
-    // % of the shelf height; books I'm reading stay a little shorter so the bookmark above them fits on the shelf
-    const height = b.status === "reading" ? 68 + (h >>> 4) % 10 : 76 + (h >>> 4) % 25;
+    const height = 76 + (h >>> 4) % 25;                       // % of the shelf height
     const width = Math.round((22 + Math.min(14, b.title.length * 0.45) + (h >>> 9) % 5) * k);
     return `<button class="spine ${b.status === "want" ? "want" : ""}" data-book="${b.i}"
       style="--c:${colour(b)};--h:${height}%;--w:${width}px" title="${esc(b.title)} · ${esc(b.author)}"
