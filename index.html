@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="assets/css/style.css?v=29">
+  <link rel="stylesheet" href="assets/css/style.css?v=30">
 </head>
 <body>
 <div id="site-header"></div>
@@ -65,10 +65,27 @@
       </ul>
 
 
-      <h2 class="section-title"><span class="glyph">✦</span>Explore</h2>
+      <h2 class="section-title"><span class="glyph">✦</span>Cabinet of Curiosities</h2>
       <!-- a cabinet of curiosities: one glass-fronted cubby per section -->
       <div class="cabinet reveal">
-        <div class="cab-crown" aria-hidden="true"><span>Cabinet of curiosities</span></div>
+        <!-- old textbooks left on top, collecting dust -->
+        <div class="cab-top" aria-hidden="true">
+          <div class="dusty stack" style="left:6%">
+            <span class="tb" style="--c:#4a2c1e;width:118px;height:16px;translate:7px 0;rotate:-1.6deg">Real Analysis</span>
+            <span class="tb" style="--c:#23202e;width:134px;height:19px;translate:-4px 0">Measure Theory</span>
+            <span class="tb" style="--c:#51111f;width:124px;height:15px;translate:3px 0;rotate:.7deg">Topology</span>
+          </div>
+          <div class="dusty upright" style="left:41%">
+            <span class="tb v" style="--c:#2b3326;width:19px;height:64px">Automata</span>
+            <span class="tb v" style="--c:#452635;width:23px;height:56px">Graph Theory</span>
+            <span class="tb v" style="--c:#3a1a28;width:17px;height:60px">Game Theory</span>
+            <span class="tb v lean" style="--c:#5e3a48;width:18px;height:58px">Logic</span>
+          </div>
+          <div class="dusty stack far" style="right:7%">
+            <span class="tb" style="--c:#33232b;width:96px;height:13px;translate:-12px 0;rotate:-7deg">Combinatorics</span>
+            <span class="tb" style="--c:#3e1622;width:142px;height:20px">Probability</span>
+          </div>
+        </div>
         <div class="cab-grid">
           <a class="cubby cub-flask" href="research.html">
             <span class="cub-obj"><i class="fa-solid fa-flask"></i></span>
