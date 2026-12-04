@@ -816,63 +816,56 @@ button.chip.on { background: var(--crimson); color: #fff; border-color: var(--cr
 .nt-legs i { width: 9px; height: 13px; border-radius: 0 0 3px 3px; background: linear-gradient(#33101b, #1a070c); }
 @media (prefers-reduced-motion: reduce) { .nt-candle::before, .nt-candle::after { animation: none; } }
 
-/* ---------- home: Explore as a cabinet of curiosities ---------- */
-.cabinet { position: relative; margin: 34px 0 26px; padding: 14px; border-radius: 5px;
-  background:
-    repeating-linear-gradient(90deg, rgba(255,255,255,.015) 0 2px, transparent 2px 9px),
-    linear-gradient(90deg, #250a13, #3a1420 50%, #250a13);
-  border: 1px solid #5a2232;
-  box-shadow: 0 24px 40px -14px rgba(0,0,0,.85), inset 0 0 0 4px rgba(0,0,0,.3), inset 0 0 0 5px rgba(214,176,106,.18); }
-.cab-crown { position: absolute; left: 50%; top: -24px; width: 46%; height: 25px; transform: translateX(-50%);
-  border-radius: 50% 50% 0 0 / 100% 100% 0 0; display: grid; place-items: center;
-  background: linear-gradient(#4a1a28, #3a1420); border: 1px solid #5a2232; border-bottom: 0; }
-.cab-crown span { margin-top: 6px; padding: 1px 10px; border-radius: 2px; font-family: var(--mono); font-size: .58rem; letter-spacing: .26em;
-  text-transform: uppercase; color: #2a0d16; background: linear-gradient(#e2c27c, #9c7a33); box-shadow: 0 1px 2px rgba(0,0,0,.6); }
-.cab-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-.cab-feet { position: absolute; left: 18px; right: 18px; bottom: -14px; display: flex; justify-content: space-between; pointer-events: none; }
-.cab-feet i { width: 22px; height: 14px; border-radius: 0 0 8px 8px; background: linear-gradient(#3a1420, #1a070c); }
+/* ---------- home: Explore as a cabinet of curiosities ----------
+   A quiet museum case: hairline frames, objects as faint silhouettes in the dark that warm up
+   when you come near, small engraved labels, and glass you only notice when the door moves. */
+.cabinet { position: relative; margin: 30px 0 10px; padding: 26px 12px 12px; border-radius: var(--radius);
+  background: linear-gradient(160deg, rgba(39, 10, 22, .75), rgba(9, 2, 5, .85));
+  border: 1px solid var(--line); box-shadow: inset 0 0 0 4px rgba(9, 2, 5, .55), inset 0 0 0 5px rgba(146, 34, 53, .22); }
+.cab-crown { position: absolute; left: 50%; top: 0; transform: translate(-50%, -50%); padding: 0 12px; background: var(--void); }
+.cab-crown span { font-family: var(--mono); font-size: .62rem; letter-spacing: .28em; text-transform: uppercase; color: var(--ember); }
+.cab-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.cab-feet { display: none; }
 
-.cubby { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 7px;
-  min-height: 178px; padding: 18px 10px 14px; text-align: center; color: var(--text); perspective: 700px;
-  border: 1px solid #4a1c2a; border-radius: 3px;
-  background: linear-gradient(#0c0306, #1b0710);
-  box-shadow: inset 0 12px 20px rgba(0,0,0,.85), inset 0 -3px 0 rgba(214,176,106,.12); }
-.cubby::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .5s;   /* light inside */
-  background: radial-gradient(ellipse 70% 60% at 50% 18%, rgba(255, 196, 120, .22), transparent 70%); }
-.cub-obj { position: relative; display: grid; place-items: center; height: 64px; }
-.cub-obj i { font-size: 2.5rem; color: #cdb98e; filter: drop-shadow(0 7px 6px rgba(0,0,0,.75)); transition: transform .45s cubic-bezier(.2,.8,.3,1), color .4s, filter .4s; }
-.cub-obj::after { content: ""; position: absolute; bottom: -2px; left: 50%; width: 46px; height: 6px; margin-left: -23px; border-radius: 50%;
-  background: radial-gradient(rgba(0,0,0,.7), transparent 70%); }
-.cub-plaque { padding: 3px 10px; border-radius: 3px; font-family: var(--serif); font-weight: 600; font-size: .98rem; line-height: 1.15;
-  color: #2a0d16; background: linear-gradient(#e6c983, #a4823a); box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 2px 4px rgba(0,0,0,.6); }
-.cub-note { max-height: 0; opacity: 0; overflow: hidden; font-size: .76rem; line-height: 1.35; color: var(--text-soft);
-  transition: max-height .45s, opacity .45s; }
-/* the glass door, hinged on the left; it swings open a little on hover */
-.cub-glass { position: absolute; inset: 0; z-index: 2; pointer-events: none; transform-origin: left center;
-  border: 4px solid #4e1c2a; border-radius: 3px;
-  background:
-    linear-gradient(125deg, rgba(255,255,255,.11) 0 16%, transparent 21% 47%, rgba(255,255,255,.05) 51% 56%, transparent 61%),
-    rgba(150, 175, 195, .045);
-  box-shadow: inset 0 0 0 1px rgba(214,176,106,.3), 0 0 0 1px rgba(0,0,0,.4);
-  transition: transform .7s cubic-bezier(.2,.8,.3,1), box-shadow .7s; }
-.cub-glass::after { content: ""; position: absolute; right: 5px; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #f3d892, #9c7a33); box-shadow: 0 1px 2px rgba(0,0,0,.6); }   /* knob */
+.cubby { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px;
+  min-height: 164px; padding: 16px 10px 16px; text-align: center; color: var(--text); perspective: 800px;
+  border: 1px solid rgba(146, 34, 53, .28); border-radius: 4px;
+  background: radial-gradient(ellipse 90% 70% at 50% 35%, rgba(39, 10, 22, .6), rgba(5, 1, 3, .95));
+  box-shadow: inset 0 14px 22px rgba(0, 0, 0, .75); }
+.cubby::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .6s;   /* candlelight inside */
+  background: radial-gradient(ellipse 60% 55% at 50% 30%, rgba(255, 170, 120, .13), transparent 70%); }
+.cub-obj { position: relative; display: grid; place-items: center; height: 58px; margin-bottom: 6px; }
+.cub-obj i { font-size: 1.75rem; color: rgba(205, 185, 160, .32); transition: transform .6s cubic-bezier(.2,.8,.3,1), color .6s, filter .6s; }
+.cub-obj::after { content: ""; position: absolute; bottom: 0; left: 50%; width: 40px; height: 1px; margin-left: -20px;
+  background: linear-gradient(90deg, transparent, rgba(214, 176, 106, .35), transparent); }   /* the little stand */
+.cub-no { font-family: var(--mono); font-size: .58rem; letter-spacing: .2em; color: var(--text-dim); }
+.cub-plaque { font-family: var(--serif); font-weight: 600; font-size: 1.08rem; line-height: 1.15; color: var(--text-soft); transition: color .4s; }
+.cub-note { max-height: 0; opacity: 0; overflow: hidden; font-size: .75rem; line-height: 1.4; color: var(--text-dim);
+  transition: max-height .5s, opacity .5s; }
+/* glass door on a left hinge: a hairline frame and a faint sheen */
+.cub-glass { position: absolute; inset: 3px; z-index: 2; pointer-events: none; transform-origin: left center; border-radius: 3px;
+  border: 1px solid rgba(214, 176, 106, .16);
+  background: linear-gradient(120deg, rgba(255,255,255,.035) 0 30%, transparent 45%), rgba(160, 180, 200, .015);
+  transition: transform .8s cubic-bezier(.2,.8,.3,1), border-color .6s; }
+.cub-glass::after { content: ""; position: absolute; right: 6px; top: 50%; width: 3px; height: 14px; margin-top: -7px; border-radius: 2px;
+  background: rgba(214, 176, 106, .35); }   /* a slim brass pull */
 
 .cubby:hover::before, .cubby:focus-visible::before { opacity: 1; }
-.cubby:hover .cub-glass, .cubby:focus-visible .cub-glass { transform: rotateY(-42deg); box-shadow: inset 0 0 0 1px rgba(214,176,106,.3), 12px 0 18px rgba(0,0,0,.5); }
-.cubby:hover .cub-obj i, .cubby:focus-visible .cub-obj i { color: #f3e2b5; transform: translateY(-5px) scale(1.08);
-  filter: drop-shadow(0 0 10px rgba(255, 200, 120, .55)) drop-shadow(0 10px 6px rgba(0,0,0,.7)); }
-.cubby:hover .cub-note, .cubby:focus-visible .cub-note { max-height: 4em; opacity: 1; }
+.cubby:hover .cub-glass, .cubby:focus-visible .cub-glass { transform: rotateY(-34deg); border-color: rgba(214, 176, 106, .3); }
+.cubby:hover .cub-obj i, .cubby:focus-visible .cub-obj i { color: #e8d9c2; transform: translateY(-4px);
+  filter: drop-shadow(0 0 12px rgba(255, 61, 100, .35)) drop-shadow(0 8px 8px rgba(0,0,0,.8)); }
+.cubby:hover .cub-plaque, .cubby:focus-visible .cub-plaque { color: var(--text); }
+.cubby:hover .cub-note, .cubby:focus-visible .cub-note { max-height: 4.5em; opacity: 1; }
 .cubby:focus-visible { outline: 2px solid var(--glow); outline-offset: 2px; }
-/* a few objects come alive */
-.cub-record:hover .cub-obj i { animation: spin 2.4s linear infinite; }
-.cub-knight:hover .cub-obj i { animation: cub-hop .9s ease-in-out infinite; }
-.cub-quill:hover .cub-obj i { animation: cub-write 1.2s ease-in-out infinite; }
-.cub-skull:hover .cub-obj i { animation: cub-ponder 2.4s ease-in-out infinite; }
-@keyframes cub-hop { 0%, 100% { transform: translateY(-5px) scale(1.08); } 50% { transform: translateY(-14px) scale(1.08) rotate(-8deg); } }
-@keyframes cub-write { 0%, 100% { transform: translateY(-5px) scale(1.08) rotate(0); } 25% { transform: translate(4px, -3px) scale(1.08) rotate(6deg); } 75% { transform: translate(-4px, -6px) scale(1.08) rotate(-4deg); } }
-@keyframes cub-ponder { 0%, 100% { transform: translateY(-5px) scale(1.08) rotate(0); } 50% { transform: translateY(-5px) scale(1.08) rotate(-10deg); } }
+/* a few objects stir */
+.cub-record:hover .cub-obj i { animation: spin 3s linear infinite; }
+.cub-knight:hover .cub-obj i { animation: cub-hop 1.4s ease-in-out infinite; }
+.cub-quill:hover .cub-obj i { animation: cub-write 1.8s ease-in-out infinite; }
+.cub-skull:hover .cub-obj i { animation: cub-ponder 3s ease-in-out infinite; }
+@keyframes cub-hop { 0%, 100% { transform: translateY(-4px); } 50% { transform: translateY(-10px) rotate(-6deg); } }
+@keyframes cub-write { 0%, 100% { transform: translateY(-4px) rotate(0); } 30% { transform: translate(3px, -3px) rotate(5deg); } 70% { transform: translate(-3px, -5px) rotate(-3deg); } }
+@keyframes cub-ponder { 0%, 100% { transform: translateY(-4px) rotate(0); } 50% { transform: translateY(-4px) rotate(-8deg); } }
 
-@media (max-width: 900px) { .cab-grid { grid-template-columns: repeat(2, 1fr); } .cab-crown { width: 70%; } }
-@media (hover: none) { .cub-note { max-height: 4em; opacity: 1; } .cub-glass { transform: rotateY(-25deg); } .cubby::before { opacity: .6; } }
+@media (max-width: 900px) { .cab-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (hover: none) { .cub-note { max-height: 4.5em; opacity: 1; } .cub-obj i { color: rgba(205, 185, 160, .55); } }
 @media (prefers-reduced-motion: reduce) { .cub-glass, .cub-obj i { transition: none; } .cubby:hover .cub-obj i { animation: none !important; } }
