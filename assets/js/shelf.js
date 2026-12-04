@@ -203,7 +203,7 @@
         <label class="rc-line"><span>Title</span><input name="title" required maxlength="150" placeholder="the book that changed your mind"></label>
         <label class="rc-line"><span>Author</span><input name="author" required maxlength="100" placeholder="who wrote it"></label>
         <label class="rc-line"><span>Signed</span><input name="name" maxlength="60" placeholder="your name (optional)"></label>
-        <label class="rec-hp" aria-hidden="true">Website<input name="website" tabindex="-1"></label>
+        <label class="rec-hp" aria-hidden="true">Leave empty<input name="hp_shelfmark" tabindex="-1" autocomplete="off"></label>
         <label class="rc-line rc-why"><span>Because…</span><textarea name="why" maxlength="500" rows="3" placeholder="why I should read it (optional)"></textarea></label>
         <div class="rc-foot">
           <button class="rc-send" type="submit"><span class="rc-seal">✦</span> Slip it into the returns box</button>
