@@ -1,0 +1,51 @@
+name: "📖 Log a book"
+description: Add or update a book in the Library on sahanajaha.github.io (only Sahana's entries are used).
+title: "📖 "
+labels: ["book"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Fill in what you know; leave the rest blank. Logging the same title again **updates** it
+        (e.g. new progress, or mark it finished). The cover and page count are looked up automatically.
+  - type: input
+    id: title
+    attributes: { label: Title }
+    validations: { required: true }
+  - type: input
+    id: author
+    attributes: { label: Author }
+  - type: dropdown
+    id: status
+    attributes:
+      label: Status
+      options: ["Reading now", "Finished it", "Want to read", "Remove from my library"]
+    validations: { required: true }
+  - type: dropdown
+    id: rating
+    attributes:
+      label: Rating
+      options: ["(no rating)", "★", "★★", "★★★", "★★★★", "★★★★★"]
+  - type: input
+    id: progress
+    attributes: { label: "Progress (%)", description: "For books you're reading, e.g. 40" }
+  - type: input
+    id: started
+    attributes: { label: Started, description: "YYYY-MM-DD. Blank = today, when you start a book." }
+  - type: input
+    id: finished
+    attributes: { label: Finished, description: "YYYY-MM-DD. Blank = today, when you mark it finished." }
+  - type: input
+    id: tags
+    attributes: { label: Tags, description: "Comma separated, e.g. poetry, fiction, maths" }
+  - type: checkboxes
+    id: fav
+    attributes:
+      label: Favourite
+      options: [{ label: "✦ One of my favourites" }]
+  - type: textarea
+    id: review
+    attributes: { label: Review, description: "Your notes in the margins. Shown on the book's card." }
+  - type: textarea
+    id: quote
+    attributes: { label: Favourite quote }

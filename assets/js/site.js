@@ -7,11 +7,18 @@ const NAV = [
   ["side-quests.html", "Side-Quests"],
   ["courses.html", "Courses"],
   ["poetry.html", "Poetry"],
+  ["library.html", "Library"],
   ["thoughts.html", "Thoughts"],
   ["listening.html", "Listening"],
   ["automata.html", "✦ Play", "play"],
   ["contact.html", "Contact"],
 ];
+
+/* The menu is a row of book spines on a shelf: each link gets a leather colour and a height
+   (and, in the phone menu's stacked pile, a width). The current page's book is pulled out. */
+const SPINES = ["#51111f", "#452635", "#6b2134", "#2c1420", "#922235", "#3a1a28", "#5e3a48", "#23202e", "#7a1c2e", "#33232b"];
+const SPINE_H = [40, 36, 42, 38, 44, 37, 41, 35, 43, 39];
+const SPINE_W = [72, 86, 66, 92, 78, 70, 88, 74, 82, 68];
 
 const QUOTES = [
   "“Every finite automaton dreams of a reset word.”",
@@ -34,8 +41,8 @@ function renderHeader() {
       <a class="brand" href="index.html"><span class="sigil">SJ</span>Sahana Jahagirdar</a>
       <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
       <ul class="nav-links">
-        ${NAV.map(([href, label, cls]) =>
-          `<li><a href="${href}" class="${cls || ""} ${href === here ? "active" : ""}">${label}</a></li>`).join("")}
+        ${NAV.map(([href, label, cls], i) =>
+          `<li><a href="${href}" class="book ${cls || ""} ${href === here ? "active" : ""}" style="--c:${SPINES[i % SPINES.length]};--h:${SPINE_H[i % SPINE_H.length]}px;--lw:${SPINE_W[i % SPINE_W.length]}%"${href === here ? ` aria-current="page"` : ""}>${label}</a></li>`).join("")}
       </ul>
     </nav>
   </header>`;

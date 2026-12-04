@@ -1,0 +1,193 @@
+/* The Library: my reading log (data/books.json), shown in four places.
+   - Library page (#library): reading challenge, nightstand, shelves by year, cover view
+   - home sidebar bookcase (#bookcase): reading now + favourites
+   - a shelf of spines above the footer on every other page
+   Clicking any spine or cover opens the book as an open-book card.
+   New books arrive through the "Log a book" GitHub issue form (scripts/log_book.py). */
+
+(() => {
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  // leather colours inside the site's palette, plus a few muted inks for variety
+  const LEATHER = ["#51111f", "#922235", "#452635", "#2c1420", "#6b2134", "#3a1a28", "#5e3a48", "#7a1c2e", "#23202e", "#2b3326", "#4a2c1e", "#33232b"];
+  const hash = s => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
+  const colour = b => b.color || LEATHER[hash(b.title + b.author) % LEATHER.length];
+  const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const date = s => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ""); return m ? `${+m[3]} ${MONTHS[m[2] - 1]} ${m[1]}` : ""; };
+  const stars = r => r ? `<span class="stars" aria-label="${r} out of 5">${"★".repeat(r)}<span class="off">${"★".repeat(5 - r)}</span></span>` : "";
+  const THIS_YEAR = String(new Date().getFullYear());
+
+  let books = [];
+
+  function spine(b, k = 1) {
+    const h = hash(b.title + b.author);
+    const height = 76 + (h >>> 4) % 25;                       // % of the shelf height
+    const width = Math.round((22 + Math.min(14, b.title.length * 0.45) + (h >>> 9) % 5) * k);
+    return `<button class="spine ${b.status === "want" ? "want" : ""}" data-book="${b.i}"
+      style="--c:${colour(b)};--h:${height}%;--w:${width}px" title="${esc(b.title)} · ${esc(b.author)}"
+      aria-label="${esc(b.title)} by ${esc(b.author)}">
+      ${b.status === "reading" ? `<span class="rib" aria-hidden="true"></span>` : ""}
+      <span class="spine-t">${esc(b.title)}</span>
+      ${b.fav ? `<span class="spine-star" aria-hidden="true">✦</span>` : ""}
+    </button>`;
+  }
+
+  // real cover if we have one, otherwise a cloth cover in the book's colour
+  const cover = b => b.cover
+    ? `<img class="cover" src="${esc(b.cover)}" alt="" loading="lazy">`
+    : `<div class="cover cloth" style="--c:${colour(b)}"><span>${esc(b.title)}</span><small>${esc(b.author)}</small></div>`;
+
+  /* ---------- the open-book card ---------- */
+  let dlg;
+  function openBook(b) {
+    if (!dlg) {
+      dlg = document.createElement("dialog");
+      dlg.className = "book-card";
+      document.body.append(dlg);
+      dlg.addEventListener("click", e => { if (e.target === dlg || e.target.closest(".bk-close")) dlg.close(); });
+    }
+    const when = b.status === "reading"
+      ? `Reading now${b.progress ? ` · ${b.progress}% in` : ""}${b.started ? ` · since ${date(b.started)}` : ""}`
+      : b.status === "want" ? "On the wishlist"
+      : `Finished${b.finished ? ` ${date(b.finished)}` : ""}`;
+    dlg.innerHTML = `
+      <button class="bk-close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      <div class="bk-pages">
+        <div class="bk-left">
+          ${cover(b)}
+          <h3>${esc(b.title)}</h3>
+          <div class="bk-author">${esc(b.author)}</div>
+          ${stars(b.rating)}
+          <div class="bk-status">${b.status === "reading" ? `<span class="rib-dot"></span>` : ""}${when}</div>
+          <div class="bk-meta">${[b.pages ? `${b.pages} pages` : "", b.fav ? `<span class="bk-fav">✦ a favourite</span>` : ""].filter(Boolean).join(" · ")}</div>
+          ${b.tags?.length ? `<div class="bk-tags">${b.tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>` : ""}
+        </div>
+        <div class="bk-right">
+          <div class="bk-kicker">Marginalia</div>
+          ${b.review ? b.review.split(/\n{2,}/).map(p => `<p class="bk-note">${esc(p)}</p>`).join("") : `<p class="bk-note dim">No notes in the margins yet.</p>`}
+          ${b.quote ? `<blockquote class="bk-quote">${esc(b.quote)}</blockquote>` : ""}
+        </div>
+      </div>`;
+    dlg.showModal();
+  }
+  document.addEventListener("click", e => {
+    const s = e.target.closest("[data-book]");
+    if (s && books[s.dataset.book]) openBook(books[s.dataset.book]);
+  });
+
+  const byFinished = (a, b) => (b.finished || "").localeCompare(a.finished || "");
+
+  /* ---------- shelf above the footer (every page except the Library itself) ---------- */
+  function footerShelf() {
+    const foot = document.querySelector(".site-footer");
+    if (!foot || document.getElementById("library")) return;
+    const pick = [...books.filter(b => b.status === "reading"), ...books.filter(b => b.status === "read").sort(byFinished)];
+    if (!pick.length) return;
+    foot.insertAdjacentHTML("beforebegin", `
+      <section class="footer-shelf" aria-label="My bookshelf">
+        <div class="fs-inner">
+          <div class="fs-top">
+            <div class="fs-row">${pick.slice(0, 40).map(b => spine(b, 0.9)).join("")}</div>
+            <a class="bookend" href="library.html"><span>the</span>Library <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+          <div class="plank"></div>
+        </div>
+      </section>`);
+  }
+
+  /* ---------- home sidebar bookcase ---------- */
+  function bookcase() {
+    const el = document.getElementById("bookcase");
+    if (!el) return;
+    const rows = [
+      ["On the nightstand", books.filter(b => b.status === "reading")],
+      ["Favourites", books.filter(b => b.fav && b.status === "read")],
+    ].filter(([, list]) => list.length);
+    if (!rows.length) return;
+    el.innerHTML = `<div class="mini-kicker">✦ The bookcase</div>` + rows.map(([name, list]) => `
+      <div class="bc-shelf">
+        <div class="bc-label">${name}</div>
+        <div class="bc-row">${list.slice(0, 8).map(b => spine(b, 0.8)).join("")}</div>
+        <div class="plank thin"></div>
+      </div>`).join("") + `<a class="mini-more" href="library.html">Browse the whole library →</a>`;
+    el.hidden = false;
+  }
+
+  /* ---------- Library page ---------- */
+  function library(d) {
+    const el = document.getElementById("library");
+    if (!el) return;
+    if (!books.length) { el.innerHTML = `<p class="dim">The shelves are empty for now. Books are on their way.</p>`; return; }
+
+    const read = books.filter(b => b.status === "read");
+    const reading = books.filter(b => b.status === "reading");
+    const want = books.filter(b => b.status === "want");
+    const thisYear = read.filter(b => (b.finished || "").startsWith(THIS_YEAR));
+    const goal = +(d.challenge || {})[THIS_YEAR] || 0;
+    const rated = read.filter(b => b.rating);
+    const avg = rated.length ? (rated.reduce((s, b) => s + b.rating, 0) / rated.length).toFixed(1) : "–";
+    const pagesYear = thisYear.reduce((s, b) => s + (+b.pages || 0), 0);
+
+    // shelves: one per year finished (newest first), then undated, then the wishlist
+    const years = [...new Set(read.map(b => (b.finished || "").slice(0, 4)))].sort().reverse();
+    const shelves = [
+      ...years.map(y => [y ? `Read in ${y}` : "Read, once upon a time", read.filter(b => (b.finished || "").slice(0, 4) === y).sort(byFinished)]),
+      ["Want to read", want],
+    ].filter(([, l]) => l.length);
+
+    el.innerHTML = `
+      <div class="lib-stats">
+        <div class="lib-stat challenge">
+          <div class="ls-k">${THIS_YEAR} reading challenge</div>
+          <div class="ls-v">${thisYear.length}${goal ? `<small> of ${goal} books</small>` : `<small> books</small>`}</div>
+          ${goal ? `<div class="ls-bar"><span style="width:${Math.min(100, thisYear.length / goal * 100)}%"></span></div>` : ""}
+        </div>
+        <div class="lib-stat"><div class="ls-k">Pages turned in ${THIS_YEAR}</div><div class="ls-v">${pagesYear.toLocaleString()}</div></div>
+        <div class="lib-stat"><div class="ls-k">Average rating</div><div class="ls-v">${avg}<small> ★</small></div></div>
+        <div class="lib-stat"><div class="ls-k">All-time</div><div class="ls-v">${read.length}<small> read · ${want.length} waiting</small></div></div>
+      </div>
+
+      ${reading.length ? `
+      <h2 class="section-title"><span class="glyph">✦</span>On the nightstand</h2>
+      <div class="nightstand">${reading.map(b => `
+        <button class="ns-book" data-book="${b.i}">
+          ${cover(b)}
+          <div class="ns-text">
+            <div class="ns-title">${esc(b.title)}</div>
+            <div class="ns-author">${esc(b.author)}</div>
+            <div class="ls-bar"><span style="width:${+b.progress || 0}%"></span></div>
+            <div class="ns-when">${b.progress ? `${b.progress}% · ` : ""}${b.started ? `since ${date(b.started)}` : "just started"}</div>
+          </div>
+        </button>`).join("")}</div>` : ""}
+
+      <div class="lib-head">
+        <h2 class="section-title"><span class="glyph">✦</span>The shelves</h2>
+        <div class="chips lib-view" role="group" aria-label="View">
+          <button class="chip on" data-view="spines"><i class="fa-solid fa-book"></i> Spines</button>
+          <button class="chip" data-view="covers"><i class="fa-solid fa-border-all"></i> Covers</button>
+        </div>
+      </div>
+      ${shelves.map(([name, list]) => `
+        <section class="lib-shelf">
+          <h3 class="sem-title">${esc(name)} <span class="lib-count">${list.length}</span></h3>
+          <div class="lib-row">${list.map(b => `<div class="slot">${spine(b, 1.1)}</div>`).join("")}</div>
+          <div class="lib-covers">${list.map(b => `
+            <button class="cv" data-book="${b.i}">${cover(b)}<span class="cv-t">${esc(b.title)}</span>${stars(b.rating)}</button>`).join("")}</div>
+        </section>`).join("")}`;
+
+    el.querySelector(".lib-view").addEventListener("click", e => {
+      const b = e.target.closest("button[data-view]"); if (!b) return;
+      el.querySelectorAll(".lib-view button").forEach(x => x.classList.toggle("on", x === b));
+      el.classList.toggle("show-covers", b.dataset.view === "covers");
+    });
+  }
+
+  fetch("data/books.json", { cache: "no-cache" }).then(r => r.json()).then(d => {
+    books = (d.books || []).map((b, i) => ({ ...b, i }));
+    footerShelf();
+    bookcase();
+    library(d);
+  }).catch(() => {
+    const el = document.getElementById("library");
+    if (el) el.innerHTML = `<p class="dim">Couldn't open the library.</p>`;
+  });
+})();
