@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>/* time of day, before first paint (see site.js) */(function(){var c="auto";try{c=localStorage.getItem("phase")||"auto"}catch(e){}var h=new Date().getHours();document.documentElement.dataset.phase=c!=="auto"?c:h>=5&&h<12?"morning":h>=12&&h<17?"afternoon":h>=17&&h<21?"evening":"midnight"})();</script>
+  <title>The Writing Desk · Sahana Jahagirdar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@500;600&family=Special+Elite&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=39">
+</head>
+<body>
+<div id="site-header"></div>
+<main>
+  <div class="container">
+    <header class="page-head">
+      <div class="kicker">The Writing Desk</div>
+      <h1>Where the poems start</h1>
+      <p class="lede">The typewriter picks a line from one of my poems each time you sit down. The newest pages are scattered on the right,
+        whatever I'm halfway through lies out in the open, and the bin keeps the ones that didn't make it. Uncrumple one, if you like.</p>
+      <p class="pc-note"><i class="fa-solid fa-heart-crack"></i> Some of these lines come from poems that touch on self-harm, grief and death.</p>
+    </header>
+
+    <div id="desk"></div>
+
+    <h2 class="section-title"><span class="glyph">✦</span>Pull up a chair</h2>
+    <p class="dim desk-tools-lede">A list for today, an hourglass for studying (it chimes and gives you a keepsake for every full hour) and a notebook for ideas.
+      <span class="desk-private"><i class="fa-solid fa-lock"></i> Everything you write here stays in this browser. Nobody else can see it, not even me.</span></p>
+    <div id="desk-tools" class="desk-tools"></div>
+  </div>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/site.js?v=7"></script>
+<script src="assets/js/shelf.js?v=11"></script>
+<script src="assets/js/desk.js?v=1"></script>
+</body>
+</html>

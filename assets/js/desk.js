@@ -1,0 +1,536 @@
+/* The Writing Desk (writing-desk.html)
+
+   On the desk, for everyone to see:
+   - a typewriter that types a line or two from one of my poems (data/poems.json), different every visit
+   - loose manuscript pages: my newest poems, each opening on the Poetry page
+   - half-finished drafts lying out, and crumpled ones in the bin (data/desk.json, added from
+     Telegram with /draft and /scrap in the Library bot, see scripts/recommendations.gs)
+
+   At the desk, private to whoever is sitting there (saved only in this browser's localStorage):
+   - today's list: daily tasks, with "every day" tasks that come back unticked each morning
+   - a study hourglass that chimes and gives a keepsake for every full hour
+   - the ideas notebook */
+
+(() => {
+  const root = document.getElementById("desk");
+  if (!root) return;
+
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const hash = s => { let h = 2166136261; for (const c of String(s)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
+  const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  const pretty = iso => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || ""); return m ? `${+m[3]} ${MONTHS[m[2] - 1]} ${m[1]}` : ""; };
+  const dayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  const ink = s => esc(s).replace(/~~(.+?)~~/g, "<s>$1</s>");   // ~~struck out~~ words in drafts
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- private storage (this browser only) ---------- */
+  const KEY = "writing-desk";
+  const blank = () => ({ tasks: [], ideas: [], timer: { running: false, since: 0, banked: 0, awarded: 0 }, keepsakes: {}, studied: {}, mute: false });
+  let store = blank();
+  try { store = { ...blank(), ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch (e) { /* private window: works, just won't remember */ }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) { /* ignore */ } };
+
+  /* ================= the desk scene ================= */
+  const KEYS = ["QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"];
+  root.innerHTML = `
+    <div class="desk">
+      <div class="desk-top">
+        <section class="tw" aria-label="Typewriter">
+          <div class="tw-carriage">
+            <div class="tw-paper">
+              <div class="tw-type" aria-hidden="true"><span class="tw-text"></span><span class="tw-caret"></span></div>
+              <p class="sr-only tw-sr" aria-live="polite"></p>
+              <div class="tw-from"></div>
+            </div>
+            <div class="tw-roller"><i></i><i></i></div>
+          </div>
+          <div class="tw-body">
+            <span class="tw-bell" aria-hidden="true"></span>
+            <div class="tw-plate">SJ · No. VII</div>
+            <div class="tw-keys" aria-hidden="true">${KEYS.map(r => `<div>${[...r].map(k => `<span class="tw-key" data-k="${k}">${k}</span>`).join("")}</div>`).join("")}</div>
+            <div class="tw-space" aria-hidden="true"></div>
+          </div>
+          <button class="tw-return" type="button"><i class="fa-solid fa-arrow-turn-down fa-flip-horizontal"></i> Return the carriage</button>
+        </section>
+
+        <section class="dk-pile" aria-label="My newest poems"><p class="dk-wait">gathering the pages…</p></section>
+
+        <section class="dk-drafts" aria-label="Half-finished drafts">
+          <div class="dk-label">half-finished</div>
+          <div class="dk-draft-row"></div>
+        </section>
+
+        <div class="dk-props" aria-hidden="true">
+          <span class="dk-ring"></span>
+          <span class="dk-inkwell"><i class="fa-solid fa-feather-pointed"></i></span>
+          <span class="dk-candle"><span class="nt-candle"><i></i></span></span>
+        </div>
+      </div>
+      <div class="desk-edge"></div>
+      <div class="dk-floor">
+        <span class="dk-leg"></span>
+        <span class="dk-leg"></span>
+        <div class="dk-binwrap">
+          <div class="dk-bin" role="group" aria-label="The bin: crumpled drafts">
+            <div class="dk-balls"></div>
+            <div class="dk-basket"></div>
+          </div>
+          <div class="dk-bin-cap"></div>
+        </div>
+      </div>
+    </div>`;
+
+  /* ---------- typewriter ---------- */
+  const paperText = root.querySelector(".tw-text"), from = root.querySelector(".tw-from"), sr = root.querySelector(".tw-sr");
+  const carriage = root.querySelector(".tw-carriage"), bell = root.querySelector(".tw-bell");
+  const keyEls = Object.fromEntries([...root.querySelectorAll(".tw-key")].map(k => [k.dataset.k, k]));
+  let poems = [], lastLine = "", typing;
+
+  function linesOf(p) {
+    const raw = p.form === "verse" ? p.text.split(/\n+/) : p.text.split(/(?<=[.!?…])\s+/);
+    const ls = raw.map(x => x.trim()).filter(Boolean);
+    const out = [];
+    for (let i = 0; i < ls.length; i++) {
+      let line = ls[i];
+      if (p.form === "verse" && line.length < 45 && ls[i + 1]) line += "\n" + ls[i + 1];   // a short verse line brings its neighbour
+      if (line.length >= 18 && line.length <= 130) out.push(line);
+    }
+    return out;
+  }
+  function pickLine() {
+    for (let tries = 0; tries < 30; tries++) {
+      const r = Math.random();
+      const p = poems[Math.floor(r * r * poems.length)];        // leans towards the newer poems
+      const ls = linesOf(p);
+      if (!ls.length) continue;
+      const line = ls[Math.floor(Math.random() * ls.length)];
+      if (line !== lastLine || tries > 10) return { line, p };
+    }
+    return null;
+  }
+  function press(ch) {
+    const k = keyEls[(ch || "").toUpperCase()];
+    if (!k) return;
+    k.classList.add("down");
+    setTimeout(() => k.classList.remove("down"), 90);
+  }
+  function typeLine() {
+    if (!poems.length) return;
+    const pick = pickLine();
+    if (!pick) return;
+    lastLine = pick.line;
+    clearTimeout(typing);
+    from.classList.remove("show");
+    carriage.style.setProperty("--car", "0px");
+    paperText.textContent = "";
+    const finish = () => {
+      from.innerHTML = `— from <a href="poetry.html#poem-${esc(pick.p.code)}">${esc(pick.p.title || "untitled")}</a>, ${pretty(pick.p.posted)}`;
+      from.classList.add("show");
+      sr.textContent = `${pick.line} (from ${pick.p.title || "an untitled poem"})`;
+      bell.classList.remove("ding"); void bell.offsetWidth; bell.classList.add("ding");
+    };
+    if (reduce) { paperText.textContent = pick.line; return finish(); }
+    let i = 0;
+    const text = pick.line;
+    const step = () => {
+      i++;
+      paperText.textContent = text.slice(0, i);
+      press(text[i - 1]);
+      carriage.style.setProperty("--car", `${-Math.round((i % 60) / 60 * 26)}px`);   // the carriage creeps left as it types
+      if (i < text.length) typing = setTimeout(step, 34 + Math.random() * 70 + (/[,.;:!?\n]/.test(text[i - 1]) ? 220 : 0));
+      else finish();
+    };
+    typing = setTimeout(step, 450);
+  }
+  root.querySelector(".tw-return").addEventListener("click", typeLine);
+
+  /* ---------- manuscript pile: the newest poems ---------- */
+  const SPOTS = [[20, 44, -2.5], [2, 14, -7], [28, 0, 5], [8, 30, 3.5], [16, 58, -4.5]];   // x %, y px, tilt
+  function pile() {
+    const el = root.querySelector(".dk-pile");
+    const newest = poems.slice(0, 5);
+    if (!newest.length) { el.innerHTML = ""; return; }
+    el.innerHTML = `<div class="dk-label">the newest pages</div>` + newest.map((p, i) => {
+      const [x, y, r] = SPOTS[i];
+      const body = p.form === "verse" ? p.text.split(/\n/).slice(0, 7).join("\n") : p.text.slice(0, 260) + (p.text.length > 260 ? "…" : "");
+      return `<a class="ms" href="poetry.html#poem-${esc(p.code)}" style="--x:${x}%;--y:${y}px;--r:${r}deg;z-index:${10 - i}">
+        <span class="ms-date">${pretty(p.posted)}</span>
+        <span class="ms-title">${esc(p.title || "untitled")}</span>
+        <span class="ms-lines">${esc(body)}</span>
+      </a>`;
+    }).reverse().join("");
+  }
+
+  /* ---------- drafts on the desk, and crumpled ones in the bin ---------- */
+  function drafts(list) {
+    const row = root.querySelector(".dk-draft-row");
+    const live = list.filter(d => d.state !== "crumpled").sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+    row.innerHTML = live.length ? live.slice(0, 4).map(d => `
+      <article class="dk-draft" style="--r:${(((hash(d.id || d.text) % 9) - 4) * 0.8).toFixed(1)}deg">
+        <span class="dk-draft-date">${pretty(d.date)}</span>
+        <div class="dk-draft-text">${ink(d.text)}<span class="dk-trail">…</span></div>
+      </article>`).join("")
+      : `<article class="dk-draft empty" style="--r:-1.5deg"><div class="dk-draft-text">nothing half-finished right now<span class="dk-trail">…</span></div></article>`;
+
+    const scraps = list.filter(d => d.state === "crumpled").sort((a, b) => (b.date || "").localeCompare(a.date || "")).slice(0, 8);
+    root.querySelector(".dk-balls").innerHTML = scraps.map((d, i) => {
+      const h = hash(d.id || d.text);
+      const left = 8 + ((i * 37 + h % 17) % 64);
+      const up = (h >>> 5) % 16 + (i % 2) * 8;
+      return `<button class="dk-ball" data-scrap="${i}" style="left:${left}%;bottom:${up}px;--r:${(h >>> 9) % 360}deg"
+        aria-label="Uncrumple a draft from ${pretty(d.date) || "some night"}"></button>`;
+    }).join("");
+    root.querySelector(".dk-bin-cap").textContent = scraps.length ? `the bin · ${scraps.length} crumpled ${scraps.length === 1 ? "draft" : "drafts"}` : "the bin is empty, for now";
+    root.querySelector(".dk-balls").onclick = e => {
+      const b = e.target.closest("[data-scrap]");
+      if (b) unfold(scraps[b.dataset.scrap]);
+    };
+  }
+  let unfoldDlg;
+  function unfold(d) {
+    if (!unfoldDlg) {
+      unfoldDlg = document.createElement("dialog");
+      unfoldDlg.className = "dk-unfold";
+      document.body.append(unfoldDlg);
+      unfoldDlg.addEventListener("click", e => { if (e.target === unfoldDlg || e.target.closest(".dk-uf-close")) unfoldDlg.close(); });
+    }
+    unfoldDlg.innerHTML = `
+      <div class="dk-uf-paper">
+        <span class="dk-draft-date">${pretty(d.date)}</span>
+        <div class="dk-uf-text">${ink(d.text)}</div>
+        <button class="dk-uf-close" type="button">crumple it back</button>
+      </div>`;
+    unfoldDlg.showModal();
+  }
+
+  Promise.all([
+    fetch("data/poems.json", { cache: "no-cache" }).then(r => r.json()).catch(() => []),
+    fetch("data/desk.json", { cache: "no-cache" }).then(r => (r.ok ? r.json() : {})).catch(() => ({})),
+  ]).then(([p, d]) => {
+    poems = (p || []).filter(x => x && x.text).sort((a, b) => (b.posted || "").localeCompare(a.posted || ""));
+    pile();
+    drafts((d && d.drafts) || []);
+    typeLine();
+  });
+
+  /* ================= at the desk: private tools ================= */
+  const tools = document.getElementById("desk-tools");
+  if (!tools) return;
+  tools.innerHTML = `
+    <section class="pad" aria-label="Today's list">
+      <header class="pad-head"><span>Today's list</span><span class="pad-date"></span></header>
+      <ul class="pad-list"></ul>
+      <form class="pad-add" autocomplete="off">
+        <input name="t" maxlength="140" placeholder="add a task…" aria-label="New task">
+        <button type="button" class="pad-every" aria-pressed="false" title="Repeat every day"><i class="fa-solid fa-repeat"></i><span>every day</span></button>
+        <button type="submit" class="pad-plus" aria-label="Add task"><i class="fa-solid fa-plus"></i></button>
+      </form>
+      <footer class="pad-foot"><span class="pad-count"></span><button type="button" class="pad-clear">clear finished</button></footer>
+    </section>
+
+    <section class="hg-panel" aria-label="Study hourglass">
+      <div class="hg" aria-hidden="true">
+        <div class="hg-glass">
+          <div class="hg-bulb top"><span class="hg-sand"></span></div>
+          <div class="hg-bulb bottom"><span class="hg-sand"></span></div>
+          <span class="hg-stream"></span>
+        </div>
+      </div>
+      <div class="hg-side">
+        <div class="hg-k">Study hourglass</div>
+        <div class="hg-time" role="timer">0:00:00</div>
+        <div class="hg-sub"></div>
+        <div class="hg-btns">
+          <button type="button" class="btn hg-go"><i class="fa-solid fa-play"></i>Start</button>
+          <button type="button" class="btn ghost hg-stop"><i class="fa-solid fa-flag-checkered"></i>Finish</button>
+          <button type="button" class="hg-mute" aria-pressed="false" title="Chime on/off"><i class="fa-solid fa-bell"></i></button>
+        </div>
+        <div class="hg-today"></div>
+      </div>
+      <div class="curio">
+        <div class="hg-k">The curio tray <span class="curio-n"></span></div>
+        <div class="curio-row"></div>
+      </div>
+    </section>
+
+    <section class="nb" aria-label="The ideas notebook">
+      <header class="nb-head">
+        <h3>The ideas notebook</h3>
+        <div class="nb-tools">
+          <input class="nb-search" type="search" placeholder="search…" aria-label="Search ideas">
+          <button type="button" class="nb-io" data-io="out" title="Download a backup"><i class="fa-solid fa-download"></i></button>
+          <label class="nb-io" title="Restore from a backup"><i class="fa-solid fa-upload"></i><input type="file" accept="application/json,.json" hidden></label>
+        </div>
+      </header>
+      <div class="nb-tags" role="group" aria-label="Show"></div>
+      <form class="nb-add" autocomplete="off">
+        <textarea name="t" rows="2" maxlength="1200" placeholder="an idea, before it escapes…" aria-label="New idea"></textarea>
+        <div class="nb-add-row">
+          <div class="nb-pick" role="radiogroup" aria-label="Kind of idea"></div>
+          <button type="submit" class="btn"><i class="fa-solid fa-pen-nib"></i>Jot it down</button>
+        </div>
+      </form>
+      <div class="nb-grid"></div>
+    </section>`;
+
+  /* ---------- today's list ---------- */
+  const padList = tools.querySelector(".pad-list"), padForm = tools.querySelector(".pad-add"), everyBtn = tools.querySelector(".pad-every");
+  const isDone = t => t.every ? t.done === dayKey() : !!t.done;
+  const visible = () => {
+    const today = dayKey();
+    return store.tasks.filter(t => t.every || !t.done || t.done === today);
+  };
+  function renderTasks() {
+    const now = new Date(), today = dayKey(now);
+    tools.querySelector(".pad-date").textContent = `${DAYS[now.getDay()]}, ${now.getDate()} ${MONTHS[now.getMonth()]}`;
+    const list = visible().sort((a, b) => isDone(a) - isDone(b));
+    padList.innerHTML = list.length ? list.map(t => `
+      <li class="${isDone(t) ? "done" : ""}" data-id="${t.id}">
+        <button type="button" class="pad-check" aria-pressed="${isDone(t)}" aria-label="${isDone(t) ? "Untick" : "Tick off"} ${esc(t.text)}"></button>
+        <span class="pad-t">${esc(t.text)}</span>
+        ${t.every ? `<span class="pad-tag" title="every day"><i class="fa-solid fa-repeat"></i></span>` : t.made && t.made < today && !t.done ? `<span class="pad-tag">since ${pretty(t.made).replace(/ \d{4}$/, "")}</span>` : ""}
+        <button type="button" class="pad-x" aria-label="Delete ${esc(t.text)}"><i class="fa-solid fa-xmark"></i></button>
+      </li>`).join("") : `<li class="pad-empty">a clean page. what's first?</li>`;
+    const done = list.filter(isDone).length;
+    tools.querySelector(".pad-count").textContent = list.length ? (done === list.length ? `all ${done} done ✦` : `${done} of ${list.length} done`) : "";
+  }
+  padForm.addEventListener("submit", e => {
+    e.preventDefault();
+    const text = padForm.t.value.trim();
+    if (!text) return;
+    store.tasks.push({ id: uid(), text, every: everyBtn.getAttribute("aria-pressed") === "true", done: null, made: dayKey() });
+    padForm.t.value = "";
+    save(); renderTasks();
+  });
+  everyBtn.addEventListener("click", () => everyBtn.setAttribute("aria-pressed", everyBtn.getAttribute("aria-pressed") !== "true"));
+  padList.addEventListener("click", e => {
+    const li = e.target.closest("li[data-id]"); if (!li) return;
+    const t = store.tasks.find(x => x.id === li.dataset.id); if (!t) return;
+    if (e.target.closest(".pad-check")) t.done = isDone(t) ? null : dayKey();
+    else if (e.target.closest(".pad-x")) store.tasks.splice(store.tasks.indexOf(t), 1);
+    else return;
+    save(); renderTasks();
+  });
+  tools.querySelector(".pad-clear").addEventListener("click", () => {
+    store.tasks = store.tasks.filter(t => t.every || !t.done);
+    save(); renderTasks();
+  });
+
+  /* ---------- study hourglass ---------- */
+  const HOUR = 3600000;
+  const KEEPSAKES = [
+    ["key", "fa-key", "a brass key"], ["feather", "fa-feather-pointed", "a raven's feather"], ["moon", "fa-moon", "a sliver of moon"],
+    ["gem", "fa-gem", "a garnet"], ["letter", "fa-envelope", "a sealed letter"], ["knight", "fa-chess-knight", "a chess knight"],
+    ["ring", "fa-ring", "a silver ring"], ["skull", "fa-skull", "a tiny skull"], ["sprig", "fa-seedling", "a pressed sprig"],
+    ["candle", "fa-fire-flame-curved", "a candle flame"], ["compass", "fa-compass", "a little compass"], ["scroll", "fa-scroll", "a rolled map"],
+  ];
+  const RARE = [["star", "fa-star", "a fallen star"], ["crown", "fa-crown", "a gilded crown"]];   // for the third hour and beyond
+  const ALL = Object.fromEntries([...KEEPSAKES, ...RARE].map(k => [k[0], k]));
+  const T = store.timer;
+  const elapsed = () => T.banked + (T.running ? Date.now() - T.since : 0);
+  const clock = ms => { const s = Math.floor(ms / 1000); return `${Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`; };
+  const short = ms => { const m = Math.round(ms / 60000); return m < 60 ? `${m}m` : `${Math.floor(m / 60)}h ${m % 60}m`; };
+  const hg = tools.querySelector(".hg"), goBtn = tools.querySelector(".hg-go"), muteBtn = tools.querySelector(".hg-mute");
+  let audio;
+
+  function chime() {
+    if (store.mute) return;
+    try {
+      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+      audio.resume();
+      const t0 = audio.currentTime + 0.05;
+      [659.25, 783.99, 987.77, 1318.51, 987.77, 1318.51].forEach((f, i) => {     // a little music-box arpeggio
+        const t = t0 + i * 0.16 + (i > 3 ? 0.18 : 0);
+        [1, 2.01].forEach((mult, j) => {
+          const o = audio.createOscillator(), g = audio.createGain();
+          o.type = "sine"; o.frequency.value = f * mult;
+          g.gain.setValueAtTime(0, t);
+          g.gain.linearRampToValueAtTime(j ? 0.05 : 0.16, t + 0.012);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + 1.8);
+          o.connect(g).connect(audio.destination);
+          o.start(t); o.stop(t + 1.9);
+        });
+      });
+    } catch (e) { /* no sound available */ }
+  }
+  function earn(hourNo) {
+    const pool = hourNo >= 3 && Math.random() < 0.5 ? RARE : KEEPSAKES;
+    const fresh = pool.filter(k => !store.keepsakes[k[0]]);
+    const k = (fresh.length ? fresh : pool)[Math.floor(Math.random() * (fresh.length || pool.length))];
+    store.keepsakes[k[0]] = (store.keepsakes[k[0]] || 0) + 1;
+    save();
+    chime();
+    hg.classList.remove("flip"); void hg.offsetWidth; hg.classList.add("flip");
+    renderCurio(k[0]);
+    reward(hourNo, k);
+  }
+  let rewardDlg;
+  function reward(hourNo, k) {
+    if (!rewardDlg) {
+      rewardDlg = document.createElement("dialog");
+      rewardDlg.className = "hg-reward";
+      document.body.append(rewardDlg);
+      rewardDlg.addEventListener("click", e => { if (e.target === rewardDlg || e.target.closest(".hg-r-ok")) rewardDlg.close(); });
+    }
+    const WORDS = ["", "One hour", "Two hours", "Three hours", "Four hours", "Five hours", "Six hours"];
+    rewardDlg.innerHTML = `
+      <div class="hg-r-card">
+        <div class="hg-r-sparks" aria-hidden="true">${"<i></i>".repeat(10)}</div>
+        <div class="hg-r-k">${WORDS[hourNo] || `${hourNo} hours`} of study ✦</div>
+        <div class="hg-r-obj"><i class="fa-solid ${k[1]}"></i></div>
+        <p>You earned <b>${k[2]}</b> for the curio tray.</p>
+        <button type="button" class="btn hg-r-ok">Back to it</button>
+      </div>`;
+    if (!rewardDlg.open) rewardDlg.showModal();
+  }
+  function renderCurio(fresh) {
+    const owned = Object.entries(store.keepsakes).filter(([id]) => ALL[id]);
+    const n = owned.reduce((s, [, c]) => s + c, 0);
+    tools.querySelector(".curio-n").textContent = n ? `· ${n}` : "";
+    tools.querySelector(".curio-row").innerHTML = owned.length
+      ? owned.map(([id, c]) => `<span class="curio-item ${id === fresh ? "new" : ""} ${RARE.some(r => r[0] === id) ? "rare" : ""}" title="${esc(ALL[id][2])}${c > 1 ? ` × ${c}` : ""}">
+          <i class="fa-solid ${ALL[id][1]}"></i>${c > 1 ? `<b>${c}</b>` : ""}</span>`).join("")
+      : `<span class="curio-empty">Study for a full hour to earn your first keepsake.</span>`;
+  }
+  function tick() {
+    const ms = elapsed();
+    const hours = Math.floor(ms / HOUR);
+    while (T.awarded < hours) { T.awarded++; save(); earn(T.awarded); }
+    const frac = (ms % HOUR) / HOUR;
+    hg.style.setProperty("--frac", frac.toFixed(4));
+    hg.classList.toggle("running", T.running);
+    tools.querySelector(".hg-time").textContent = clock(ms);
+    const left = HOUR - (ms % HOUR);
+    tools.querySelector(".hg-sub").textContent = !ms ? "Turn the hourglass to begin."
+      : `${Math.ceil(left / 60000)} min to your ${T.awarded ? "next" : "first"} keepsake${T.running ? "" : " · paused"}`;
+    const today = (store.studied[dayKey()] || 0) + ms;
+    const total = Object.values(store.studied).reduce((s, v) => s + v, 0) + ms;
+    tools.querySelector(".hg-today").textContent = total >= 60000 ? `Today ${short(today)} · all time ${short(total)}` : "";
+    goBtn.innerHTML = T.running ? `<i class="fa-solid fa-pause"></i>Pause` : `<i class="fa-solid fa-play"></i>${ms ? "Resume" : "Start"}`;
+    document.title = T.running ? `⏳ ${clock(ms)} · Writing Desk` : baseTitle;
+  }
+  const baseTitle = document.title;
+  goBtn.addEventListener("click", () => {
+    if (T.running) { T.banked = elapsed(); T.running = false; }
+    else {
+      T.running = true; T.since = Date.now();
+      try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); } catch (e) { /* ignore */ }   // unlock sound on this tap
+    }
+    save(); tick();
+  });
+  tools.querySelector(".hg-stop").addEventListener("click", () => {
+    const ms = elapsed();
+    if (!ms) return;
+    store.studied[dayKey()] = (store.studied[dayKey()] || 0) + ms;
+    Object.assign(T, { running: false, since: 0, banked: 0, awarded: 0 });
+    save(); tick();
+  });
+  const paintMute = () => {
+    muteBtn.setAttribute("aria-pressed", store.mute);
+    muteBtn.innerHTML = `<i class="fa-solid ${store.mute ? "fa-bell-slash" : "fa-bell"}"></i>`;
+  };
+  muteBtn.addEventListener("click", () => { store.mute = !store.mute; save(); paintMute(); if (!store.mute) chime(); });
+  paintMute();
+  renderCurio();
+  tick();
+  setInterval(tick, 1000);
+
+  /* ---------- the ideas notebook ---------- */
+  const TAGS = [["writing", "Writing", "fa-pen-nib"], ["site", "Website", "fa-globe"], ["research", "Research", "fa-flask"], ["life", "Life", "fa-seedling"], ["other", "Other", "fa-star"]];
+  const TAG = Object.fromEntries(TAGS.map(t => [t[0], t]));
+  const nb = tools.querySelector(".nb"), grid = nb.querySelector(".nb-grid"), nbForm = nb.querySelector(".nb-add");
+  let showTag = "all", query = "", pickTag = "writing";
+  nb.querySelector(".nb-tags").innerHTML = [["all", "All"], ...TAGS].map(([id, label]) =>
+    `<button type="button" class="chip ${id === "all" ? "on" : ""}" data-tag="${id}">${esc(label)}</button>`).join("");
+  const paintPick = () => {
+    nb.querySelector(".nb-pick").innerHTML = TAGS.map(([id, label, icon]) =>
+      `<button type="button" role="radio" aria-checked="${id === pickTag}" data-pick="${id}" title="${label}"><i class="fa-solid ${icon}"></i><span>${label}</span></button>`).join("");
+  };
+  paintPick();
+  function renderIdeas() {
+    const q = query.toLowerCase();
+    const list = store.ideas
+      .filter(i => (showTag === "all" || i.tag === showTag) && (!q || i.text.toLowerCase().includes(q)))
+      .sort((a, b) => (b.pin - a.pin) || (b.at || 0) - (a.at || 0));
+    grid.innerHTML = list.length ? list.map(i => {
+      const tilt = (((hash(i.id) % 7) - 3) * 0.6).toFixed(1);
+      return `<article class="idea ${i.tag} ${i.pin ? "pinned" : ""}" data-id="${i.id}" style="--r:${tilt}deg">
+        <div class="idea-top"><span><i class="fa-solid ${(TAG[i.tag] || TAG.other)[2]}"></i> ${pretty(dayKey(new Date(i.at)))}</span>
+          <span><button type="button" class="idea-pin" aria-pressed="${!!i.pin}" title="${i.pin ? "Unpin" : "Pin to the top"}"><i class="fa-solid fa-thumbtack"></i></button>
+          <button type="button" class="idea-x" title="Tear out"><i class="fa-solid fa-xmark"></i></button></span></div>
+        <div class="idea-t" contenteditable="plaintext-only" spellcheck="true" aria-label="Edit idea">${esc(i.text)}</div>
+      </article>`;
+    }).join("") : `<p class="nb-empty">${store.ideas.length ? "Nothing matches." : "The first page is blank. Every good thing starts as a scribble here."}</p>`;
+  }
+  nbForm.addEventListener("submit", e => {
+    e.preventDefault();
+    const text = nbForm.t.value.trim();
+    if (!text) return;
+    store.ideas.push({ id: uid(), text, tag: pickTag, at: Date.now(), pin: false });
+    nbForm.t.value = "";
+    save(); renderIdeas();
+  });
+  nbForm.t.addEventListener("keydown", e => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) nbForm.requestSubmit(); });
+  nb.querySelector(".nb-pick").addEventListener("click", e => {
+    const b = e.target.closest("[data-pick]"); if (!b) return;
+    pickTag = b.dataset.pick; paintPick();
+  });
+  nb.querySelector(".nb-tags").addEventListener("click", e => {
+    const b = e.target.closest("[data-tag]"); if (!b) return;
+    showTag = b.dataset.tag;
+    nb.querySelectorAll(".nb-tags .chip").forEach(x => x.classList.toggle("on", x === b));
+    renderIdeas();
+  });
+  nb.querySelector(".nb-search").addEventListener("input", e => { query = e.target.value.trim(); renderIdeas(); });
+  grid.addEventListener("click", e => {
+    const card = e.target.closest(".idea"); if (!card) return;
+    const i = store.ideas.find(x => x.id === card.dataset.id); if (!i) return;
+    if (e.target.closest(".idea-pin")) { i.pin = !i.pin; save(); renderIdeas(); }
+    if (e.target.closest(".idea-x") && confirm("Tear this idea out of the notebook?")) {
+      store.ideas.splice(store.ideas.indexOf(i), 1); save(); renderIdeas();
+    }
+  });
+  grid.addEventListener("focusout", e => {
+    const t = e.target.closest(".idea-t"); if (!t) return;
+    const i = store.ideas.find(x => x.id === t.closest(".idea").dataset.id);
+    const text = t.innerText.trim();
+    if (i && text && text !== i.text) { i.text = text; save(); }
+    if (i && !text) t.textContent = i.text;
+  });
+
+  // backups: everything at the desk (tasks, ideas, study log, keepsakes) as one file
+  nb.querySelector('[data-io="out"]').addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify(store, null, 2)], { type: "application/json" });
+    const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: `writing-desk-${dayKey()}.json` });
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+  nb.querySelector('input[type="file"]').addEventListener("change", e => {
+    const f = e.target.files[0]; if (!f) return;
+    f.text().then(txt => {
+      const d = JSON.parse(txt);
+      const merge = (a = [], b = []) => { const ids = new Set(a.map(x => x.id)); return [...a, ...b.filter(x => x && x.id && !ids.has(x.id))]; };
+      store.tasks = merge(store.tasks, d.tasks);
+      store.ideas = merge(store.ideas, d.ideas);
+      for (const [k, v] of Object.entries(d.keepsakes || {})) store.keepsakes[k] = Math.max(store.keepsakes[k] || 0, +v || 0);
+      for (const [k, v] of Object.entries(d.studied || {})) store.studied[k] = Math.max(store.studied[k] || 0, +v || 0);
+      save(); renderTasks(); renderIdeas(); renderCurio(); tick();
+      alert("Restored ✦");
+    }).catch(() => alert("That file didn't look like a desk backup."));
+    e.target.value = "";
+  });
+
+  renderTasks();
+  renderIdeas();
+  // a new day while the page is open: the list resets its every-day tasks
+  let lastDay = dayKey();
+  setInterval(() => { if (dayKey() !== lastDay) { lastDay = dayKey(); renderTasks(); } }, 60000);
+  // another tab at the desk changed something
+  addEventListener("storage", e => {
+    if (e.key !== KEY) return;
+    try { store = { ...blank(), ...JSON.parse(e.newValue || "{}") }; Object.assign(T, store.timer); store.timer = T; } catch (err) { return; }
+    renderTasks(); renderIdeas(); renderCurio(); tick();
+  });
+})();

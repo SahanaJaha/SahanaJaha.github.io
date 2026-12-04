@@ -3,8 +3,7 @@
    - home sidebar bookcase (#bookcase): reading now + favourites
    - a shelf of spines above the footer on every other page
    Clicking any spine or cover opens the book as an open-book card.
-   New books arrive through the "Log a book" issue form in the private study-guides repo,
-   which runs scripts/log_book.py from this repo. */
+   Books, progress, ratings and marginalia arrive from the Telegram bot (scripts/recommendations.gs). */
 
 (() => {
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -23,12 +22,13 @@
 
   function spine(b, k = 1) {
     const h = hash(b.title + b.author);
-    const height = 76 + (h >>> 4) % 25;                       // % of the shelf height
+    // % of the shelf height; books I'm reading stay a little shorter so the bookmark above them fits on the shelf
+    const height = b.status === "reading" ? 68 + (h >>> 4) % 10 : 76 + (h >>> 4) % 25;
     const width = Math.round((22 + Math.min(14, b.title.length * 0.45) + (h >>> 9) % 5) * k);
     return `<button class="spine ${b.status === "want" ? "want" : ""}" data-book="${b.i}"
       style="--c:${colour(b)};--h:${height}%;--w:${width}px" title="${esc(b.title)} · ${esc(b.author)}"
       aria-label="${esc(b.title)} by ${esc(b.author)}">
-      ${b.status === "reading" ? `<span class="rib" aria-hidden="true"></span>` : ""}
+      ${b.status === "reading" ? `<span class="bkmk" aria-hidden="true"></span>` : ""}
       <span class="spine-t">${esc(b.title)}</span>
       ${b.fav ? `<span class="spine-star" aria-hidden="true">✦</span>` : ""}
     </button>`;
@@ -38,6 +38,20 @@
   const cover = b => b.cover
     ? `<img class="cover" src="${esc(b.cover)}" alt="" loading="lazy">`
     : `<div class="cover cloth" style="--c:${colour(b)}"><span>${esc(b.title)}</span><small>${esc(b.author)}</small></div>`;
+
+  /* ---------- marginalia ----------
+     Quotes I saved from a book, each with an optional note I scribbled beside it.
+     Stored as b.margins = [{ quote, note, page }] (the bot adds them); an old single b.quote still shows. */
+  const margins = b => [...(b.quote ? [{ quote: b.quote }] : []), ...(b.margins || [])].filter(m => m && m.quote);
+  const ARROW = `<svg class="mg-arrow" viewBox="0 0 40 22" aria-hidden="true"><path d="M38 4 C 28 2, 16 6, 6 15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 9 L 5.5 16 L 12.5 15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  function marginRow(m, i) {
+    const h = hash(m.quote + i);
+    const tilt = (((h % 9) - 4) * 0.7).toFixed(1);
+    return `<div class="mg-row">
+      <p class="mg-text"><span class="mg-ul">${esc(m.quote)}</span>${m.page ? ` <span class="mg-pg">p.&nbsp;${esc(m.page)}</span>` : ""}</p>
+      <div class="mg-note" style="--tilt:${tilt}deg">${m.note ? `${ARROW}<span>${esc(m.note)}</span>` : `<span class="mg-star">✶</span>`}</div>
+    </div>`;
+  }
 
   /* ---------- the open-book card ---------- */
   let dlg;
@@ -55,6 +69,7 @@
       : b.status === "rec" ? `Left on my doorstep${b.from ? ` by ${esc(b.from)}` : ""}${b.recommended ? ` · ${date(b.recommended)}` : ""}`
       : `Devoured${b.finished ? ` ${date(b.finished)}` : ""}${fromLine}`;
     const showWhy = b.why && !b.review;
+    const notes = margins(b);
     dlg.innerHTML = `
       <button class="bk-close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
       <div class="bk-pages">
@@ -68,9 +83,11 @@
           ${b.tags?.length ? `<div class="bk-tags">${b.tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>` : ""}
         </div>
         <div class="bk-right">
-          <div class="bk-kicker">${b.status === "rec" || showWhy ? "Why I should read it" : "Marginalia"}</div>
-          ${b.status === "rec" || showWhy ? `<p class="bk-note ${b.why ? "" : "dim"}">${esc(b.why || "No reason given. A mystery recommendation.")}</p>` : b.review ? b.review.split(/\n{2,}/).map(p => `<p class="bk-note">${esc(p)}</p>`).join("") : `<p class="bk-note dim">No notes in the margins yet.</p>`}
-          ${b.quote ? `<blockquote class="bk-quote">${esc(b.quote)}</blockquote>` : ""}
+          ${b.status === "rec" || showWhy
+            ? `<div class="bk-kicker">Why I should read it</div><p class="bk-note ${b.why ? "" : "dim"}">${esc(b.why || "No reason given. A mystery recommendation.")}</p>`
+            : b.review ? `<div class="bk-kicker">My notes</div>${b.review.split(/\n{2,}/).map(p => `<p class="bk-note">${esc(p)}</p>`).join("")}` : ""}
+          ${notes.length ? `<div class="bk-kicker mg-k">Marginalia</div><div class="mg-page">${notes.map(marginRow).join("")}</div>` : ""}
+          ${!notes.length && !b.review && !(b.status === "rec" || showWhy) ? `<div class="bk-kicker">Marginalia</div><p class="bk-note dim">No notes in the margins yet.</p>` : ""}
         </div>
       </div>`;
     dlg.showModal();
@@ -86,13 +103,15 @@
   function footerShelf() {
     const foot = document.querySelector(".site-footer");
     if (!foot || document.getElementById("library")) return;
-    const pick = [...books.filter(b => b.status === "reading"), ...books.filter(b => b.status === "read").sort(byFinished)];
+    // every book I own a copy of in spirit: reading first, then finished (newest first), then the Someday Pile and the doorstep
+    const pick = [...books.filter(b => b.status === "reading"), ...books.filter(b => b.status === "read").sort(byFinished),
+      ...books.filter(b => b.status === "want"), ...books.filter(b => b.status === "rec")];
     if (!pick.length) return;
     foot.insertAdjacentHTML("beforebegin", `
       <section class="footer-shelf" aria-label="My bookshelf">
         <div class="fs-inner">
           <div class="fs-top">
-            <div class="fs-row">${pick.slice(0, 40).map(b => spine(b, 0.9)).join("")}</div>
+            <div class="fs-row">${pick.slice(0, 120).map(b => spine(b, 0.9)).join("")}</div>
             <a class="bookend tomb" href="library.html" aria-label="Enter the Library">
               <span class="tomb-book" aria-hidden="true"><i class="fa-solid fa-book-open"></i></span>
               <b>The<br>Library</b><span class="tomb-small">keeper of all knowledge</span></a>
@@ -163,6 +182,10 @@
       ["The Someday Pile", want],
     ].filter(([, l]) => l.length);
 
+    // a handful of saved quotes from across the shelves, the ones with a note first, freshly shuffled each visit
+    const scraps = books.flatMap(b => margins(b).map(m => [b, m]))
+      .map(x => [x, (x[1].note ? 0 : 1) + Math.random()]).sort((a, c) => a[1] - c[1]).slice(0, 6).map(x => x[0]);
+
     el.innerHTML = `
       <div class="lib-stats">
         <div class="lib-stat challenge">
@@ -201,7 +224,15 @@
           <div class="lib-row">${list.map(b => `<div class="slot">${spine(b, 1.1)}</div>`).join("")}</div>
           <div class="lib-covers">${list.map(b => `
             <button class="cv" data-book="${b.i}">${cover(b)}<span class="cv-t">${esc(b.title)}</span>${stars(b.rating)}</button>`).join("")}</div>
-        </section>`).join("")}`;
+        </section>`).join("")}
+      ${scraps.length ? `
+      <h2 class="section-title"><span class="glyph">✦</span>Scribbled in the margins</h2>
+      <div class="mg-slips">${scraps.map(([b, m], k) => `
+        <button class="mg-slip" data-book="${b.i}" style="--tilt:${(((hash(m.quote) % 7) - 3) * 0.6).toFixed(1)}deg">
+          <span class="mg-slip-q">${esc(m.quote)}</span>
+          ${m.note ? `<span class="mg-slip-n">${esc(m.note)}</span>` : ""}
+          <span class="mg-slip-b">${esc(b.title)} · ${esc(b.author)}${m.page ? ` · p. ${esc(m.page)}` : ""}</span>
+        </button>`).join("")}</div>` : ""}`;
 
     el.querySelector(".lib-view").addEventListener("click", e => {
       const b = e.target.closest("button[data-view]"); if (!b) return;

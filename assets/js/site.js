@@ -7,6 +7,7 @@ const NAV = [
   ["side-quests.html", "Side-Quests"],
   ["courses.html", "Courses"],
   ["poetry.html", "Poetry"],
+  ["writing-desk.html", "Desk"],
   ["library.html", "Library"],
   ["thoughts.html", "Thoughts"],
   ["listening.html", "Listening"],
@@ -16,9 +17,9 @@ const NAV = [
 
 /* The menu is a row of book spines on a shelf: each link gets a leather colour and a height
    (and, in the phone menu's stacked pile, a width). The current page's book is pulled out. */
-const SPINES = ["#51111f", "#452635", "#6b2134", "#2c1420", "#922235", "#3a1a28", "#5e3a48", "#23202e", "#7a1c2e", "#33232b"];
-const SPINE_H = [40, 36, 42, 38, 44, 37, 41, 35, 43, 39];
-const SPINE_W = [72, 86, 66, 92, 78, 70, 88, 74, 82, 68];
+const SPINES = ["#51111f", "#452635", "#6b2134", "#2c1420", "#922235", "#4a2c1e", "#3a1a28", "#5e3a48", "#23202e", "#7a1c2e", "#33232b"];
+const SPINE_H = [40, 36, 42, 38, 44, 39, 37, 41, 35, 43, 39];
+const SPINE_W = [72, 86, 66, 92, 78, 64, 70, 88, 74, 82, 68];
 
 const QUOTES = [
   "“Every finite automaton dreams of a reset word.”",
