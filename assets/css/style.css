@@ -875,7 +875,7 @@ button.chip.on { background: var(--crimson); color: #fff; border-color: var(--cr
 .dusty { position: absolute; bottom: 0; display: flex; }
 .dusty.stack { flex-direction: column; align-items: center; }
 .dusty.upright { flex-direction: row; align-items: flex-end; gap: 1px; }
-.tb { box-sizing: border-box; display: flex; align-items: center; justify-content: center; margin-top: -1px; padding: 0 9px;
+.tb { box-sizing: border-box; display: flex; align-items: center; justify-content: center; padding: 0 9px;
   border-radius: 2px; overflow: hidden; white-space: nowrap; font-family: var(--serif); font-size: .6rem; font-weight: 600;
   letter-spacing: .05em; color: rgb(var(--text-rgb) / .5);
   background-color: var(--c);
@@ -888,17 +888,17 @@ button.chip.on { background: var(--crimson); color: #fff; border-color: var(--cr
   background-position: 2px 1px, 6px 4px, 0 0, 0 0;
   filter: saturate(.6) brightness(.9);
   box-shadow: 0 2px 3px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(220, 210, 205, .28); }
-.tb.v { writing-mode: vertical-rl; padding: 7px 0; margin-top: 0; font-size: .52rem; text-transform: uppercase; letter-spacing: .12em; color: rgb(var(--text-rgb) / .6);
+.tb.v { writing-mode: vertical-rl; height: var(--h); padding: 7px 0; font-size: .52rem; text-transform: uppercase; letter-spacing: .12em; color: rgb(var(--text-rgb) / .6);
   box-shadow: 0 2px 3px rgba(0, 0, 0, .6), inset 0 2px 0 rgba(220, 210, 205, .35);   /* dust on the top edge */
   background-image:
     radial-gradient(circle, rgba(215, 205, 200, .1) 0 .8px, transparent 1.3px),
     radial-gradient(circle, rgba(215, 205, 200, .07) 0 .6px, transparent 1.1px),
     linear-gradient(90deg, rgba(0, 0, 0, .4), rgba(195, 185, 182, .12) 50%, rgba(0, 0, 0, .4)),
     linear-gradient(transparent 5px, rgba(214, 176, 106, .3) 5px 6px, transparent 6px calc(100% - 6px), rgba(214, 176, 106, .3) calc(100% - 6px) calc(100% - 5px), transparent 0); }
-/* a leaning book pivots on its bottom-left corner; its top-left corner rests on the neighbour's side,
-   so its foot sits h·sin(15°) ≈ 15px away from that neighbour */
-.tb.lean { transform-origin: bottom left; rotate: -15deg; margin-left: 15px; }
-@media (max-width: 600px) { .dusty.far { display: none; } .dusty.upright { left: auto !important; right: 8%; } }
+/* a leaning book pivots on its bottom-left corner; its top-left corner rests exactly on the neighbour's side,
+   so its foot sits h·sin(15°) away from that neighbour (works for any height) */
+.tb.lean { transform-origin: bottom left; rotate: -15deg; margin-left: calc(var(--h) * .2588 - 1px); }
+@media (max-width: 600px) { .dusty.far { display: none; } .dusty.upright { right: 6% !important; } }
 .cab-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
 .cab-feet { display: none; }
 
