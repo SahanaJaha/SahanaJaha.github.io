@@ -1442,3 +1442,20 @@ button.chip.on { background: var(--crimson); color: #fff; border-color: var(--cr
 @media (prefers-reduced-motion: reduce) {
   .tw-caret, .hg.running .hg-stream, .hg.flip, .curio-item.new, .hg-r-card, .hg-r-obj, .hg-r-sparks i, .dk-uf-paper, .tw-bell.ding { animation: none; }
 }
+
+/* ---------- Thoughts: under construction ---------- */
+.uc { display: flex; justify-content: center; padding: 30px 0 10px; }
+.uc-notice { position: relative; width: min(560px, 100%); padding: 40px 36px 28px; text-align: center; rotate: -1deg; color: #2b1219;
+  background: radial-gradient(circle at 80% 15%, rgba(150, 110, 60, .12), transparent 45%), linear-gradient(#f1e6d0, #e2d2b2);
+  box-shadow: 0 22px 40px -18px rgba(0, 0, 0, .75); clip-path: polygon(0 1%, 4% 0, 50% 1.5%, 96% 0, 100% 2%, 99% 50%, 100% 98%, 60% 100%, 20% 98.5%, 0 100%, 1% 50%); }
+.uc-pin { position: absolute; top: 12px; left: 50%; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ff7a90, #7a1226); box-shadow: 0 3px 4px rgba(0, 0, 0, .4); }
+.uc-k { font-family: var(--mono); font-size: .66rem; letter-spacing: .2em; text-transform: uppercase; color: #8e1a2e; margin-top: 6px; }
+.uc-notice h2 { margin: 6px 0 10px; font-size: 2.3rem; color: #2a0f16; }
+.uc-notice p { font-family: var(--serif); font-size: 1.15rem; line-height: 1.5; color: #3a2a2d; margin: 0 auto; max-width: 420px; }
+.uc-tape { margin: 22px -60px 18px; padding: 7px 0; rotate: -3deg; overflow: hidden; white-space: nowrap; font-family: var(--mono); font-size: .7rem;
+  letter-spacing: .18em; text-transform: uppercase; color: #f6e6d6; background: repeating-linear-gradient(135deg, #7a1226 0 16px, #4a0a17 16px 32px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, .3); }
+.uc-notice .uc-more { font-size: 1rem; color: #5d3c46; }
+.uc-notice a { color: #8e1a2e; border-bottom: 1px solid rgba(142, 26, 46, .35); }
+.uc-notice a:hover { color: #c0364e; }
