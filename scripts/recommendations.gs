@@ -222,7 +222,7 @@ function cardText(b) {
 }
 function cardKeyboard(b) {
   const id = bookId(b), rows = [];
-  rows.push(["reading", "read", "want"].filter(function (st) { return st !== b.status; })
+  rows.push(["reading", "read", "want"].filter(function (st) { return st !== b.status && !(b.status === "reading" && st === "read"); })
     .map(function (st) { return btn(SHELVES[st].icon + " " + SHELVES[st].short, "mv:" + id + ":" + st); }));
   if (b.status === "read") rows.push([1, 2, 3, 4, 5].map(function (n) { return btn((b.rating === n ? "●" : "") + n + "★", "rt:" + id + ":" + n); }));
   if (b.status === "reading") rows.push([btn("+10%", "pg:" + id + ":10"), btn("+25%", "pg:" + id + ":25"), btn("✓ Finished!", "mv:" + id + ":read")]);
@@ -510,8 +510,8 @@ function decideRec(row, action) {
     return existing;
   });
   inbox.getRange(row, 6).setValue(action === "want" ? "approved (someday)" : "approved");
-  const shelf = SHELVES[b.status] || SHELVES.rec;
-  return { ok: true, book: b, msg: shelf.icon + " <b>" + esc(b.title) + "</b> is on " + shelf.name + ". It shows on the site in a minute or two." };
+  const where = { rec: "💌 on your doorstep", want: "🌙 on the Someday Pile", reading: "🕯 on your nightstand", read: "📚 with the Devoured" }[b.status] || "in the library";
+  return { ok: true, book: b, msg: "<b>" + esc(b.title) + "</b> is " + where + ". It shows on the site in a minute or two." };
 }
 function recButton(row, action, msg) {
   const r = decideRec(row, action);
