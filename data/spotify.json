@@ -14,17 +14,17 @@
     "day": "2026-12-05",
     "isToday": true
   },
-  "playsThatDay": 2,
+  "playsThatDay": 16,
   "lastPlayed": {
-    "id": "5mYeLATFf5UUEkhFj9GnsY",
-    "name": "GIRLS - Live",
-    "artists": "The Kid LAROI",
-    "album": "GIRLS (Live)",
-    "image": "https://i.scdn.co/image/ab6742d3000053b78c35ac4f165ffc0fcb858d8a",
-    "url": "https://open.spotify.com/track/5mYeLATFf5UUEkhFj9GnsY",
-    "ms": 156906,
-    "year": 2026,
-    "at": "2026-12-05T09:08:41+00:00"
+    "id": "4Jj9LnTBWvY9v7wbj3c6iJ",
+    "name": "Matriarchy",
+    "artists": "girli",
+    "album": "Matriarchy",
+    "image": "https://i.scdn.co/image/ab67616d00001e0209b33919b306a281b685797e",
+    "url": "https://open.spotify.com/track/4Jj9LnTBWvY9v7wbj3c6iJ",
+    "ms": 164206,
+    "year": 2024,
+    "at": "2026-12-05T14:56:13+00:00"
   },
   "topMonth": [
     {
@@ -540,13 +540,13 @@
     10,
     11,
     11,
-    5,
-    0,
+    11,
+    8,
     6,
     9,
     22
   ],
-  "minutes": 459,
+  "minutes": 502,
   "listeningDays": 10,
   "historyDays": 30,
   "historySince": "2026-11-25",
@@ -556,5 +556,5 @@
     "2010s": 5,
     "2020s": 39
   },
-  "updated": "2026-12-05T10:01:10+00:00"
+  "updated": "2026-12-05T15:01:15+00:00"
 }
