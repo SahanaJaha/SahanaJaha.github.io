@@ -56,6 +56,14 @@
       "cover": "https://covers.openlibrary.org/b/id/15146234-L.jpg",
       "pages": 416,
       "status": "want"
+    },
+    {
+      "title": "Anxious People",
+      "author": "Fredrik Backman",
+      "cover": "https://covers.openlibrary.org/b/id/10087939-L.jpg",
+      "pages": 352,
+      "status": "reading",
+      "started": "2026-12-05"
     }
   ]
 }
