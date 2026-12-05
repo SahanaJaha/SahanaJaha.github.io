@@ -2,29 +2,29 @@
   "configured": true,
   "timezone": "Asia/Kolkata",
   "songOfTheDay": {
-    "id": "1kjBdAD69OPGhpUxxXblyn",
-    "name": "Temporary Bliss",
-    "artists": "The Cab",
-    "album": "Symphony Soldier",
-    "image": "https://i.scdn.co/image/ab67616d00001e02bf2c6f713c5c6327b1e493cb",
-    "url": "https://open.spotify.com/track/1kjBdAD69OPGhpUxxXblyn",
-    "ms": 224932,
-    "year": 2012,
-    "plays": 2,
-    "day": "2026-12-04",
-    "isToday": false
-  },
-  "playsThatDay": 7,
-  "lastPlayed": {
-    "id": "2kzjGOEXIR6cGHe4xTFGo5",
-    "name": "WHERE IS MY HUSBAND! - Live at The Fashion Awards 2025",
-    "artists": "RAYE",
-    "album": "WHERE IS MY HUSBAND!",
-    "image": "https://i.scdn.co/image/ab6742d3000053b726ddc40b385e4bed6a301047",
-    "url": "https://open.spotify.com/track/2kzjGOEXIR6cGHe4xTFGo5",
-    "ms": 238325,
+    "id": "5mYeLATFf5UUEkhFj9GnsY",
+    "name": "GIRLS - Live",
+    "artists": "The Kid LAROI",
+    "album": "GIRLS (Live)",
+    "image": "https://i.scdn.co/image/ab6742d3000053b78c35ac4f165ffc0fcb858d8a",
+    "url": "https://open.spotify.com/track/5mYeLATFf5UUEkhFj9GnsY",
+    "ms": 156906,
     "year": 2026,
-    "at": "2026-12-04T10:37:13+00:00"
+    "plays": 2,
+    "day": "2026-12-05",
+    "isToday": true
+  },
+  "playsThatDay": 2,
+  "lastPlayed": {
+    "id": "5mYeLATFf5UUEkhFj9GnsY",
+    "name": "GIRLS - Live",
+    "artists": "The Kid LAROI",
+    "album": "GIRLS (Live)",
+    "image": "https://i.scdn.co/image/ab6742d3000053b78c35ac4f165ffc0fcb858d8a",
+    "url": "https://open.spotify.com/track/5mYeLATFf5UUEkhFj9GnsY",
+    "ms": 156906,
+    "year": 2026,
+    "at": "2026-12-05T09:08:41+00:00"
   },
   "topMonth": [
     {
@@ -535,7 +535,7 @@
     9,
     22,
     13,
-    14,
+    16,
     2,
     10,
     11,
@@ -546,8 +546,8 @@
     9,
     22
   ],
-  "minutes": 454,
-  "listeningDays": 9,
+  "minutes": 459,
+  "listeningDays": 10,
   "historyDays": 30,
   "historySince": "2026-11-25",
   "avgYear": 2021,
@@ -556,5 +556,5 @@
     "2010s": 5,
     "2020s": 39
   },
-  "updated": "2026-12-04T19:01:14+00:00"
+  "updated": "2026-12-05T10:01:10+00:00"
 }
