@@ -63,7 +63,8 @@
       "cover": "https://covers.openlibrary.org/b/id/10087939-L.jpg",
       "pages": 352,
       "status": "reading",
-      "started": "2026-12-05"
+      "started": "2026-12-05",
+      "progress": 10
     }
   ]
 }
