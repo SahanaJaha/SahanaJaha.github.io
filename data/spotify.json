@@ -14,17 +14,17 @@
     "day": "2026-12-05",
     "isToday": true
   },
-  "playsThatDay": 16,
+  "playsThatDay": 17,
   "lastPlayed": {
-    "id": "4Jj9LnTBWvY9v7wbj3c6iJ",
-    "name": "Matriarchy",
-    "artists": "girli",
-    "album": "Matriarchy",
-    "image": "https://i.scdn.co/image/ab67616d00001e0209b33919b306a281b685797e",
-    "url": "https://open.spotify.com/track/4Jj9LnTBWvY9v7wbj3c6iJ",
-    "ms": 164206,
-    "year": 2024,
-    "at": "2026-12-05T14:56:13+00:00"
+    "id": "1kUyOJb3fzUo8r0OCz5SQk",
+    "name": "Mantra",
+    "artists": "JENNIE",
+    "album": "Ruby",
+    "image": "https://i.scdn.co/image/ab67616d00001e02dcf27dec5e479b2e39c4c993",
+    "url": "https://open.spotify.com/track/1kUyOJb3fzUo8r0OCz5SQk",
+    "ms": 136627,
+    "year": 2025,
+    "at": "2026-12-05T14:59:03+00:00"
   },
   "topMonth": [
     {
@@ -541,12 +541,12 @@
     11,
     11,
     11,
-    8,
+    9,
     6,
     9,
     22
   ],
-  "minutes": 502,
+  "minutes": 504,
   "listeningDays": 10,
   "historyDays": 30,
   "historySince": "2026-11-25",
@@ -556,5 +556,5 @@
     "2010s": 6,
     "2020s": 39
   },
-  "updated": "2026-12-05T16:01:12+00:00"
+  "updated": "2026-12-05T17:01:13+00:00"
 }
