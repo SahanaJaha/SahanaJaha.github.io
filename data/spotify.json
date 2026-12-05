@@ -78,16 +78,6 @@
       "year": 2026
     },
     {
-      "id": "7N3d1hsZZpmmnovfAtnVFU",
-      "name": "Porch Light",
-      "artists": "Noah Kahan",
-      "album": "The Great Divide",
-      "image": "https://i.scdn.co/image/ab67616d00001e02d879855b819250d3d00a1a38",
-      "url": "https://open.spotify.com/track/7N3d1hsZZpmmnovfAtnVFU",
-      "ms": 262726,
-      "year": 2026
-    },
-    {
       "id": "58VF5ob7qRB3yUzOYEAhyf",
       "name": "Lost The Breakup",
       "artists": "Maisie Peters",
@@ -125,6 +115,16 @@
       "image": "https://i.scdn.co/image/ab67616d00001e0272eb0e312f95b00c528a91c3",
       "url": "https://open.spotify.com/track/3cohjFTLMRmx8xQbd5dpX5",
       "ms": 161285,
+      "year": 2025
+    },
+    {
+      "id": "0h78aUioYgVDewTD1CWqnN",
+      "name": "Thanatos",
+      "artists": "The Grass Museum",
+      "album": "Tria",
+      "image": "https://i.scdn.co/image/ab67616d00001e02f49068f705375d54c529094e",
+      "url": "https://open.spotify.com/track/0h78aUioYgVDewTD1CWqnN",
+      "ms": 275213,
       "year": 2025
     }
   ],
@@ -552,9 +552,9 @@
   "historySince": "2026-11-25",
   "avgYear": 2021,
   "decades": {
-    "2000s": 6,
-    "2010s": 5,
+    "2000s": 5,
+    "2010s": 6,
     "2020s": 39
   },
-  "updated": "2026-12-05T15:01:15+00:00"
+  "updated": "2026-12-05T16:01:12+00:00"
 }
