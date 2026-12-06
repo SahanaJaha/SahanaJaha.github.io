@@ -1,0 +1,139 @@
+% ============================================================================
+%  The Thoughts page (thoughts.html) is built from this one file.
+%
+%  * A \begin{paper} ... \end{paper} block puts a paper in the carousel at the
+%    top of the page, while its \status is "reading" or "upcoming".
+%  * A \begin{post} ... \end{post} block is a blog post. Write the body in
+%    ordinary LaTeX. Newest \date first on the page; order in this file
+%    doesn't matter.
+%
+%  Save, commit and push: the page updates a minute or so later.
+%  Preview a post before it's public: add \draft inside it, then open
+%  thoughts.html?drafts on the site (drafts show only there).
+%
+%  What the page understands in a post body:
+%    paragraphs (blank lines), \section, \subsection, \paragraph,
+%    \emph \textit \textbf \texttt \underline \textsc, \href{url}{text}, \url,
+%    \footnote, itemize / enumerate / description, quote, verbatim,
+%    $inline$, \( \), \[ \], $$ $$, equation, align, gather (via KaTeX),
+%    \includegraphics{images/x.png} (put images in blog/images/),
+%    figure with \caption, ``quotes'', -- and ---, ~, \\,
+%    and \scribble{...}: a handwritten note in the margin.
+%  Your own \newcommand / \DeclareMathOperator lines in the preamble below
+%  work in the maths on the page too.
+%
+%  This file also compiles on its own (pdflatex blog.tex) if you want a PDF.
+% ============================================================================
+
+\documentclass[11pt]{article}
+\usepackage[margin=1in, marginparwidth=1.6in]{geometry}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{graphicx}
+
+% ---------- your maths shortcuts (used on the website too) ----------
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\DeclareMathOperator{\poly}{poly}
+
+% ---------- how the blocks look in the PDF (the website ignores this part) ----------
+\newcommand{\scribble}[1]{\marginpar{\footnotesize\itshape #1}}
+\newenvironment{paper}[1]{%
+  \par\medskip\noindent\textbf{Paper \texttt{#1}}\par
+  \renewcommand\title[1]{\noindent\textit{##1}\par}%
+  \newcommand\authors[1]{\noindent ##1\par}%
+  \newcommand\venue[1]{\noindent ##1\par}%
+  \newcommand\link[1]{\noindent\url{##1}\par}%
+  \newcommand\status[1]{\noindent[##1]\par}%
+  \newcommand\why[1]{\noindent\emph{##1}\par}%
+}{\par\medskip}
+\newenvironment{post}[1]{%
+  \clearpage
+  \renewcommand\title[1]{\section*{##1}}%
+  \renewcommand\date[1]{\noindent\textsc{##1}\par}%
+  \newcommand\paper[1]{\noindent On paper \texttt{##1}\par}%
+  \newcommand\tags[1]{\noindent\small Tags: ##1\par\normalsize}%
+  \newcommand\hook[1]{\scribble{##1}}%
+  \newcommand\draft{\noindent\textbf{[draft]}\par}%
+  \newcommand\excerpt[1]{}%
+}{}
+
+\begin{document}
+
+% ============================================================================
+%  PAPERS (the carousel)
+%  \status{reading}   I'm reading it now
+%  \status{upcoming}  a post about it is on the way
+%  \status{done}      leaves the carousel (its post still links to it)
+%  Copy this block, remove the % signs, and fill it in:
+%
+% \begin{paper}{temporal-games}
+%   \title{Reachability Games on Temporal Graphs}
+%   \authors{First Author, Second Author}
+%   \venue{ICALP 2025}
+%   \link{https://arxiv.org/abs/xxxx.xxxxx}
+%   \status{reading}
+%   \why{One line on why I picked it up.}
+% \end{paper}
+% ============================================================================
+
+\begin{paper}{generalised-reachability}
+  \title{Generalised Reachability Games}
+  \authors{Sougata Bose, Nathanaël Fijalkow, Daniel Hausmann, Florian Horn, Soumyajit Paul, Sven Schewe, Tansholpan Zhanabekova}
+  \venue{arXiv preprint, July 2026}
+  \link{https://arxiv.org/abs/2607.14199}
+  \status{reading}
+\end{paper}
+
+\begin{paper}{ltl-learning}
+  \title{A Scalable Anytime Algorithm for Learning Fragments of Linear Temporal Logic}
+  \authors{Ritam Raha, Rajarshi Roy, Nathanaël Fijalkow, Daniel Neider}
+  \link{https://arxiv.org/search/?query=Scalable+Anytime+Algorithm+Learning+Fragments+of+Linear+Temporal+Logic&searchtype=title}
+  \status{reading}
+\end{paper}
+
+\begin{paper}{concurrent-many-players}
+  \title{Concurrent Games with Arbitrarily Many Players}
+  \authors{Nathalie Bertrand}
+  \venue{MFCS 2020}
+  \link{https://inria.hal.science/hal-03095629}
+  \status{reading}
+\end{paper}
+
+
+% ============================================================================
+%  POSTS
+%  \paper{...} is the id of a paper block above, so the post shows that paper.
+%  \hook{...} lines are "what hooked me", shown as handwritten notes.
+%  \tags, \hook, \paper and \excerpt are optional.
+%  Copy this block, remove the % signs, and write:
+%
+% \begin{post}{my-first-post}
+%   \title{A title that sounds like me}
+%   \date{2026-12-06}
+%   \paper{temporal-games}
+%   \tags{games, temporal graphs}
+%   \hook{the trick of running the game backwards}
+%   \hook{a lower bound from Presburger arithmetic?!}
+%
+%   I picked this up because ... Informal is the point.
+%
+%   \section{The setup}
+%   A temporal graph is a graph whose edges blink on and off over time,
+%   so a path has to respect the clock: $e_1$ at time $t_1 < t_2 < \dots$.
+%   \scribble{this took me a whole evening}
+%
+%   \[ W_{t} = \mathrm{Pre}(W_{t+1}) \cup \mathrm{Target} \]
+%
+%   \begin{itemize}
+%     \item what surprised me
+%     \item what I'd try next
+%   \end{itemize}
+% \end{post}
+% ============================================================================
+
+
+
+\end{document}

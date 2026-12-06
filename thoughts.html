@@ -4,37 +4,32 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>/* time of day, before first paint (see site.js) */(function(){var c="auto";try{c=localStorage.getItem("phase")||"auto"}catch(e){}var h=new Date().getHours();document.documentElement.dataset.phase=c!=="auto"?c:h>=5&&h<12?"morning":h>=12&&h<17?"afternoon":h>=17&&h<21?"evening":"midnight"})();</script>
-  <title>Thought Pieces · Sahana Jahagirdar</title>
+  <title>Thoughts · Sahana Jahagirdar</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="assets/css/style.css?v=47">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=48">
 </head>
 <body>
 <div id="site-header"></div>
 <main>
   <div class="container">
     <header class="page-head">
-      <div class="kicker">Random Thought Pieces</div>
-      <h1>Half-formed, fully felt</h1>
-      <p class="lede">Essays on mathematics, art, academia and whatever else won't leave my head.</p>
+      <div class="kicker">Thoughts · a reading blog</div>
+      <h1>Papers I can't stop thinking about</h1>
+      <p class="lede">Whatever I'm reading right now, and the informal version of what I learnt from it:
+        the trick that made it click, the parts that confused me, and the reasons it was more fun than it had any right to be.</p>
     </header>
 
-    <div class="uc" role="status">
-      <div class="uc-notice">
-        <span class="uc-pin" aria-hidden="true"></span>
-        <div class="uc-k">Notice</div>
-        <h2>Under construction</h2>
-        <p>The essays are still being written, by candlelight and far too slowly. This room opens when the first one is ready.</p>
-        <div class="uc-tape" aria-hidden="true">✦ under construction ✦ under construction ✦ under construction ✦</div>
-        <p class="uc-more">Meanwhile: <a href="poetry.html">the poems</a> · <a href="writing-desk.html">the writing desk</a> · <a href="library.html">the library</a></p>
-      </div>
-    </div>
+    <div id="reading-room"><p class="dim">Finding my place in the pile…</p></div>
   </div>
 </main>
 <div id="site-footer"></div>
 <script src="assets/js/site.js?v=7"></script>
 <script src="assets/js/shelf.js?v=12"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="assets/js/thoughts.js?v=1"></script>
 </body>
 </html>
