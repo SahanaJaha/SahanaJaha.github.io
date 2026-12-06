@@ -296,6 +296,15 @@
   let data = { papers: [], posts: [] };
   const baseTitle = document.title;
   const plain = html => { const d = document.createElement("div"); d.innerHTML = html; d.querySelectorAll(".katex-mathml, .bl-notes, .bl-scribble").forEach(x => x.remove()); return d.textContent.replace(/\s+/g, " ").trim(); };
+  const inl = t => render(t).replace(/^<p>([\s\S]*)<\/p>$/, "$1");          // LaTeX in a title → inline HTML
+  const lead = html => {                                                       // the opening paragraph(s), as plain text
+    const d = document.createElement("div"); d.innerHTML = html;
+    d.querySelectorAll(".katex-mathml, .bl-fn-ref, .bl-scribble").forEach(x => x.remove());
+    let text = "";
+    for (const p of d.querySelectorAll(":scope > p")) { text += (text ? " " : "") + p.textContent.trim(); if (text.length > 140) break; }
+    text = text.replace(/\s+/g, " ");
+    return text.length > 260 ? text.slice(0, 257).replace(/\s\S*$/, "") + "…" : text;
+  };
   const authorsShort = a => { const list = a.split(/\s*,\s*|\s+and\s+/).filter(Boolean); return list.length > 3 ? `${list.slice(0, 2).join(", ")} et al.` : list.join(", "); };
   const paperOf = p => data.papers.find(x => x.id === p.paper);
   const postFor = paper => data.posts.find(p => p.paper === paper.id);
@@ -313,7 +322,7 @@
             return `<article class="rr-paper" aria-roledescription="slide" aria-label="${i + 1} of ${shelf.length}">
               <span class="rr-stamp ${p.status}">${p.status === "reading" ? "Reading now" : "Post coming soon"}</span>
               <div class="rr-venue">${escText(p.venue || "preprint")}</div>
-              <h3 class="rr-title">${escText(p.title)}</h3>
+              <h3 class="rr-title">${inl(p.title)}</h3>
               <div class="rr-authors" title="${escAttr(p.authors)}">${escText(authorsShort(p.authors))}</div>
               <div class="rr-rule"></div>
               ${p.why ? `<p class="rr-why">${escText(p.why)}</p>` : `<div class="rr-lines" aria-hidden="true"><i></i><i></i><i></i></div>`}
@@ -368,14 +377,14 @@
             const paper = paperOf(p);
             const body = render(p.body);
             const words = plain(body).split(" ").length;
-            const ex = p.excerpt ? escText(p.excerpt) : escText(plain(body).slice(0, 260)) + (plain(body).length > 260 ? "…" : "");
+            const ex = p.excerpt ? inl(p.excerpt) : escText(lead(body));
             const [y, mo, d] = (p.date || "").split("-");
             return `<a class="rr-entry" href="#${escAttr(p.slug)}" data-tags="${escAttr(p.tags.join("|"))}">
               <div class="rr-date"><b>${d ? +d : ""}</b><span>${mo ? MONTHS[mo - 1].slice(0, 3) : ""}</span><small>${y || ""}</small></div>
               <div class="rr-entry-main">
                 ${p.draft ? `<span class="rr-draft">draft</span>` : ""}
-                <h3>${escText(p.title)}</h3>
-                ${paper ? `<div class="rr-on">on <em>${escText(paper.title)}</em></div>` : ""}
+                <h3>${inl(p.title)}</h3>
+                ${paper ? `<div class="rr-on">on <em>${inl(paper.title)}</em></div>` : ""}
                 <p>${ex}</p>
                 <div class="rr-meta">${Math.max(1, Math.round(words / 200))} min read${p.tags.length ? ` · ${p.tags.map(escText).join(" · ")}` : ""}<span class="rr-more">Read it →</span></div>
               </div>
@@ -396,19 +405,19 @@
     const k = data.posts.indexOf(p), newer = data.posts[k - 1], older = data.posts[k + 1];
     const body = render(p.body);
     const words = plain(body).split(" ").length;
-    document.title = `${p.title} · Thoughts · Sahana Jahagirdar`;
+    document.title = `${plain(inl(p.title))} · Thoughts · Sahana Jahagirdar`;
     root.innerHTML = `
       <article class="bl-post">
         <a class="bl-back" href="#">← all posts</a>
         <header class="bl-head">
           ${p.draft ? `<span class="rr-draft">draft</span>` : ""}
-          <h1>${escText(p.title)}</h1>
+          <h1>${inl(p.title)}</h1>
           <div class="bl-meta">${pretty(p.date)} · ${Math.max(1, Math.round(words / 200))} min read${p.tags.length ? ` · ${p.tags.map(escText).join(" · ")}` : ""}</div>
         </header>
         ${paper || p.hooks.length ? `<div class="bl-top">
           ${paper ? `<div class="bl-paper">
             <div class="bl-paper-k">The paper</div>
-            <div class="bl-paper-t">${escText(paper.title)}</div>
+            <div class="bl-paper-t">${inl(paper.title)}</div>
             <div class="bl-paper-a">${escText(paper.authors)}</div>
             ${paper.venue ? `<div class="bl-paper-v">${escText(paper.venue)}</div>` : ""}
             ${paper.link ? `<a href="${escAttr(paper.link)}" target="_blank" rel="noopener">Read it yourself <i class="fa-solid fa-arrow-up-right-from-square"></i></a>` : ""}
@@ -417,8 +426,8 @@
         </div>` : ""}
         <div class="bl-body">${body}</div>
         <nav class="bl-pager">
-          ${older ? `<a href="#${escAttr(older.slug)}"><small>older</small>${escText(older.title)}</a>` : "<span></span>"}
-          ${newer ? `<a href="#${escAttr(newer.slug)}" class="newer"><small>newer</small>${escText(newer.title)}</a>` : "<span></span>"}
+          ${older ? `<a href="#${escAttr(older.slug)}"><small>older</small>${inl(older.title)}</a>` : "<span></span>"}
+          ${newer ? `<a href="#${escAttr(newer.slug)}" class="newer"><small>newer</small>${inl(newer.title)}</a>` : "<span></span>"}
         </nav>
       </article>`;
   }
