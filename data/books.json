@@ -65,6 +65,13 @@
       "status": "reading",
       "started": "2026-12-05",
       "progress": 10
+    },
+    {
+      "title": "Good Citizens Need Not Fear",
+      "author": "Maria Reva",
+      "cover": "https://covers.openlibrary.org/b/id/11351207-L.jpg",
+      "pages": 224,
+      "status": "want"
     }
   ]
 }
