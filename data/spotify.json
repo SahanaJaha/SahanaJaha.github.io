@@ -2,29 +2,29 @@
   "configured": true,
   "timezone": "Asia/Kolkata",
   "songOfTheDay": {
-    "id": "46Kcradxrva9Dny4lHU1b3",
-    "name": "Miss Jackson (feat. LOLO)",
-    "artists": "Panic! At The Disco, LOLO",
-    "album": "Too Weird to Live, Too Rare to Die!",
-    "image": "https://i.scdn.co/image/ab67616d00001e023d01f39642426b65217fbe21",
-    "url": "https://open.spotify.com/track/46Kcradxrva9Dny4lHU1b3",
-    "ms": 192053,
-    "year": 2013,
+    "id": "26VG1uCazw9xtVnq8A1vtd",
+    "name": "I Don't Care",
+    "artists": "Fall Out Boy",
+    "album": "Folie à Deux",
+    "image": "https://i.scdn.co/image/ab67616d00001e029d0807e52789a2715a0419bc",
+    "url": "https://open.spotify.com/track/26VG1uCazw9xtVnq8A1vtd",
+    "ms": 214493,
+    "year": 2008,
     "plays": 1,
     "day": "2026-12-08",
     "isToday": true
   },
-  "playsThatDay": 1,
+  "playsThatDay": 2,
   "lastPlayed": {
-    "id": "46Kcradxrva9Dny4lHU1b3",
-    "name": "Miss Jackson (feat. LOLO)",
-    "artists": "Panic! At The Disco, LOLO",
-    "album": "Too Weird to Live, Too Rare to Die!",
-    "image": "https://i.scdn.co/image/ab67616d00001e023d01f39642426b65217fbe21",
-    "url": "https://open.spotify.com/track/46Kcradxrva9Dny4lHU1b3",
-    "ms": 192053,
-    "year": 2013,
-    "at": "2026-12-08T15:58:44+00:00"
+    "id": "26VG1uCazw9xtVnq8A1vtd",
+    "name": "I Don't Care",
+    "artists": "Fall Out Boy",
+    "album": "Folie à Deux",
+    "image": "https://i.scdn.co/image/ab67616d00001e029d0807e52789a2715a0419bc",
+    "url": "https://open.spotify.com/track/26VG1uCazw9xtVnq8A1vtd",
+    "ms": 214493,
+    "year": 2008,
+    "at": "2026-12-08T16:02:12+00:00"
   },
   "topMonth": [
     {
@@ -542,11 +542,11 @@
     11,
     11,
     9,
-    7,
+    8,
     9,
     22
   ],
-  "minutes": 508,
+  "minutes": 511,
   "listeningDays": 11,
   "historyDays": 30,
   "historySince": "2026-11-25",
@@ -556,5 +556,5 @@
     "2010s": 6,
     "2020s": 39
   },
-  "updated": "2026-12-08T16:01:23+00:00"
+  "updated": "2026-12-08T16:33:18+00:00"
 }
