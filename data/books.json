@@ -82,6 +82,13 @@
       "cover": "https://covers.openlibrary.org/b/id/11058809-L.jpg",
       "pages": 320,
       "status": "want"
+    },
+    {
+      "title": "Where the Crawdads Sing",
+      "author": "Delia Owens",
+      "cover": "https://covers.openlibrary.org/b/id/8362947-L.jpg",
+      "pages": 416,
+      "status": "want"
     }
   ]
 }
