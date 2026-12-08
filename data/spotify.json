@@ -2,29 +2,29 @@
   "configured": true,
   "timezone": "Asia/Kolkata",
   "songOfTheDay": {
-    "id": "5mYeLATFf5UUEkhFj9GnsY",
-    "name": "GIRLS - Live",
-    "artists": "The Kid LAROI",
-    "album": "GIRLS (Live)",
-    "image": "https://i.scdn.co/image/ab6742d3000053b78c35ac4f165ffc0fcb858d8a",
-    "url": "https://open.spotify.com/track/5mYeLATFf5UUEkhFj9GnsY",
-    "ms": 156906,
-    "year": 2026,
-    "plays": 2,
-    "day": "2026-12-05",
-    "isToday": false
+    "id": "46Kcradxrva9Dny4lHU1b3",
+    "name": "Miss Jackson (feat. LOLO)",
+    "artists": "Panic! At The Disco, LOLO",
+    "album": "Too Weird to Live, Too Rare to Die!",
+    "image": "https://i.scdn.co/image/ab67616d00001e023d01f39642426b65217fbe21",
+    "url": "https://open.spotify.com/track/46Kcradxrva9Dny4lHU1b3",
+    "ms": 192053,
+    "year": 2013,
+    "plays": 1,
+    "day": "2026-12-08",
+    "isToday": true
   },
-  "playsThatDay": 17,
+  "playsThatDay": 1,
   "lastPlayed": {
-    "id": "1kUyOJb3fzUo8r0OCz5SQk",
-    "name": "Mantra",
-    "artists": "JENNIE",
-    "album": "Ruby",
-    "image": "https://i.scdn.co/image/ab67616d00001e02dcf27dec5e479b2e39c4c993",
-    "url": "https://open.spotify.com/track/1kUyOJb3fzUo8r0OCz5SQk",
-    "ms": 136627,
-    "year": 2025,
-    "at": "2026-12-05T14:59:03+00:00"
+    "id": "46Kcradxrva9Dny4lHU1b3",
+    "name": "Miss Jackson (feat. LOLO)",
+    "artists": "Panic! At The Disco, LOLO",
+    "album": "Too Weird to Live, Too Rare to Die!",
+    "image": "https://i.scdn.co/image/ab67616d00001e023d01f39642426b65217fbe21",
+    "url": "https://open.spotify.com/track/46Kcradxrva9Dny4lHU1b3",
+    "ms": 192053,
+    "year": 2013,
+    "at": "2026-12-08T15:58:44+00:00"
   },
   "topMonth": [
     {
@@ -542,12 +542,12 @@
     11,
     11,
     9,
-    6,
+    7,
     9,
     22
   ],
-  "minutes": 504,
-  "listeningDays": 10,
+  "minutes": 508,
+  "listeningDays": 11,
   "historyDays": 30,
   "historySince": "2026-11-25",
   "avgYear": 2021,
@@ -556,5 +556,5 @@
     "2010s": 6,
     "2020s": 39
   },
-  "updated": "2026-12-06T09:01:11+00:00"
+  "updated": "2026-12-08T16:01:23+00:00"
 }
