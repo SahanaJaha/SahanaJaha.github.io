@@ -38,16 +38,6 @@
       "year": 2022
     },
     {
-      "id": "3PhzwF9SOkkMIoUSIxFtwo",
-      "name": "I Lost Myself In Loving You",
-      "artists": "Jamie Miller",
-      "album": "Broken Memories",
-      "image": "https://i.scdn.co/image/ab67616d00001e02a3c9f6b1facdce4045f6ca8e",
-      "url": "https://open.spotify.com/track/3PhzwF9SOkkMIoUSIxFtwo",
-      "ms": 201306,
-      "year": 2022
-    },
-    {
       "id": "1rOlTL4pKQ9Y1fURua4AJR",
       "name": "My Body Is a Cage",
       "artists": "Arcade Fire",
@@ -58,64 +48,14 @@
       "year": 2007
     },
     {
-      "id": "6LM4GLGYRAlTwNXzrxbgZP",
-      "name": "Cloud Above My Head",
-      "artists": "Dina Rebekka",
-      "album": "Cloud Above My Head",
-      "image": "https://i.scdn.co/image/ab67616d00001e021248508dd862d139a9ec6099",
-      "url": "https://open.spotify.com/track/6LM4GLGYRAlTwNXzrxbgZP",
-      "ms": 149058,
+      "id": "3PhzwF9SOkkMIoUSIxFtwo",
+      "name": "I Lost Myself In Loving You",
+      "artists": "Jamie Miller",
+      "album": "Broken Memories",
+      "image": "https://i.scdn.co/image/ab67616d00001e02a3c9f6b1facdce4045f6ca8e",
+      "url": "https://open.spotify.com/track/3PhzwF9SOkkMIoUSIxFtwo",
+      "ms": 201306,
       "year": 2022
-    },
-    {
-      "id": "0G1RrHdBlblJD4Q6TsIr8c",
-      "name": "Story of a Warrior",
-      "artists": "John Michael Howell",
-      "album": "The Poet",
-      "image": "https://i.scdn.co/image/ab67616d00001e029764f96dca17237be07d383b",
-      "url": "https://open.spotify.com/track/0G1RrHdBlblJD4Q6TsIr8c",
-      "ms": 129813,
-      "year": 2026
-    },
-    {
-      "id": "58VF5ob7qRB3yUzOYEAhyf",
-      "name": "Lost The Breakup",
-      "artists": "Maisie Peters",
-      "album": "The Good Witch",
-      "image": "https://i.scdn.co/image/ab67616d00001e02fcd0386560a73f3818649a95",
-      "url": "https://open.spotify.com/track/58VF5ob7qRB3yUzOYEAhyf",
-      "ms": 189413,
-      "year": 2023
-    },
-    {
-      "id": "7E5S9WN0WCewbPLoDMBdn1",
-      "name": "Muse",
-      "artists": "Ella Red, VOILÀ",
-      "album": "Muse",
-      "image": "https://i.scdn.co/image/ab67616d00001e0231cb478dafafb84ea6501b14",
-      "url": "https://open.spotify.com/track/7E5S9WN0WCewbPLoDMBdn1",
-      "ms": 202909,
-      "year": 2026
-    },
-    {
-      "id": "194fPHgAEfs7cdw0wOKqnv",
-      "name": "Chemical Light",
-      "artists": "Josie Edwards",
-      "album": "Chemical Light",
-      "image": "https://i.scdn.co/image/ab67616d00001e02815e5c079d7641d60b51825d",
-      "url": "https://open.spotify.com/track/194fPHgAEfs7cdw0wOKqnv",
-      "ms": 226041,
-      "year": 2026
-    },
-    {
-      "id": "3cohjFTLMRmx8xQbd5dpX5",
-      "name": "Quitter",
-      "artists": "Cameron Whitcomb",
-      "album": "The Hard Way",
-      "image": "https://i.scdn.co/image/ab67616d00001e0272eb0e312f95b00c528a91c3",
-      "url": "https://open.spotify.com/track/3cohjFTLMRmx8xQbd5dpX5",
-      "ms": 161285,
-      "year": 2025
     },
     {
       "id": "0h78aUioYgVDewTD1CWqnN",
@@ -125,6 +65,66 @@
       "image": "https://i.scdn.co/image/ab67616d00001e02f49068f705375d54c529094e",
       "url": "https://open.spotify.com/track/0h78aUioYgVDewTD1CWqnN",
       "ms": 275213,
+      "year": 2025
+    },
+    {
+      "id": "7N3d1hsZZpmmnovfAtnVFU",
+      "name": "Porch Light",
+      "artists": "Noah Kahan",
+      "album": "The Great Divide",
+      "image": "https://i.scdn.co/image/ab67616d00001e02d879855b819250d3d00a1a38",
+      "url": "https://open.spotify.com/track/7N3d1hsZZpmmnovfAtnVFU",
+      "ms": 262726,
+      "year": 2026
+    },
+    {
+      "id": "3fGW43fnu3OHEw6ohTC2Bw",
+      "name": "Our Song",
+      "artists": "Anne-Marie, Niall Horan",
+      "album": "Therapy",
+      "image": "https://i.scdn.co/image/ab67616d00001e02d7b9c27540000285866e8a69",
+      "url": "https://open.spotify.com/track/3fGW43fnu3OHEw6ohTC2Bw",
+      "ms": 163733,
+      "year": 2021
+    },
+    {
+      "id": "1XwRuyt6x8GHpYPqwIprMK",
+      "name": "Sad Songs",
+      "artists": "Kyd the Band",
+      "album": "Sad Songs",
+      "image": "https://i.scdn.co/image/ab67616d00001e027f7631fe49bd774aba4414ab",
+      "url": "https://open.spotify.com/track/1XwRuyt6x8GHpYPqwIprMK",
+      "ms": 181383,
+      "year": 2017
+    },
+    {
+      "id": "6FHO7vywSskVwBbyqe3NNE",
+      "name": "Day Late & A Buck Short",
+      "artists": "Julia Cole",
+      "album": "Love You To Death",
+      "image": "https://i.scdn.co/image/ab67616d00001e02dbd7939953035426a20dc721",
+      "url": "https://open.spotify.com/track/6FHO7vywSskVwBbyqe3NNE",
+      "ms": 153415,
+      "year": 2026
+    },
+    {
+      "id": "6fRF6BWLTrXe2x3XoHwV4A",
+      "name": "Don't Feel Right",
+      "artists": "Jonah Kagen",
+      "album": "Eternity of Anything",
+      "image": "https://i.scdn.co/image/ab67616d00001e0280f6563c6e13a64a9fb51f1c",
+      "url": "https://open.spotify.com/track/6fRF6BWLTrXe2x3XoHwV4A",
+      "ms": 210266,
+      "year": 2026
+    },
+    {
+      "id": "6jTKmVRVOLrlKrrziwkOal",
+      "name": "The Hard Way",
+      "artists": "Cameron Whitcomb",
+      "album": "The Hard Way",
+      "image": "https://i.scdn.co/image/ab67616d00001e0272eb0e312f95b00c528a91c3",
+      "url": "https://open.spotify.com/track/6jTKmVRVOLrlKrrziwkOal",
+      "ms": 162962,
       "year": 2025
     }
   ],
@@ -242,14 +242,14 @@
       "url": "https://open.spotify.com/artist/6dhXvR5MsnlwYguRuqoapR"
     },
     {
-      "name": "Josie Edwards",
-      "image": "https://i.scdn.co/image/ab676161000051749520f4058029b4b90375c363",
-      "url": "https://open.spotify.com/artist/70876OxjZoMWimkWA2Iduq"
-    },
-    {
       "name": "Raynes",
       "image": "https://i.scdn.co/image/ab67616100005174e612db008446465b848abc26",
       "url": "https://open.spotify.com/artist/3srupAODFNn7Dx4ZUg4uqM"
+    },
+    {
+      "name": "Josie Edwards",
+      "image": "https://i.scdn.co/image/ab676161000051749520f4058029b4b90375c363",
+      "url": "https://open.spotify.com/artist/70876OxjZoMWimkWA2Iduq"
     },
     {
       "name": "The Grass Museum",
@@ -552,9 +552,9 @@
   "historySince": "2026-11-25",
   "avgYear": 2021,
   "decades": {
-    "2000s": 5,
-    "2010s": 6,
+    "2000s": 6,
+    "2010s": 5,
     "2020s": 39
   },
-  "updated": "2026-12-08T16:33:18+00:00"
+  "updated": "2026-12-08T17:01:18+00:00"
 }
