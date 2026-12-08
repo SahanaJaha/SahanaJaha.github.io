@@ -65,7 +65,8 @@
       "status": "read",
       "started": "2026-12-05",
       "finished": "2026-12-08",
-      "rating": 5
+      "rating": 5,
+      "fav": true
     },
     {
       "title": "Good Citizens Need Not Fear",
