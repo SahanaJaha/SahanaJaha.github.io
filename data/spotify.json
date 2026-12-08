@@ -2,29 +2,29 @@
   "configured": true,
   "timezone": "Asia/Kolkata",
   "songOfTheDay": {
-    "id": "26VG1uCazw9xtVnq8A1vtd",
-    "name": "I Don't Care",
-    "artists": "Fall Out Boy",
-    "album": "Folie à Deux",
-    "image": "https://i.scdn.co/image/ab67616d00001e029d0807e52789a2715a0419bc",
-    "url": "https://open.spotify.com/track/26VG1uCazw9xtVnq8A1vtd",
-    "ms": 214493,
-    "year": 2008,
+    "id": "37OjMlwuUVWWmVKrV8CiUQ",
+    "name": "Stand Up",
+    "artists": "The Cab",
+    "album": "Lock Me Up",
+    "image": "https://i.scdn.co/image/ab67616d00001e02b75ae26c69451f65f59267a1",
+    "url": "https://open.spotify.com/track/37OjMlwuUVWWmVKrV8CiUQ",
+    "ms": 263213,
+    "year": 2014,
     "plays": 1,
-    "day": "2026-12-08",
-    "isToday": false
+    "day": "2026-12-09",
+    "isToday": true
   },
-  "playsThatDay": 2,
+  "playsThatDay": 14,
   "lastPlayed": {
-    "id": "26VG1uCazw9xtVnq8A1vtd",
-    "name": "I Don't Care",
-    "artists": "Fall Out Boy",
-    "album": "Folie à Deux",
-    "image": "https://i.scdn.co/image/ab67616d00001e029d0807e52789a2715a0419bc",
-    "url": "https://open.spotify.com/track/26VG1uCazw9xtVnq8A1vtd",
-    "ms": 214493,
-    "year": 2008,
-    "at": "2026-12-08T16:02:12+00:00"
+    "id": "37OjMlwuUVWWmVKrV8CiUQ",
+    "name": "Stand Up",
+    "artists": "The Cab",
+    "album": "Lock Me Up",
+    "image": "https://i.scdn.co/image/ab67616d00001e02b75ae26c69451f65f59267a1",
+    "url": "https://open.spotify.com/track/37OjMlwuUVWWmVKrV8CiUQ",
+    "ms": 263213,
+    "year": 2014,
+    "at": "2026-12-08T22:57:38+00:00"
   },
   "topMonth": [
     {
@@ -524,8 +524,8 @@
     4,
     1,
     1,
-    0,
-    0,
+    6,
+    8,
     0,
     0,
     1,
@@ -546,8 +546,8 @@
     9,
     22
   ],
-  "minutes": 511,
-  "listeningDays": 11,
+  "minutes": 563,
+  "listeningDays": 12,
   "historyDays": 30,
   "historySince": "2026-11-25",
   "avgYear": 2021,
@@ -556,5 +556,5 @@
     "2010s": 5,
     "2020s": 39
   },
-  "updated": "2026-12-08T19:01:17+00:00"
+  "updated": "2026-12-08T23:01:19+00:00"
 }
