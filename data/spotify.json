@@ -2,29 +2,29 @@
   "configured": true,
   "timezone": "Asia/Kolkata",
   "songOfTheDay": {
-    "id": "37OjMlwuUVWWmVKrV8CiUQ",
-    "name": "Stand Up",
-    "artists": "The Cab",
-    "album": "Lock Me Up",
-    "image": "https://i.scdn.co/image/ab67616d00001e02b75ae26c69451f65f59267a1",
-    "url": "https://open.spotify.com/track/37OjMlwuUVWWmVKrV8CiUQ",
-    "ms": 263213,
-    "year": 2014,
+    "id": "4qJGw7NKCyvU1cXKECyuSZ",
+    "name": "Monster",
+    "artists": "Unroyal",
+    "album": "Monster",
+    "image": "https://i.scdn.co/image/ab67616d00001e02c21bf0162a280864653516b4",
+    "url": "https://open.spotify.com/track/4qJGw7NKCyvU1cXKECyuSZ",
+    "ms": 175607,
+    "year": 2025,
     "plays": 1,
     "day": "2026-12-09",
     "isToday": true
   },
-  "playsThatDay": 14,
+  "playsThatDay": 21,
   "lastPlayed": {
-    "id": "37OjMlwuUVWWmVKrV8CiUQ",
-    "name": "Stand Up",
-    "artists": "The Cab",
-    "album": "Lock Me Up",
-    "image": "https://i.scdn.co/image/ab67616d00001e02b75ae26c69451f65f59267a1",
-    "url": "https://open.spotify.com/track/37OjMlwuUVWWmVKrV8CiUQ",
-    "ms": 263213,
-    "year": 2014,
-    "at": "2026-12-08T22:57:38+00:00"
+    "id": "4qJGw7NKCyvU1cXKECyuSZ",
+    "name": "Monster",
+    "artists": "Unroyal",
+    "album": "Monster",
+    "image": "https://i.scdn.co/image/ab67616d00001e02c21bf0162a280864653516b4",
+    "url": "https://open.spotify.com/track/4qJGw7NKCyvU1cXKECyuSZ",
+    "ms": 175607,
+    "year": 2025,
+    "at": "2026-12-08T23:35:17+00:00"
   },
   "topMonth": [
     {
@@ -525,8 +525,8 @@
     1,
     1,
     6,
-    8,
-    0,
+    13,
+    2,
     0,
     1,
     0,
@@ -546,7 +546,7 @@
     9,
     22
   ],
-  "minutes": 563,
+  "minutes": 588,
   "listeningDays": 12,
   "historyDays": 30,
   "historySince": "2026-11-25",
@@ -556,5 +556,5 @@
     "2010s": 5,
     "2020s": 39
   },
-  "updated": "2026-12-08T23:01:19+00:00"
+  "updated": "2026-12-09T00:01:16+00:00"
 }
