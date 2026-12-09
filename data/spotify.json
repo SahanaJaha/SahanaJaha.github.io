@@ -2,29 +2,29 @@
   "configured": true,
   "timezone": "Asia/Kolkata",
   "songOfTheDay": {
-    "id": "4Es6f0zquGHCrv9Hespx9W",
-    "name": "Kingdom of Fear",
+    "id": "6jTKmVRVOLrlKrrziwkOal",
+    "name": "The Hard Way",
     "artists": "Cameron Whitcomb",
-    "album": "Kingdom of Fear",
-    "image": "https://i.scdn.co/image/ab67616d00001e02bcfaf15333e6956697a5a98f",
-    "url": "https://open.spotify.com/track/4Es6f0zquGHCrv9Hespx9W",
-    "ms": 161075,
-    "year": 2026,
+    "album": "The Hard Way",
+    "image": "https://i.scdn.co/image/ab67616d00001e0272eb0e312f95b00c528a91c3",
+    "url": "https://open.spotify.com/track/6jTKmVRVOLrlKrrziwkOal",
+    "ms": 162962,
+    "year": 2025,
     "plays": 1,
     "day": "2026-12-09",
     "isToday": true
   },
-  "playsThatDay": 27,
+  "playsThatDay": 30,
   "lastPlayed": {
-    "id": "4Es6f0zquGHCrv9Hespx9W",
-    "name": "Kingdom of Fear",
+    "id": "6jTKmVRVOLrlKrrziwkOal",
+    "name": "The Hard Way",
     "artists": "Cameron Whitcomb",
-    "album": "Kingdom of Fear",
-    "image": "https://i.scdn.co/image/ab67616d00001e02bcfaf15333e6956697a5a98f",
-    "url": "https://open.spotify.com/track/4Es6f0zquGHCrv9Hespx9W",
-    "ms": 161075,
-    "year": 2026,
-    "at": "2026-12-09T00:59:56+00:00"
+    "album": "The Hard Way",
+    "image": "https://i.scdn.co/image/ab67616d00001e0272eb0e312f95b00c528a91c3",
+    "url": "https://open.spotify.com/track/6jTKmVRVOLrlKrrziwkOal",
+    "ms": 162962,
+    "year": 2025,
+    "at": "2026-12-09T01:10:00+00:00"
   },
   "topMonth": [
     {
@@ -88,6 +88,16 @@
       "year": 2021
     },
     {
+      "id": "6jTKmVRVOLrlKrrziwkOal",
+      "name": "The Hard Way",
+      "artists": "Cameron Whitcomb",
+      "album": "The Hard Way",
+      "image": "https://i.scdn.co/image/ab67616d00001e0272eb0e312f95b00c528a91c3",
+      "url": "https://open.spotify.com/track/6jTKmVRVOLrlKrrziwkOal",
+      "ms": 162962,
+      "year": 2025
+    },
+    {
       "id": "1XwRuyt6x8GHpYPqwIprMK",
       "name": "Sad Songs",
       "artists": "Kyd the Band",
@@ -116,16 +126,6 @@
       "url": "https://open.spotify.com/track/6fRF6BWLTrXe2x3XoHwV4A",
       "ms": 210266,
       "year": 2026
-    },
-    {
-      "id": "6jTKmVRVOLrlKrrziwkOal",
-      "name": "The Hard Way",
-      "artists": "Cameron Whitcomb",
-      "album": "The Hard Way",
-      "image": "https://i.scdn.co/image/ab67616d00001e0272eb0e312f95b00c528a91c3",
-      "url": "https://open.spotify.com/track/6jTKmVRVOLrlKrrziwkOal",
-      "ms": 162962,
-      "year": 2025
     }
   ],
   "topAllTime": [
@@ -527,7 +527,7 @@
     6,
     13,
     2,
-    6,
+    9,
     1,
     0,
     2,
@@ -546,7 +546,7 @@
     9,
     22
   ],
-  "minutes": 604,
+  "minutes": 615,
   "listeningDays": 12,
   "historyDays": 30,
   "historySince": "2026-11-25",
@@ -556,5 +556,5 @@
     "2010s": 5,
     "2020s": 39
   },
-  "updated": "2026-12-09T01:01:17+00:00"
+  "updated": "2026-12-09T02:01:11+00:00"
 }
