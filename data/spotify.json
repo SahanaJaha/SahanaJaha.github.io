@@ -2,29 +2,29 @@
   "configured": true,
   "timezone": "Asia/Kolkata",
   "songOfTheDay": {
-    "id": "6jTKmVRVOLrlKrrziwkOal",
-    "name": "The Hard Way",
-    "artists": "Cameron Whitcomb",
-    "album": "The Hard Way",
-    "image": "https://i.scdn.co/image/ab67616d00001e0272eb0e312f95b00c528a91c3",
-    "url": "https://open.spotify.com/track/6jTKmVRVOLrlKrrziwkOal",
-    "ms": 162962,
+    "id": "4qJGw7NKCyvU1cXKECyuSZ",
+    "name": "Monster",
+    "artists": "Unroyal",
+    "album": "Monster",
+    "image": "https://i.scdn.co/image/ab67616d00001e02c21bf0162a280864653516b4",
+    "url": "https://open.spotify.com/track/4qJGw7NKCyvU1cXKECyuSZ",
+    "ms": 175607,
     "year": 2025,
-    "plays": 1,
+    "plays": 2,
     "day": "2026-12-09",
     "isToday": true
   },
-  "playsThatDay": 30,
+  "playsThatDay": 61,
   "lastPlayed": {
-    "id": "6jTKmVRVOLrlKrrziwkOal",
-    "name": "The Hard Way",
-    "artists": "Cameron Whitcomb",
-    "album": "The Hard Way",
-    "image": "https://i.scdn.co/image/ab67616d00001e0272eb0e312f95b00c528a91c3",
-    "url": "https://open.spotify.com/track/6jTKmVRVOLrlKrrziwkOal",
-    "ms": 162962,
+    "id": "55lijDD6OAjLFFUHU9tcDm",
+    "name": "WHERE IS MY HUSBAND!",
+    "artists": "RAYE",
+    "album": "WHERE IS MY HUSBAND!",
+    "image": "https://i.scdn.co/image/ab67616d00001e026ac3c7938191585c53c8180d",
+    "url": "https://open.spotify.com/track/55lijDD6OAjLFFUHU9tcDm",
+    "ms": 197142,
     "year": 2025,
-    "at": "2026-12-09T01:10:00+00:00"
+    "at": "2026-12-09T02:59:57+00:00"
   },
   "topMonth": [
     {
@@ -527,9 +527,9 @@
     6,
     13,
     2,
-    9,
-    1,
-    0,
+    15,
+    19,
+    7,
     2,
     0,
     9,
@@ -546,7 +546,7 @@
     9,
     22
   ],
-  "minutes": 615,
+  "minutes": 721,
   "listeningDays": 12,
   "historyDays": 30,
   "historySince": "2026-11-25",
@@ -556,5 +556,5 @@
     "2010s": 5,
     "2020s": 39
   },
-  "updated": "2026-12-09T02:01:11+00:00"
+  "updated": "2026-12-09T03:01:17+00:00"
 }
