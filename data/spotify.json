@@ -2,29 +2,29 @@
   "configured": true,
   "timezone": "Asia/Kolkata",
   "songOfTheDay": {
-    "id": "4qJGw7NKCyvU1cXKECyuSZ",
-    "name": "Monster",
-    "artists": "Unroyal",
-    "album": "Monster",
-    "image": "https://i.scdn.co/image/ab67616d00001e02c21bf0162a280864653516b4",
-    "url": "https://open.spotify.com/track/4qJGw7NKCyvU1cXKECyuSZ",
-    "ms": 175607,
-    "year": 2025,
+    "id": "4Es6f0zquGHCrv9Hespx9W",
+    "name": "Kingdom of Fear",
+    "artists": "Cameron Whitcomb",
+    "album": "Kingdom of Fear",
+    "image": "https://i.scdn.co/image/ab67616d00001e02bcfaf15333e6956697a5a98f",
+    "url": "https://open.spotify.com/track/4Es6f0zquGHCrv9Hespx9W",
+    "ms": 161075,
+    "year": 2026,
     "plays": 1,
     "day": "2026-12-09",
     "isToday": true
   },
-  "playsThatDay": 21,
+  "playsThatDay": 27,
   "lastPlayed": {
-    "id": "4qJGw7NKCyvU1cXKECyuSZ",
-    "name": "Monster",
-    "artists": "Unroyal",
-    "album": "Monster",
-    "image": "https://i.scdn.co/image/ab67616d00001e02c21bf0162a280864653516b4",
-    "url": "https://open.spotify.com/track/4qJGw7NKCyvU1cXKECyuSZ",
-    "ms": 175607,
-    "year": 2025,
-    "at": "2026-12-08T23:35:17+00:00"
+    "id": "4Es6f0zquGHCrv9Hespx9W",
+    "name": "Kingdom of Fear",
+    "artists": "Cameron Whitcomb",
+    "album": "Kingdom of Fear",
+    "image": "https://i.scdn.co/image/ab67616d00001e02bcfaf15333e6956697a5a98f",
+    "url": "https://open.spotify.com/track/4Es6f0zquGHCrv9Hespx9W",
+    "ms": 161075,
+    "year": 2026,
+    "at": "2026-12-09T00:59:56+00:00"
   },
   "topMonth": [
     {
@@ -527,7 +527,7 @@
     6,
     13,
     2,
-    0,
+    6,
     1,
     0,
     2,
@@ -546,7 +546,7 @@
     9,
     22
   ],
-  "minutes": 588,
+  "minutes": 604,
   "listeningDays": 12,
   "historyDays": 30,
   "historySince": "2026-11-25",
@@ -556,5 +556,5 @@
     "2010s": 5,
     "2020s": 39
   },
-  "updated": "2026-12-09T00:01:16+00:00"
+  "updated": "2026-12-09T01:01:17+00:00"
 }
