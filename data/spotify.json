@@ -68,26 +68,6 @@
       "year": 2025
     },
     {
-      "id": "7N3d1hsZZpmmnovfAtnVFU",
-      "name": "Porch Light",
-      "artists": "Noah Kahan",
-      "album": "The Great Divide",
-      "image": "https://i.scdn.co/image/ab67616d00001e02d879855b819250d3d00a1a38",
-      "url": "https://open.spotify.com/track/7N3d1hsZZpmmnovfAtnVFU",
-      "ms": 262726,
-      "year": 2026
-    },
-    {
-      "id": "3fGW43fnu3OHEw6ohTC2Bw",
-      "name": "Our Song",
-      "artists": "Anne-Marie, Niall Horan",
-      "album": "Therapy",
-      "image": "https://i.scdn.co/image/ab67616d00001e02d7b9c27540000285866e8a69",
-      "url": "https://open.spotify.com/track/3fGW43fnu3OHEw6ohTC2Bw",
-      "ms": 163733,
-      "year": 2021
-    },
-    {
       "id": "6jTKmVRVOLrlKrrziwkOal",
       "name": "The Hard Way",
       "artists": "Cameron Whitcomb",
@@ -108,24 +88,44 @@
       "year": 2017
     },
     {
-      "id": "6FHO7vywSskVwBbyqe3NNE",
-      "name": "Day Late & A Buck Short",
-      "artists": "Julia Cole",
-      "album": "Love You To Death",
-      "image": "https://i.scdn.co/image/ab67616d00001e02dbd7939953035426a20dc721",
-      "url": "https://open.spotify.com/track/6FHO7vywSskVwBbyqe3NNE",
-      "ms": 153415,
+      "id": "3cohjFTLMRmx8xQbd5dpX5",
+      "name": "Quitter",
+      "artists": "Cameron Whitcomb",
+      "album": "The Hard Way",
+      "image": "https://i.scdn.co/image/ab67616d00001e0272eb0e312f95b00c528a91c3",
+      "url": "https://open.spotify.com/track/3cohjFTLMRmx8xQbd5dpX5",
+      "ms": 161285,
+      "year": 2025
+    },
+    {
+      "id": "6T4nmPgRs3yT7rXb4ONcIR",
+      "name": "Don't Go",
+      "artists": "YUNGBLUD",
+      "album": "YUNGBLUD",
+      "image": "https://i.scdn.co/image/ab67616d00001e02661c226e74eeed60652291c0",
+      "url": "https://open.spotify.com/track/6T4nmPgRs3yT7rXb4ONcIR",
+      "ms": 149672,
+      "year": 2022
+    },
+    {
+      "id": "7N3d1hsZZpmmnovfAtnVFU",
+      "name": "Porch Light",
+      "artists": "Noah Kahan",
+      "album": "The Great Divide",
+      "image": "https://i.scdn.co/image/ab67616d00001e02d879855b819250d3d00a1a38",
+      "url": "https://open.spotify.com/track/7N3d1hsZZpmmnovfAtnVFU",
+      "ms": 262726,
       "year": 2026
     },
     {
-      "id": "6fRF6BWLTrXe2x3XoHwV4A",
-      "name": "Don't Feel Right",
-      "artists": "Jonah Kagen",
-      "album": "Eternity of Anything",
-      "image": "https://i.scdn.co/image/ab67616d00001e0280f6563c6e13a64a9fb51f1c",
-      "url": "https://open.spotify.com/track/6fRF6BWLTrXe2x3XoHwV4A",
-      "ms": 210266,
-      "year": 2026
+      "id": "58VF5ob7qRB3yUzOYEAhyf",
+      "name": "Lost The Breakup",
+      "artists": "Maisie Peters",
+      "album": "The Good Witch",
+      "image": "https://i.scdn.co/image/ab67616d00001e02fcd0386560a73f3818649a95",
+      "url": "https://open.spotify.com/track/58VF5ob7qRB3yUzOYEAhyf",
+      "ms": 189413,
+      "year": 2023
     }
   ],
   "topAllTime": [
@@ -247,14 +247,14 @@
       "url": "https://open.spotify.com/artist/3srupAODFNn7Dx4ZUg4uqM"
     },
     {
-      "name": "Josie Edwards",
-      "image": "https://i.scdn.co/image/ab676161000051749520f4058029b4b90375c363",
-      "url": "https://open.spotify.com/artist/70876OxjZoMWimkWA2Iduq"
-    },
-    {
       "name": "The Grass Museum",
       "image": "https://i.scdn.co/image/ab67616100005174ffb0b294e07a0af871c2eb4d",
       "url": "https://open.spotify.com/artist/0razZwrEBUw3dXGrlfbGbb"
+    },
+    {
+      "name": "Måneskin",
+      "image": "https://i.scdn.co/image/ab6761610000517446d0db8a86fda630ec12401f",
+      "url": "https://open.spotify.com/artist/0lAWpj5szCSwM4rUMHYmrr"
     }
   ],
   "wheel": [
@@ -550,11 +550,11 @@
   "listeningDays": 13,
   "historyDays": 30,
   "historySince": "2026-11-25",
-  "avgYear": 2021,
+  "avgYear": 2020,
   "decades": {
-    "2000s": 6,
+    "2000s": 9,
     "2010s": 5,
-    "2020s": 39
+    "2020s": 36
   },
-  "updated": "2026-12-10T12:01:17+00:00"
+  "updated": "2026-12-10T13:01:18+00:00"
 }
