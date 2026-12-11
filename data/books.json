@@ -67,7 +67,12 @@
       "started": "2026-12-05",
       "finished": "2026-12-08",
       "rating": 5,
-      "fav": true
+      "fav": true,
+      "margins": [
+        {
+          "quote": "Some people accept that they will never be free of their anxiety, they just learn to carry it. She tried to be one of them. She told herself that was why you should always be nice to other people, even idiots, because you never know how heavy their burden is."
+        }
+      ]
     },
     {
       "title": "Good Citizens Need Not Fear",
