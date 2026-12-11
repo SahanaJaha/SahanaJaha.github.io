@@ -68,16 +68,6 @@
       "year": 2025
     },
     {
-      "id": "6jTKmVRVOLrlKrrziwkOal",
-      "name": "The Hard Way",
-      "artists": "Cameron Whitcomb",
-      "album": "The Hard Way",
-      "image": "https://i.scdn.co/image/ab67616d00001e0272eb0e312f95b00c528a91c3",
-      "url": "https://open.spotify.com/track/6jTKmVRVOLrlKrrziwkOal",
-      "ms": 162962,
-      "year": 2025
-    },
-    {
       "id": "1XwRuyt6x8GHpYPqwIprMK",
       "name": "Sad Songs",
       "artists": "Kyd the Band",
@@ -108,16 +98,6 @@
       "year": 2022
     },
     {
-      "id": "7N3d1hsZZpmmnovfAtnVFU",
-      "name": "Porch Light",
-      "artists": "Noah Kahan",
-      "album": "The Great Divide",
-      "image": "https://i.scdn.co/image/ab67616d00001e02d879855b819250d3d00a1a38",
-      "url": "https://open.spotify.com/track/7N3d1hsZZpmmnovfAtnVFU",
-      "ms": 262726,
-      "year": 2026
-    },
-    {
       "id": "58VF5ob7qRB3yUzOYEAhyf",
       "name": "Lost The Breakup",
       "artists": "Maisie Peters",
@@ -126,6 +106,26 @@
       "url": "https://open.spotify.com/track/58VF5ob7qRB3yUzOYEAhyf",
       "ms": 189413,
       "year": 2023
+    },
+    {
+      "id": "0Bk4UjGoO5RLjPnGq19lw5",
+      "name": "Oh Sh!t",
+      "artists": "7evin7ins",
+      "album": "Oh Sh!t",
+      "image": "https://i.scdn.co/image/ab67616d00001e026fa416208142703132ae5b67",
+      "url": "https://open.spotify.com/track/0Bk4UjGoO5RLjPnGq19lw5",
+      "ms": 186847,
+      "year": 2021
+    },
+    {
+      "id": "0UqDHyajhOTknbgj1IjuNM",
+      "name": "Girl With One Eye",
+      "artists": "Florence + The Machine",
+      "album": "Lungs (Deluxe Version)",
+      "image": "https://i.scdn.co/image/ab67616d00001e02003f81b1f4246362638e682d",
+      "url": "https://open.spotify.com/track/0UqDHyajhOTknbgj1IjuNM",
+      "ms": 218613,
+      "year": 2009
     }
   ],
   "topAllTime": [
@@ -550,11 +550,11 @@
   "listeningDays": 14,
   "historyDays": 30,
   "historySince": "2026-11-25",
-  "avgYear": 2020,
+  "avgYear": 2019,
   "decades": {
-    "2000s": 9,
+    "2000s": 10,
     "2010s": 5,
-    "2020s": 36
+    "2020s": 35
   },
-  "updated": "2026-12-11T08:01:15+00:00"
+  "updated": "2026-12-11T09:01:17+00:00"
 }
