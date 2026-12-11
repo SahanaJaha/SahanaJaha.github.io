@@ -2,29 +2,29 @@
   "configured": true,
   "timezone": "Asia/Kolkata",
   "songOfTheDay": {
-    "id": "72Sr6CWzqH8r4fqObErJnL",
-    "name": "PLAY IT SAFE",
-    "artists": "Caleb Hearn",
-    "album": "LEAVE THE WORLD BEHIND",
-    "image": "https://i.scdn.co/image/ab67616d00001e0223d71aa4bd76861fbbc1856b",
-    "url": "https://open.spotify.com/track/72Sr6CWzqH8r4fqObErJnL",
-    "ms": 173464,
-    "year": 2026,
+    "id": "15xo6d0eAXlQ3TYkVrXyR4",
+    "name": "Not Ready",
+    "artists": "Myle",
+    "album": "Songs To Scream In The Car",
+    "image": "https://i.scdn.co/image/ab67616d00001e023e89ce3f6cce8b3245cd068c",
+    "url": "https://open.spotify.com/track/15xo6d0eAXlQ3TYkVrXyR4",
+    "ms": 180118,
+    "year": 2023,
     "plays": 1,
-    "day": "2026-12-10",
-    "isToday": false
+    "day": "2026-12-11",
+    "isToday": true
   },
-  "playsThatDay": 9,
+  "playsThatDay": 1,
   "lastPlayed": {
-    "id": "72Sr6CWzqH8r4fqObErJnL",
-    "name": "PLAY IT SAFE",
-    "artists": "Caleb Hearn",
-    "album": "LEAVE THE WORLD BEHIND",
-    "image": "https://i.scdn.co/image/ab67616d00001e0223d71aa4bd76861fbbc1856b",
-    "url": "https://open.spotify.com/track/72Sr6CWzqH8r4fqObErJnL",
-    "ms": 173464,
-    "year": 2026,
-    "at": "2026-12-10T14:33:36+00:00"
+    "id": "15xo6d0eAXlQ3TYkVrXyR4",
+    "name": "Not Ready",
+    "artists": "Myle",
+    "album": "Songs To Scream In The Car",
+    "image": "https://i.scdn.co/image/ab67616d00001e023e89ce3f6cce8b3245cd068c",
+    "url": "https://open.spotify.com/track/15xo6d0eAXlQ3TYkVrXyR4",
+    "ms": 180118,
+    "year": 2023,
+    "at": "2026-12-11T07:54:01+00:00"
   },
   "topMonth": [
     {
@@ -534,7 +534,7 @@
     0,
     9,
     22,
-    13,
+    14,
     16,
     2,
     11,
@@ -546,8 +546,8 @@
     9,
     22
   ],
-  "minutes": 761,
-  "listeningDays": 13,
+  "minutes": 764,
+  "listeningDays": 14,
   "historyDays": 30,
   "historySince": "2026-11-25",
   "avgYear": 2020,
@@ -556,5 +556,5 @@
     "2010s": 5,
     "2020s": 36
   },
-  "updated": "2026-12-10T19:01:18+00:00"
+  "updated": "2026-12-11T08:01:15+00:00"
 }
