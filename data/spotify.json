@@ -10,21 +10,21 @@
     "url": "https://open.spotify.com/track/15xo6d0eAXlQ3TYkVrXyR4",
     "ms": 180118,
     "year": 2023,
-    "plays": 1,
+    "plays": 3,
     "day": "2026-12-11",
     "isToday": true
   },
-  "playsThatDay": 1,
+  "playsThatDay": 8,
   "lastPlayed": {
-    "id": "15xo6d0eAXlQ3TYkVrXyR4",
-    "name": "Not Ready",
-    "artists": "Myle",
-    "album": "Songs To Scream In The Car",
-    "image": "https://i.scdn.co/image/ab67616d00001e023e89ce3f6cce8b3245cd068c",
-    "url": "https://open.spotify.com/track/15xo6d0eAXlQ3TYkVrXyR4",
-    "ms": 180118,
-    "year": 2023,
-    "at": "2026-12-11T07:54:01+00:00"
+    "id": "3IyCL4Em1GOpNGDf451Hg1",
+    "name": "Could Have Been Me",
+    "artists": "The Struts",
+    "album": "Everybody Wants",
+    "image": "https://i.scdn.co/image/ab67616d00001e0201fc57d639133319122c4ff4",
+    "url": "https://open.spotify.com/track/3IyCL4Em1GOpNGDf451Hg1",
+    "ms": 187653,
+    "year": 2016,
+    "at": "2026-12-11T10:36:16+00:00"
   },
   "topMonth": [
     {
@@ -536,8 +536,8 @@
     22,
     14,
     16,
-    2,
-    11,
+    6,
+    14,
     14,
     11,
     15,
@@ -546,7 +546,7 @@
     9,
     22
   ],
-  "minutes": 764,
+  "minutes": 786,
   "listeningDays": 14,
   "historyDays": 30,
   "historySince": "2026-11-25",
@@ -556,5 +556,5 @@
     "2010s": 5,
     "2020s": 35
   },
-  "updated": "2026-12-11T09:01:17+00:00"
+  "updated": "2026-12-11T11:01:19+00:00"
 }
