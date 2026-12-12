@@ -14,17 +14,17 @@
     "day": "2026-12-12",
     "isToday": true
   },
-  "playsThatDay": 26,
+  "playsThatDay": 27,
   "lastPlayed": {
-    "id": "7yogx3TwxGwSxO2QITsT2q",
-    "name": "A Nonsense Christmas",
+    "id": "2tHwzyyOLoWSFqYNjeVMzj",
+    "name": "Please Please Please",
     "artists": "Sabrina Carpenter",
-    "album": "A Nonsense Christmas",
-    "image": "https://i.scdn.co/image/ab67616d00001e024601ead4fc2b9b65627b8298",
-    "url": "https://open.spotify.com/track/7yogx3TwxGwSxO2QITsT2q",
-    "ms": 153099,
-    "year": 2022,
-    "at": "2026-12-12T15:44:43+00:00"
+    "album": "Short n' Sweet",
+    "image": "https://i.scdn.co/image/ab67616d00001e02fd8d7a8d96871e791cb1f626",
+    "url": "https://open.spotify.com/track/2tHwzyyOLoWSFqYNjeVMzj",
+    "ms": 186365,
+    "year": 2024,
+    "at": "2026-12-12T17:40:17+00:00"
   },
   "topMonth": [
     {
@@ -544,9 +544,9 @@
     23,
     13,
     9,
-    22
+    23
   ],
-  "minutes": 877,
+  "minutes": 880,
   "listeningDays": 15,
   "historyDays": 30,
   "historySince": "2026-11-25",
@@ -556,5 +556,5 @@
     "2010s": 6,
     "2020s": 36
   },
-  "updated": "2026-12-12T16:01:13+00:00"
+  "updated": "2026-12-12T18:01:18+00:00"
 }
