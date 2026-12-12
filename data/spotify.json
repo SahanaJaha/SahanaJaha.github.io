@@ -14,17 +14,17 @@
     "day": "2026-12-12",
     "isToday": true
   },
-  "playsThatDay": 9,
+  "playsThatDay": 14,
   "lastPlayed": {
-    "id": "5tajmvqHF6YW1iiUFzKpCB",
-    "name": "Wasted",
-    "artists": "MKTO",
-    "album": "MKTO",
-    "image": "https://i.scdn.co/image/ab67616d00001e029474419f15773875a495eed3",
-    "url": "https://open.spotify.com/track/5tajmvqHF6YW1iiUFzKpCB",
-    "ms": 184213,
-    "year": 2012,
-    "at": "2026-12-12T12:46:38+00:00"
+    "id": "4kX7xkopoXZCfE1D6fNwl2",
+    "name": "honeybee",
+    "artists": "Olivia Rodrigo",
+    "album": "you seem pretty sad for a girl so in love",
+    "image": "https://i.scdn.co/image/ab67616d00001e026949b83f85d782b21ce70583",
+    "url": "https://open.spotify.com/track/4kX7xkopoXZCfE1D6fNwl2",
+    "ms": 223013,
+    "year": 2026,
+    "at": "2026-12-12T14:59:45+00:00"
   },
   "topMonth": [
     {
@@ -541,12 +541,12 @@
     17,
     17,
     15,
-    11,
+    16,
     8,
     9,
     22
   ],
-  "minutes": 817,
+  "minutes": 834,
   "listeningDays": 15,
   "historyDays": 30,
   "historySince": "2026-11-25",
@@ -556,5 +556,5 @@
     "2010s": 5,
     "2020s": 36
   },
-  "updated": "2026-12-12T14:01:11+00:00"
+  "updated": "2026-12-12T15:01:13+00:00"
 }
