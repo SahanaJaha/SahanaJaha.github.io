@@ -14,17 +14,17 @@
     "day": "2026-12-12",
     "isToday": true
   },
-  "playsThatDay": 14,
+  "playsThatDay": 26,
   "lastPlayed": {
-    "id": "4kX7xkopoXZCfE1D6fNwl2",
-    "name": "honeybee",
-    "artists": "Olivia Rodrigo",
-    "album": "you seem pretty sad for a girl so in love",
-    "image": "https://i.scdn.co/image/ab67616d00001e026949b83f85d782b21ce70583",
-    "url": "https://open.spotify.com/track/4kX7xkopoXZCfE1D6fNwl2",
-    "ms": 223013,
-    "year": 2026,
-    "at": "2026-12-12T14:59:45+00:00"
+    "id": "7yogx3TwxGwSxO2QITsT2q",
+    "name": "A Nonsense Christmas",
+    "artists": "Sabrina Carpenter",
+    "album": "A Nonsense Christmas",
+    "image": "https://i.scdn.co/image/ab67616d00001e024601ead4fc2b9b65627b8298",
+    "url": "https://open.spotify.com/track/7yogx3TwxGwSxO2QITsT2q",
+    "ms": 153099,
+    "year": 2022,
+    "at": "2026-12-12T15:44:43+00:00"
   },
   "topMonth": [
     {
@@ -78,6 +78,16 @@
       "year": 2025
     },
     {
+      "id": "5CZ40GBx1sQ9agT82CLQCT",
+      "name": "traitor",
+      "artists": "Olivia Rodrigo",
+      "album": "SOUR",
+      "image": "https://i.scdn.co/image/ab67616d00001e02a91c10fe9472d9bd89802e5a",
+      "url": "https://open.spotify.com/track/5CZ40GBx1sQ9agT82CLQCT",
+      "ms": 229226,
+      "year": 2021
+    },
+    {
       "id": "1XwRuyt6x8GHpYPqwIprMK",
       "name": "Sad Songs",
       "artists": "Kyd the Band",
@@ -116,16 +126,6 @@
       "url": "https://open.spotify.com/track/58VF5ob7qRB3yUzOYEAhyf",
       "ms": 189413,
       "year": 2023
-    },
-    {
-      "id": "0Bk4UjGoO5RLjPnGq19lw5",
-      "name": "Oh Sh!t",
-      "artists": "7evin7ins",
-      "album": "Oh Sh!t",
-      "image": "https://i.scdn.co/image/ab67616d00001e026fa416208142703132ae5b67",
-      "url": "https://open.spotify.com/track/0Bk4UjGoO5RLjPnGq19lw5",
-      "ms": 186847,
-      "year": 2021
     }
   ],
   "topAllTime": [
@@ -237,6 +237,11 @@
       "url": "https://open.spotify.com/artist/6Ad91Jof8Niiw0lGLLi3NW"
     },
     {
+      "name": "Olivia Rodrigo",
+      "image": "https://i.scdn.co/image/ab67616100005174b14eb4dcfd2f3858bed06e44",
+      "url": "https://open.spotify.com/artist/1McMsnEElThX1knmY4oliG"
+    },
+    {
       "name": "Cameron Whitcomb",
       "image": "https://i.scdn.co/image/ab67616100005174bca91af2352030d5f1cc32be",
       "url": "https://open.spotify.com/artist/6dhXvR5MsnlwYguRuqoapR"
@@ -247,14 +252,9 @@
       "url": "https://open.spotify.com/artist/3srupAODFNn7Dx4ZUg4uqM"
     },
     {
-      "name": "The Grass Museum",
-      "image": "https://i.scdn.co/image/ab67616100005174ffb0b294e07a0af871c2eb4d",
-      "url": "https://open.spotify.com/artist/0razZwrEBUw3dXGrlfbGbb"
-    },
-    {
-      "name": "Måneskin",
-      "image": "https://i.scdn.co/image/ab6761610000517446d0db8a86fda630ec12401f",
-      "url": "https://open.spotify.com/artist/0lAWpj5szCSwM4rUMHYmrr"
+      "name": "Sabrina Carpenter",
+      "image": "https://i.scdn.co/image/ab6761610000517478e45cfa4697ce3c437cb455",
+      "url": "https://open.spotify.com/artist/74KM79TiuVKeVCqs8QtB0B"
     }
   ],
   "wheel": [
@@ -541,20 +541,20 @@
     17,
     17,
     15,
-    16,
-    8,
+    23,
+    13,
     9,
     22
   ],
-  "minutes": 834,
+  "minutes": 877,
   "listeningDays": 15,
   "historyDays": 30,
   "historySince": "2026-11-25",
-  "avgYear": 2019,
+  "avgYear": 2020,
   "decades": {
-    "2000s": 9,
-    "2010s": 5,
+    "2000s": 8,
+    "2010s": 6,
     "2020s": 36
   },
-  "updated": "2026-12-12T15:01:13+00:00"
+  "updated": "2026-12-12T16:01:13+00:00"
 }
