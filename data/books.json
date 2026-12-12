@@ -27,7 +27,8 @@
       "cover": "https://covers.openlibrary.org/b/id/11202500-L.jpg",
       "pages": 432,
       "status": "reading",
-      "started": "2026-12-08"
+      "started": "2026-12-08",
+      "progress": 10
     },
     {
       "title": "Yesteryear",
