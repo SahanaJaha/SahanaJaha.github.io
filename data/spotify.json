@@ -2,29 +2,29 @@
   "configured": true,
   "timezone": "Asia/Kolkata",
   "songOfTheDay": {
-    "id": "15xo6d0eAXlQ3TYkVrXyR4",
-    "name": "Not Ready",
-    "artists": "Myle",
-    "album": "Songs To Scream In The Car",
-    "image": "https://i.scdn.co/image/ab67616d00001e023e89ce3f6cce8b3245cd068c",
-    "url": "https://open.spotify.com/track/15xo6d0eAXlQ3TYkVrXyR4",
-    "ms": 180118,
-    "year": 2023,
-    "plays": 3,
-    "day": "2026-12-11",
-    "isToday": false
+    "id": "5FfgLIooERZ7rcNcwxAcdF",
+    "name": "Hey Cowboy",
+    "artists": "Devon Cole",
+    "album": "Hey Cowboy",
+    "image": "https://i.scdn.co/image/ab67616d00001e023b4d963a71e164df4db97576",
+    "url": "https://open.spotify.com/track/5FfgLIooERZ7rcNcwxAcdF",
+    "ms": 187049,
+    "year": 2022,
+    "plays": 2,
+    "day": "2026-12-12",
+    "isToday": true
   },
-  "playsThatDay": 8,
+  "playsThatDay": 9,
   "lastPlayed": {
-    "id": "3IyCL4Em1GOpNGDf451Hg1",
-    "name": "Could Have Been Me",
-    "artists": "The Struts",
-    "album": "Everybody Wants",
-    "image": "https://i.scdn.co/image/ab67616d00001e0201fc57d639133319122c4ff4",
-    "url": "https://open.spotify.com/track/3IyCL4Em1GOpNGDf451Hg1",
-    "ms": 187653,
-    "year": 2016,
-    "at": "2026-12-11T10:36:16+00:00"
+    "id": "5tajmvqHF6YW1iiUFzKpCB",
+    "name": "Wasted",
+    "artists": "MKTO",
+    "album": "MKTO",
+    "image": "https://i.scdn.co/image/ab67616d00001e029474419f15773875a495eed3",
+    "url": "https://open.spotify.com/track/5tajmvqHF6YW1iiUFzKpCB",
+    "ms": 184213,
+    "year": 2012,
+    "at": "2026-12-12T12:46:38+00:00"
   },
   "topMonth": [
     {
@@ -538,16 +538,16 @@
     16,
     6,
     14,
-    14,
-    11,
+    17,
+    17,
     15,
     11,
     8,
     9,
     22
   ],
-  "minutes": 786,
-  "listeningDays": 14,
+  "minutes": 817,
+  "listeningDays": 15,
   "historyDays": 30,
   "historySince": "2026-11-25",
   "avgYear": 2019,
@@ -556,5 +556,5 @@
     "2010s": 5,
     "2020s": 35
   },
-  "updated": "2026-12-11T19:01:15+00:00"
+  "updated": "2026-12-12T13:01:12+00:00"
 }
