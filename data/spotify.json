@@ -2,29 +2,29 @@
   "configured": true,
   "timezone": "Asia/Kolkata",
   "songOfTheDay": {
-    "id": "7Cqell2sab2UxIEpR60X0b",
-    "name": "PORCELAIN",
-    "artists": "Faouzia",
-    "album": "FILM NOIR",
-    "image": "https://i.scdn.co/image/ab67616d00001e026224a61efd4fe783c1832bd7",
-    "url": "https://open.spotify.com/track/7Cqell2sab2UxIEpR60X0b",
-    "ms": 245298,
-    "year": 2025,
+    "id": "1cS0TgbR263ey9jn0MwD2s",
+    "name": "River (feat. Ed Sheeran)",
+    "artists": "Eminem, Ed Sheeran",
+    "album": "Revival",
+    "image": "https://i.scdn.co/image/ab67616d00001e02dee6b58d35215322626b5701",
+    "url": "https://open.spotify.com/track/1cS0TgbR263ey9jn0MwD2s",
+    "ms": 221013,
+    "year": 2017,
     "plays": 1,
-    "day": "2026-12-14",
+    "day": "2026-12-15",
     "isToday": true
   },
-  "playsThatDay": 20,
+  "playsThatDay": 6,
   "lastPlayed": {
-    "id": "7Cqell2sab2UxIEpR60X0b",
-    "name": "PORCELAIN",
-    "artists": "Faouzia",
-    "album": "FILM NOIR",
-    "image": "https://i.scdn.co/image/ab67616d00001e026224a61efd4fe783c1832bd7",
-    "url": "https://open.spotify.com/track/7Cqell2sab2UxIEpR60X0b",
-    "ms": 245298,
-    "year": 2025,
-    "at": "2026-12-14T17:59:43+00:00"
+    "id": "1cS0TgbR263ey9jn0MwD2s",
+    "name": "River (feat. Ed Sheeran)",
+    "artists": "Eminem, Ed Sheeran",
+    "album": "Revival",
+    "image": "https://i.scdn.co/image/ab67616d00001e02dee6b58d35215322626b5701",
+    "url": "https://open.spotify.com/track/1cS0TgbR263ey9jn0MwD2s",
+    "ms": 221013,
+    "year": 2017,
+    "at": "2026-12-14T18:59:50+00:00"
   },
   "topMonth": [
     {
@@ -242,6 +242,11 @@
       "url": "https://open.spotify.com/artist/1McMsnEElThX1knmY4oliG"
     },
     {
+      "name": "Faouzia",
+      "image": "https://i.scdn.co/image/ab676161000051746310c4d3dcfe99b0a9da2a30",
+      "url": "https://open.spotify.com/artist/5NhgsV7qPWHZqYEMKzbYvo"
+    },
+    {
       "name": "Cameron Whitcomb",
       "image": "https://i.scdn.co/image/ab67616100005174bca91af2352030d5f1cc32be",
       "url": "https://open.spotify.com/artist/6dhXvR5MsnlwYguRuqoapR"
@@ -250,11 +255,6 @@
       "name": "Halsey",
       "image": "https://i.scdn.co/image/ab6761610000517415136101a0f63f0b2800b9dc",
       "url": "https://open.spotify.com/artist/26VFTg2z8YR0cCuwLzESi2"
-    },
-    {
-      "name": "Raynes",
-      "image": "https://i.scdn.co/image/ab67616100005174e612db008446465b848abc26",
-      "url": "https://open.spotify.com/artist/3srupAODFNn7Dx4ZUg4uqM"
     }
   ],
   "wheel": [
@@ -521,7 +521,7 @@
     "plays": 5
   },
   "hours": [
-    4,
+    10,
     1,
     1,
     6,
@@ -544,10 +544,10 @@
     23,
     13,
     19,
-    33
+    43
   ],
-  "minutes": 951,
-  "listeningDays": 17,
+  "minutes": 1001,
+  "listeningDays": 18,
   "historyDays": 30,
   "historySince": "2026-11-25",
   "avgYear": 2020,
@@ -556,5 +556,5 @@
     "2010s": 6,
     "2020s": 38
   },
-  "updated": "2026-12-14T18:01:14+00:00"
+  "updated": "2026-12-14T19:01:16+00:00"
 }
