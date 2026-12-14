@@ -2,29 +2,29 @@
   "configured": true,
   "timezone": "Asia/Kolkata",
   "songOfTheDay": {
-    "id": "1qRV1dKLOfH1s00b9J2LUQ",
-    "name": "Midnight Sun",
-    "artists": "Zara Larsson",
-    "album": "Midnight Sun",
-    "image": "https://i.scdn.co/image/ab67616d00001e027657f9028ea8bb2c18dca99f",
-    "url": "https://open.spotify.com/track/1qRV1dKLOfH1s00b9J2LUQ",
-    "ms": 189898,
+    "id": "7Cqell2sab2UxIEpR60X0b",
+    "name": "PORCELAIN",
+    "artists": "Faouzia",
+    "album": "FILM NOIR",
+    "image": "https://i.scdn.co/image/ab67616d00001e026224a61efd4fe783c1832bd7",
+    "url": "https://open.spotify.com/track/7Cqell2sab2UxIEpR60X0b",
+    "ms": 245298,
     "year": 2025,
     "plays": 1,
     "day": "2026-12-14",
     "isToday": true
   },
-  "playsThatDay": 3,
+  "playsThatDay": 20,
   "lastPlayed": {
-    "id": "1qRV1dKLOfH1s00b9J2LUQ",
-    "name": "Midnight Sun",
-    "artists": "Zara Larsson",
-    "album": "Midnight Sun",
-    "image": "https://i.scdn.co/image/ab67616d00001e027657f9028ea8bb2c18dca99f",
-    "url": "https://open.spotify.com/track/1qRV1dKLOfH1s00b9J2LUQ",
-    "ms": 189898,
+    "id": "7Cqell2sab2UxIEpR60X0b",
+    "name": "PORCELAIN",
+    "artists": "Faouzia",
+    "album": "FILM NOIR",
+    "image": "https://i.scdn.co/image/ab67616d00001e026224a61efd4fe783c1832bd7",
+    "url": "https://open.spotify.com/track/7Cqell2sab2UxIEpR60X0b",
+    "ms": 245298,
     "year": 2025,
-    "at": "2026-12-14T17:00:03+00:00"
+    "at": "2026-12-14T17:59:43+00:00"
   },
   "topMonth": [
     {
@@ -48,16 +48,6 @@
       "year": 2007
     },
     {
-      "id": "3PhzwF9SOkkMIoUSIxFtwo",
-      "name": "I Lost Myself In Loving You",
-      "artists": "Jamie Miller",
-      "album": "Broken Memories",
-      "image": "https://i.scdn.co/image/ab67616d00001e02a3c9f6b1facdce4045f6ca8e",
-      "url": "https://open.spotify.com/track/3PhzwF9SOkkMIoUSIxFtwo",
-      "ms": 201306,
-      "year": 2022
-    },
-    {
       "id": "6Qp9lGCDdiASYObxtvyhC6",
       "name": "The Neighborhood",
       "artists": "Scott Helman",
@@ -66,6 +56,16 @@
       "url": "https://open.spotify.com/track/6Qp9lGCDdiASYObxtvyhC6",
       "ms": 235784,
       "year": 2026
+    },
+    {
+      "id": "3PhzwF9SOkkMIoUSIxFtwo",
+      "name": "I Lost Myself In Loving You",
+      "artists": "Jamie Miller",
+      "album": "Broken Memories",
+      "image": "https://i.scdn.co/image/ab67616d00001e02a3c9f6b1facdce4045f6ca8e",
+      "url": "https://open.spotify.com/track/3PhzwF9SOkkMIoUSIxFtwo",
+      "ms": 201306,
+      "year": 2022
     },
     {
       "id": "0h78aUioYgVDewTD1CWqnN",
@@ -98,6 +98,16 @@
       "year": 2017
     },
     {
+      "id": "7N1TIml2jRQRgXUrpXgXrk",
+      "name": "Easier than Lying",
+      "artists": "Halsey",
+      "album": "If I Can’t Have Love, I Want Power",
+      "image": "https://i.scdn.co/image/ab67616d00001e021f9f8d93bf43b569817af0a4",
+      "url": "https://open.spotify.com/track/7N1TIml2jRQRgXUrpXgXrk",
+      "ms": 206346,
+      "year": 2021
+    },
+    {
       "id": "3cohjFTLMRmx8xQbd5dpX5",
       "name": "Quitter",
       "artists": "Cameron Whitcomb",
@@ -116,16 +126,6 @@
       "url": "https://open.spotify.com/track/6T4nmPgRs3yT7rXb4ONcIR",
       "ms": 149672,
       "year": 2022
-    },
-    {
-      "id": "58VF5ob7qRB3yUzOYEAhyf",
-      "name": "Lost The Breakup",
-      "artists": "Maisie Peters",
-      "album": "The Good Witch",
-      "image": "https://i.scdn.co/image/ab67616d00001e02fcd0386560a73f3818649a95",
-      "url": "https://open.spotify.com/track/58VF5ob7qRB3yUzOYEAhyf",
-      "ms": 189413,
-      "year": 2023
     }
   ],
   "topAllTime": [
@@ -247,14 +247,14 @@
       "url": "https://open.spotify.com/artist/6dhXvR5MsnlwYguRuqoapR"
     },
     {
+      "name": "Halsey",
+      "image": "https://i.scdn.co/image/ab6761610000517415136101a0f63f0b2800b9dc",
+      "url": "https://open.spotify.com/artist/26VFTg2z8YR0cCuwLzESi2"
+    },
+    {
       "name": "Raynes",
       "image": "https://i.scdn.co/image/ab67616100005174e612db008446465b848abc26",
       "url": "https://open.spotify.com/artist/3srupAODFNn7Dx4ZUg4uqM"
-    },
-    {
-      "name": "Sabrina Carpenter",
-      "image": "https://i.scdn.co/image/ab6761610000517478e45cfa4697ce3c437cb455",
-      "url": "https://open.spotify.com/artist/74KM79TiuVKeVCqs8QtB0B"
     }
   ],
   "wheel": [
@@ -543,18 +543,18 @@
     15,
     23,
     13,
-    12,
-    23
+    19,
+    33
   ],
-  "minutes": 893,
+  "minutes": 951,
   "listeningDays": 17,
   "historyDays": 30,
   "historySince": "2026-11-25",
   "avgYear": 2020,
   "decades": {
-    "2000s": 7,
+    "2000s": 6,
     "2010s": 6,
-    "2020s": 37
+    "2020s": 38
   },
-  "updated": "2026-12-14T17:01:25+00:00"
+  "updated": "2026-12-14T18:01:14+00:00"
 }
