@@ -2,29 +2,29 @@
   "configured": true,
   "timezone": "Asia/Kolkata",
   "songOfTheDay": {
-    "id": "5FfgLIooERZ7rcNcwxAcdF",
-    "name": "Hey Cowboy",
-    "artists": "Devon Cole",
-    "album": "Hey Cowboy",
-    "image": "https://i.scdn.co/image/ab67616d00001e023b4d963a71e164df4db97576",
-    "url": "https://open.spotify.com/track/5FfgLIooERZ7rcNcwxAcdF",
-    "ms": 187049,
-    "year": 2022,
-    "plays": 2,
-    "day": "2026-12-12",
-    "isToday": false
+    "id": "1qRV1dKLOfH1s00b9J2LUQ",
+    "name": "Midnight Sun",
+    "artists": "Zara Larsson",
+    "album": "Midnight Sun",
+    "image": "https://i.scdn.co/image/ab67616d00001e027657f9028ea8bb2c18dca99f",
+    "url": "https://open.spotify.com/track/1qRV1dKLOfH1s00b9J2LUQ",
+    "ms": 189898,
+    "year": 2025,
+    "plays": 1,
+    "day": "2026-12-14",
+    "isToday": true
   },
-  "playsThatDay": 27,
+  "playsThatDay": 3,
   "lastPlayed": {
-    "id": "2tHwzyyOLoWSFqYNjeVMzj",
-    "name": "Please Please Please",
-    "artists": "Sabrina Carpenter",
-    "album": "Short n' Sweet",
-    "image": "https://i.scdn.co/image/ab67616d00001e02fd8d7a8d96871e791cb1f626",
-    "url": "https://open.spotify.com/track/2tHwzyyOLoWSFqYNjeVMzj",
-    "ms": 186365,
-    "year": 2024,
-    "at": "2026-12-12T17:40:17+00:00"
+    "id": "1qRV1dKLOfH1s00b9J2LUQ",
+    "name": "Midnight Sun",
+    "artists": "Zara Larsson",
+    "album": "Midnight Sun",
+    "image": "https://i.scdn.co/image/ab67616d00001e027657f9028ea8bb2c18dca99f",
+    "url": "https://open.spotify.com/track/1qRV1dKLOfH1s00b9J2LUQ",
+    "ms": 189898,
+    "year": 2025,
+    "at": "2026-12-14T17:00:03+00:00"
   },
   "topMonth": [
     {
@@ -538,16 +538,16 @@
     16,
     6,
     14,
-    17,
+    18,
     17,
     15,
     23,
     13,
-    9,
+    12,
     23
   ],
-  "minutes": 880,
-  "listeningDays": 15,
+  "minutes": 893,
+  "listeningDays": 17,
   "historyDays": 30,
   "historySince": "2026-11-25",
   "avgYear": 2020,
@@ -556,5 +556,5 @@
     "2010s": 6,
     "2020s": 37
   },
-  "updated": "2026-12-12T19:01:12+00:00"
+  "updated": "2026-12-14T17:01:25+00:00"
 }
