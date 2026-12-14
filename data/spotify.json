@@ -2,29 +2,29 @@
   "configured": true,
   "timezone": "Asia/Kolkata",
   "songOfTheDay": {
-    "id": "1cS0TgbR263ey9jn0MwD2s",
-    "name": "River (feat. Ed Sheeran)",
-    "artists": "Eminem, Ed Sheeran",
-    "album": "Revival",
-    "image": "https://i.scdn.co/image/ab67616d00001e02dee6b58d35215322626b5701",
-    "url": "https://open.spotify.com/track/1cS0TgbR263ey9jn0MwD2s",
-    "ms": 221013,
-    "year": 2017,
+    "id": "3N3Nnen10nAgS5zXGf1GdI",
+    "name": "Smells Like Teen Spirit",
+    "artists": "Stevie Howie",
+    "album": "Smells Like Teen Spirit",
+    "image": "https://i.scdn.co/image/ab67616d00001e02c63e247ae7faef0b62db5b95",
+    "url": "https://open.spotify.com/track/3N3Nnen10nAgS5zXGf1GdI",
+    "ms": 200000,
+    "year": 2021,
     "plays": 1,
     "day": "2026-12-15",
     "isToday": true
   },
-  "playsThatDay": 6,
+  "playsThatDay": 14,
   "lastPlayed": {
-    "id": "1cS0TgbR263ey9jn0MwD2s",
-    "name": "River (feat. Ed Sheeran)",
-    "artists": "Eminem, Ed Sheeran",
-    "album": "Revival",
-    "image": "https://i.scdn.co/image/ab67616d00001e02dee6b58d35215322626b5701",
-    "url": "https://open.spotify.com/track/1cS0TgbR263ey9jn0MwD2s",
-    "ms": 221013,
-    "year": 2017,
-    "at": "2026-12-14T18:59:50+00:00"
+    "id": "3N3Nnen10nAgS5zXGf1GdI",
+    "name": "Smells Like Teen Spirit",
+    "artists": "Stevie Howie",
+    "album": "Smells Like Teen Spirit",
+    "image": "https://i.scdn.co/image/ab67616d00001e02c63e247ae7faef0b62db5b95",
+    "url": "https://open.spotify.com/track/3N3Nnen10nAgS5zXGf1GdI",
+    "ms": 200000,
+    "year": 2021,
+    "at": "2026-12-14T19:34:09+00:00"
   },
   "topMonth": [
     {
@@ -521,8 +521,8 @@
     "plays": 5
   },
   "hours": [
-    10,
-    1,
+    16,
+    3,
     1,
     6,
     13,
@@ -546,15 +546,15 @@
     19,
     43
   ],
-  "minutes": 1001,
+  "minutes": 1027,
   "listeningDays": 18,
   "historyDays": 30,
   "historySince": "2026-11-25",
   "avgYear": 2020,
   "decades": {
     "2000s": 6,
-    "2010s": 6,
-    "2020s": 38
+    "2010s": 7,
+    "2020s": 37
   },
-  "updated": "2026-12-14T19:01:16+00:00"
+  "updated": "2026-12-14T20:01:17+00:00"
 }
