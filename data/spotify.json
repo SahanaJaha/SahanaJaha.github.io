@@ -10,21 +10,21 @@
     "url": "https://open.spotify.com/track/3N3Nnen10nAgS5zXGf1GdI",
     "ms": 200000,
     "year": 2021,
-    "plays": 1,
+    "plays": 3,
     "day": "2026-12-15",
     "isToday": true
   },
-  "playsThatDay": 14,
+  "playsThatDay": 19,
   "lastPlayed": {
-    "id": "3N3Nnen10nAgS5zXGf1GdI",
-    "name": "Smells Like Teen Spirit",
-    "artists": "Stevie Howie",
-    "album": "Smells Like Teen Spirit",
-    "image": "https://i.scdn.co/image/ab67616d00001e02c63e247ae7faef0b62db5b95",
-    "url": "https://open.spotify.com/track/3N3Nnen10nAgS5zXGf1GdI",
-    "ms": 200000,
-    "year": 2021,
-    "at": "2026-12-14T19:34:09+00:00"
+    "id": "1XwRuyt6x8GHpYPqwIprMK",
+    "name": "Sad Songs",
+    "artists": "Kyd the Band",
+    "album": "Sad Songs",
+    "image": "https://i.scdn.co/image/ab67616d00001e027f7631fe49bd774aba4414ab",
+    "url": "https://open.spotify.com/track/1XwRuyt6x8GHpYPqwIprMK",
+    "ms": 181383,
+    "year": 2017,
+    "at": "2026-12-15T13:38:03+00:00"
   },
   "topMonth": [
     {
@@ -539,14 +539,14 @@
     6,
     14,
     18,
+    20,
     17,
-    15,
     23,
     13,
     19,
     43
   ],
-  "minutes": 1027,
+  "minutes": 1046,
   "listeningDays": 18,
   "historyDays": 30,
   "historySince": "2026-11-25",
@@ -556,5 +556,5 @@
     "2010s": 7,
     "2020s": 37
   },
-  "updated": "2026-12-14T20:01:17+00:00"
+  "updated": "2026-12-15T14:00:50+00:00"
 }
