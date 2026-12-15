@@ -14,6 +14,13 @@
   const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const date = s => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ""); return m ? `${+m[3]} ${MONTHS[m[2] - 1]} ${m[1]}` : ""; };
   const stars = r => r ? `<span class="stars" aria-label="${r} out of 5">${"★".repeat(r)}<span class="off">${"★".repeat(5 - r)}</span></span>` : "";
+  // Spoilers: ||words|| hide a few words; a whole quote (m.spoiler) or review (b.reviewSpoiler) can be hidden too.
+  // Hidden text is blurred until tapped. Escapes first, so the bars are the only markup that gets through.
+  const SPOIL = `class="spoiler" role="button" tabindex="0" aria-label="Spoiler, hidden. Activate to reveal"`;
+  const spoil = s => esc(s).replace(/\|\|([\s\S]+?)\|\|/g, `<span ${SPOIL}><span class="sp-t">$1</span></span>`);
+  const plain = s => String(s ?? "").replace(/\|\|/g, "");
+  const spoilBlock = (html, what) => `<div class="spoiler block" role="button" tabindex="0" aria-label="${what} hidden as a spoiler. Activate to reveal">
+      <span class="sp-warn"><i class="fa-solid fa-eye-slash"></i> ${what} contains spoilers · tap to reveal</span><div class="sp-t">${html}</div></div>`;
   const THIS_YEAR = String(new Date().getFullYear());
 
   let books = [];
@@ -46,10 +53,16 @@
   function marginRow(m, i) {
     const h = hash(m.quote + i);
     const tilt = (((h % 9) - 4) * 0.7).toFixed(1);
-    return `<div class="mg-row">
-      <p class="mg-text"><span class="mg-ul">${esc(m.quote)}</span>${m.page ? ` <span class="mg-pg">p.&nbsp;${esc(m.page)}</span>` : ""}</p>
-      <div class="mg-note" style="--tilt:${tilt}deg">${m.note ? `${ARROW}<span>${esc(m.note)}</span>` : `<span class="mg-star">✶</span>`}</div>
+    const row = `<div class="mg-row">
+      <p class="mg-text"><span class="mg-ul">${spoil(m.quote)}</span>${m.page ? ` <span class="mg-pg">p.&nbsp;${esc(m.page)}</span>` : ""}</p>
+      <div class="mg-note" style="--tilt:${tilt}deg">${m.note ? `${ARROW}<span>${spoil(m.note)}</span>` : `<span class="mg-star">✶</span>`}</div>
     </div>`;
+    return m.spoiler ? spoilBlock(row, "This quote") : row;
+  }
+
+  function review(b) {
+    const html = b.review.split(/\n{2,}/).map(p => `<p class="bk-note">${spoil(p).replace(/\n/g, "<br>")}</p>`).join("");
+    return b.reviewSpoiler ? spoilBlock(html, "My review") : html;
   }
 
   /* ---------- the open-book card ---------- */
@@ -84,14 +97,24 @@
         <div class="bk-right">
           ${b.status === "rec" || showWhy
             ? `<div class="bk-kicker">Why I should read it</div><p class="bk-note ${b.why ? "" : "dim"}">${esc(b.why || "No reason given. A mystery recommendation.")}</p>`
-            : b.review ? `<div class="bk-kicker">My notes</div>${b.review.split(/\n{2,}/).map(p => `<p class="bk-note">${esc(p)}</p>`).join("")}` : ""}
+            : b.review ? `<div class="bk-kicker">My review</div>${review(b)}` : ""}
           ${notes.length ? `<div class="bk-kicker mg-k">Marginalia</div><div class="mg-page">${notes.map(marginRow).join("")}</div>` : ""}
           ${!notes.length && !b.review && !(b.status === "rec" || showWhy) ? `<div class="bk-kicker">Marginalia</div><p class="bk-note dim">No notes in the margins yet.</p>` : ""}
         </div>
       </div>`;
     dlg.showModal();
   }
+  // tap (or Enter/Space) on a hidden spoiler reveals it, and doesn't also open the book underneath
+  const reveal = e => {
+    const sp = e.target.closest(".spoiler:not(.shown)");
+    if (!sp) return false;
+    e.preventDefault(); e.stopPropagation();
+    sp.classList.add("shown"); sp.removeAttribute("role"); sp.removeAttribute("aria-label"); sp.removeAttribute("tabindex");
+    return true;
+  };
+  document.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") reveal(e); });
   document.addEventListener("click", e => {
+    if (reveal(e)) return;
     const s = e.target.closest("[data-book]");
     if (s && books[s.dataset.book]) openBook(books[s.dataset.book]);
   });
@@ -182,7 +205,7 @@
     ].filter(([, l]) => l.length);
 
     // a handful of saved quotes from across the shelves, the ones with a note first, freshly shuffled each visit
-    const scraps = books.flatMap(b => margins(b).map(m => [b, m]))
+    const scraps = books.flatMap(b => margins(b).filter(m => !m.spoiler).map(m => [b, m]))
       .map(x => [x, (x[1].note ? 0 : 1) + Math.random()]).sort((a, c) => a[1] - c[1]).slice(0, 6).map(x => x[0]);
 
     el.innerHTML = `
@@ -227,9 +250,9 @@
       ${scraps.length ? `
       <h2 class="section-title"><span class="glyph">✦</span>Scribbled in the margins</h2>
       <div class="mg-slips">${scraps.map(([b, m], k) => `
-        <button class="mg-slip" data-book="${b.i}" style="--tilt:${(((hash(m.quote) % 7) - 3) * 0.6).toFixed(1)}deg">
-          <span class="mg-slip-q">${esc(m.quote)}</span>
-          ${m.note ? `<span class="mg-slip-n">${esc(m.note)}</span>` : ""}
+        <button class="mg-slip" data-book="${b.i}" aria-label="${esc(plain(m.quote))} (${esc(b.title)})" style="--tilt:${(((hash(m.quote) % 7) - 3) * 0.6).toFixed(1)}deg">
+          <span class="mg-slip-q">${spoil(m.quote)}</span>
+          ${m.note ? `<span class="mg-slip-n">${spoil(m.note)}</span>` : ""}
           <span class="mg-slip-b">${esc(b.title)} · ${esc(b.author)}${m.page ? ` · p. ${esc(m.page)}` : ""}</span>
         </button>`).join("")}</div>` : ""}`;
 

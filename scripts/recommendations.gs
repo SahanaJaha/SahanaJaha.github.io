@@ -7,7 +7,8 @@
  *    (Email with links is the fallback if Telegram isn't set up or fails.)
  * 2. The Telegram bot manages the whole Library: send a title to add a book, tap buttons to
  *    move it between shelves, rate it, favourite it, update progress; reply to a book with a
- *    note, "quote: ...", "margin: ...", or "40%". Only messages from Sahana's own chat are obeyed.
+ *    note, "quote: ...", "margin: ...", or "40%". The card's Quotes and Review buttons open each quote
+ *    and the review on their own, to rewrite, delete or hide as a spoiler. Only Sahana's own chat is obeyed.
  * 3. The Writing Desk (writing-desk.html): /draft puts a half-finished draft on the desk, /scrap
  *    crumples one into the bin, /desk lists them with buttons. Stored in data/desk.json.
  *
@@ -50,8 +51,10 @@ const HELP = [
   "• Send me any book title (or “title by author”) to add it. I find the cover; you pick the shelf.",
   "• /nightstand /devoured /someday /doorstep: open a shelf, then tap a book.",
   "• On a book: buttons move it between shelves, rate it, favourite it, or bump the progress.",
-  "• Reply to a book with a note to save it as your review, or “40%” for progress.",
+  "• Reply to a book with “review: …” (or just your thoughts) to save your review, or “40%” for progress.",
   "• Marginalia: reply to a book with “quote: the line // my note” (the note and a “p. 42” are optional). “margin: …” scribbles a note beside your latest quote; “unquote” removes it.",
+  "• Typos and accidents: tap ❝ Quotes or ✎ Review on a book. Each quote comes on its own: reply to it with the fixed version, or tap 🗑 Delete.",
+  "• Spoilers: tap 🙈 to hide a whole quote or review on the website. To hide just a few words, select them and format them as Spoiler in Telegram (or wrap them in ||double bars||).",
   "• /find title: open a book you've logged.   /goal 30: set this year's reading challenge.",
   "",
   "✒️ <b>The writing desk</b>",
@@ -244,14 +247,14 @@ function cardText(b) {
   const out = ["<b>" + esc(b.title) + "</b>" + (b.author ? "\n" + esc(b.author) : ""), "", line];
   if (b.fav) out.push("✦ a favourite");
   if (b.why) out.push("💬 <i>“" + esc(b.why.slice(0, 200)) + "”</i>");
-  if (b.review) out.push("✎ " + esc(b.review.slice(0, 300)) + (b.review.length > 300 ? "…" : ""));
+  if (b.review) out.push("✎ " + (b.reviewSpoiler ? "🙈 " : "") + hidden(b.review.slice(0, 300), b.reviewSpoiler) + (b.review.length > 300 ? "…" : ""));
   const notes = margins(b);
   if (notes.length) {
     const last = notes[notes.length - 1];
-    out.push("❝ <i>" + esc(last.quote.slice(0, 200)) + "</i>" + (last.page ? " (p. " + esc(last.page) + ")" : "") +
-      (last.note ? "\n    ✍️ " + esc(last.note.slice(0, 160)) : "") + (notes.length > 1 ? "\n    <i>+ " + (notes.length - 1) + " more in the margins</i>" : ""));
+    out.push("❝ <i>" + hidden(last.quote.slice(0, 200), last.spoiler) + "</i>" + (last.page ? " (p. " + esc(last.page) + ")" : "") +
+      (last.note ? "\n    ✍️ " + hidden(last.note.slice(0, 160), last.spoiler) : "") + (notes.length > 1 ? "\n    <i>+ " + (notes.length - 1) + " more in the margins</i>" : ""));
   }
-  out.push("", "<i>Reply with a note, “quote: … // my note”, “margin: …”, or a % to update.</i>");
+  out.push("", "<i>Reply with “review: …”, “quote: … // my note”, “margin: …”, or a % to update.</i>");
   return out.join("\n");
 }
 function cardKeyboard(b) {
@@ -260,6 +263,7 @@ function cardKeyboard(b) {
     .map(function (st) { return btn(SHELVES[st].icon + " " + SHELVES[st].short, "mv:" + id + ":" + st); }));
   if (b.status === "read") rows.push([1, 2, 3, 4, 5].map(function (n) { return btn((b.rating === n ? "●" : "") + n + "★", "rt:" + id + ":" + n); }));
   if (b.status === "reading") rows.push([btn("+10%", "pg:" + id + ":10"), btn("+25%", "pg:" + id + ":25"), btn("✓ Finished!", "mv:" + id + ":read")]);
+  rows.push([btn("❝ Quotes" + (margins(b).length ? " (" + margins(b).length + ")" : ""), "qs:" + id), btn("✎ Review", "rv:" + id)]);
   rows.push([btn(b.fav ? "✧ Unfavourite" : "✦ Favourite", "fv:" + id), btn("🗑 Remove", "rm:" + id)]);
   return rows;
 }
@@ -294,9 +298,9 @@ function poll() {
 
 // Feedback while a tap is being handled: a toast, and a "⏳ Saving…" keyboard for changes
 // (which also stops double taps). If it fails, the card gets a retry button.
-const TOAST = { dk: "Saving…", ad: "Shelving it…", mv: "Moving it…", rt: "Rating…", pg: "Updating progress…", fv: "Saving…",
+const TOAST = { qs: "Opening the margins…", rv: "Opening your review…", mq: "Saving…", rw: "Saving…", dk: "Saving…", ad: "Shelving it…", mv: "Moving it…", rt: "Rating…", pg: "Updating progress…", fv: "Saving…",
   ry: "Removing…", rc: "Filing it…", nx: "Finding the next match…", ty: "Using your spelling…", op: "Opening…", sh: "Opening the shelf…" };
-const WRITES = ["ad", "mv", "rt", "pg", "fv", "ry", "rc", "dk"];
+const WRITES = ["ad", "mv", "rt", "pg", "fv", "ry", "rc", "dk", "mq", "rw"];
 function setKeyboard(msg, rows) {
   tg("editMessageReplyMarkup", { chat_id: msg.chat.id, message_id: msg.message_id, reply_markup: { inline_keyboard: rows } });
 }
@@ -321,8 +325,27 @@ function handleUpdate(u) {
   onText(m);
 }
 
+// Telegram's own spoiler formatting (select words > Format > Spoiler) arrives as entities.
+// Keep it in the saved text as ||…||, which the website and the bot both show as hidden.
+function withSpoilers(m) {
+  let t = m.text;
+  (m.entities || []).filter(function (e) { return e.type === "spoiler"; })
+    .sort(function (a, b) { return b.offset - a.offset; })
+    .forEach(function (e) { t = t.slice(0, e.offset) + "||" + t.slice(e.offset, e.offset + e.length) + "||" + t.slice(e.offset + e.length); });
+  return t;
+}
+// Text for Telegram HTML: ||…|| becomes a Telegram spoiler; all = the whole thing is one.
+function hidden(str, all) {
+  const html = esc(str).replace(/\|\|([\s\S]+?)\|\|/g, "<tg-spoiler>$1</tg-spoiler>");
+  return all ? "<tg-spoiler>" + html.replace(/<\/?tg-spoiler>/g, "") + "</tg-spoiler>" : html;
+}
+
 function onText(m) {
-  const t = m.text.trim();
+  const t = withSpoilers(m).trim();
+  const qRef = m.reply_to_message && quoteRefFromMarkup(m.reply_to_message.reply_markup);
+  if (qRef) return rewriteQuote(qRef, t, m.reply_to_message);
+  const rvId = m.reply_to_message && reviewIdFromMarkup(m.reply_to_message.reply_markup);
+  if (rvId) return rewriteReview(rvId, t, m.reply_to_message);
   const replyId = m.reply_to_message && idFromMarkup(m.reply_to_message.reply_markup);
   if (replyId) return onReplyToBook(replyId, t, m.reply_to_message);
   const draftId = m.reply_to_message && draftIdFromMarkup(m.reply_to_message.reply_markup);
@@ -344,16 +367,21 @@ function onText(m) {
 // Marginalia: b.margins = [{ quote, note, page }]. An old single b.quote is folded in the first time it's touched.
 function margins(b) { return (b.quote ? [{ quote: b.quote }] : []).concat(b.margins || []); }
 function foldQuote(b) { if (b.quote) { b.margins = [{ quote: b.quote }].concat(b.margins || []); delete b.quote; } b.margins = b.margins || []; }
+const WRAPPED = /^\s*\|\|([\s\S]+)\|\|\s*$/;
 function parseQuote(text) {
+  let spoiler = false, w;
+  if ((w = WRAPPED.exec(text)) && w[1].indexOf("||") < 0) { spoiler = true; text = w[1]; }
   let quote = text, note = "", page = "";
   const split = quote.split(/\s+\/\/\s*/);
   if (split.length > 1) { quote = split[0]; note = split.slice(1).join(" // "); }
   const p = /^\s*\(?p(?:age|g)?\.?\s*(\d+)\)?[:,.]?\s+([\s\S]+)$/i.exec(quote) || /^([\s\S]+?)\s*\(?p(?:age|g)?\.?\s*(\d+)\)?\s*$/i.exec(quote);
   if (p) { if (/^\d+$/.test(p[1])) { page = p[1]; quote = p[2]; } else { quote = p[1]; page = p[2]; } }
+  if ((w = WRAPPED.exec(quote)) && w[1].indexOf("||") < 0) { spoiler = true; quote = w[1]; }
   quote = quote.trim().replace(/^["“”']+|["“”']+$/g, "").trim();
   const m = { quote: clean(quote, 600) };
   if (note.trim()) m.note = clean(note, 300);
   if (page) m.page = page;
+  if (spoiler) m.spoiler = true;
   return m;
 }
 
@@ -365,11 +393,12 @@ function onReplyToBook(id, t, cardMsg) {
     const book = findById(data, id);
     if (!book) return false;
     if ((k = /^(\d{1,3})\s*%$/.exec(t))) { book.progress = Math.min(100, +k[1]); label = "progress " + book.progress + "%"; }
-    else if ((k = /^quote:\s*([\s\S]+)/i.exec(t))) {
-      const m = parseQuote(k[1]);
+    else if ((k = /^(spoiler\s+)?quote:\s*([\s\S]+)/i.exec(t))) {
+      const m = parseQuote(k[2]);
+      if (k[1]) m.spoiler = true;
       if (!m.quote) return false;
       foldQuote(book); book.margins.push(m);
-      label = "quote added to the margins" + (m.note ? ", with your note" : "");
+      label = (m.spoiler ? "spoiler " : "") + "quote added to the margins" + (m.note ? ", with your note" : "");
     }
     else if ((k = /^(?:margin|marginalia|scribble):\s*([\s\S]+)/i.exec(t))) {
       foldQuote(book);
@@ -383,7 +412,11 @@ function onReplyToBook(id, t, cardMsg) {
       book.margins.pop(); if (!book.margins.length) delete book.margins;
       label = "last quote removed";
     }
-    else { book.review = t; label = "note saved"; }
+    else {
+      const review = t.replace(/^review:\s*/i, "").trim().slice(0, 6000);
+      if (!review) return false;
+      book.review = review; label = "review saved";
+    }
     return book;
   });
   if (!b) return done("I couldn't find that book anymore.");
@@ -397,6 +430,10 @@ function onButton(data, msg) {
   if (op === "ad" || op === "nx" || op === "ty" || op === "x") return searchButton(op, id, p[2], msg);
   if (op === "rc") return recButton(+p[1], p[2], msg);
   if (op === "dk") return deskButton(p[1], p[2], msg);
+  if (op === "qs") return listQuotes(id);
+  if (op === "rv") return showReview(id);
+  if (op === "mq") return quoteButton(id, +p[2], p[3], p[4], msg);
+  if (op === "rw") return reviewButton(id, p[2], msg);
   if (op === "sh") return listShelf(p[1]);
   if (op === "op") {
     const b = findById(loadLibrary().data, id);
@@ -432,6 +469,156 @@ function onButton(data, msg) {
   });
   if (!b) return edit(msg, "That book isn't in the library anymore.", []);
   showCard(b, msg);
+}
+
+/* ======================= fixing quotes and the review ======================= */
+// Each quote comes as its own message, keyed by book id, position and a short hash of the quote,
+// so a reply or a tap always lands on the right one even if the list has changed since.
+
+function qkey(m) {
+  return Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, m.quote || "", Utilities.Charset.UTF_8)
+    .slice(0, 3).map(function (x) { return ((x + 256) % 256).toString(16).padStart(2, "0"); }).join("");
+}
+function quoteSource(m) { return m.quote + (m.page ? " p. " + m.page : "") + (m.note ? " // " + m.note : ""); }
+function locateQuote(book, i, key) {
+  foldQuote(book);
+  if (book.margins[i] && qkey(book.margins[i]) === key) return i;
+  for (let j = 0; j < book.margins.length; j++) if (qkey(book.margins[j]) === key) return j;
+  return -1;
+}
+function quoteText(b, i) {
+  const all = margins(b), m = all[i];
+  return "❝ <b>" + esc(b.title) + "</b> · quote " + (i + 1) + " of " + all.length + (m.spoiler ? " · 🙈 hidden as a spoiler" : "") +
+    "\n\n<code>" + esc(quoteSource(m)) + "</code>" +
+    "\n\n<i>Tap the text to copy it. Reply to this message with the fixed version to rewrite it, or “note: …” to change only your note.</i>";
+}
+function quoteKeyboard(b, i) {
+  const m = margins(b)[i], d = "mq:" + bookId(b) + ":" + i + ":" + qkey(m) + ":";
+  return [[btn(m.spoiler ? "👁 Not a spoiler" : "🙈 Spoiler", d + "s"), btn("🗑 Delete", d + "d")]];
+}
+function quoteRefFromMarkup(markup) {
+  const rows = (markup && markup.inline_keyboard) || [];
+  for (let i = 0; i < rows.length; i++) for (let j = 0; j < rows[i].length; j++) {
+    const m = /^mq:([0-9a-f]{10}):(\d+):([0-9a-f]{6})/.exec(rows[i][j].callback_data || "");
+    if (m) return { id: m[1], i: +m[2], key: m[3] };
+  }
+  return null;
+}
+function listQuotes(id) {
+  const b = findById(loadLibrary().data, id);
+  if (!b) return say("That book isn't in the library anymore.");
+  const all = margins(b);
+  if (!all.length) return say("No quotes in the margins of <b>" + esc(b.title) + "</b> yet. Reply to its card with “quote: the line // my note”.");
+  say("❝ <b>" + esc(b.title) + "</b>: " + all.length + " quote" + (all.length > 1 ? "s" : "") + " in the margins" +
+    (all.length > 15 ? ", here are the latest 15" : "") + ".");
+  for (let i = Math.max(0, all.length - 15); i < all.length; i++) say(quoteText(b, i), quoteKeyboard(b, i));
+}
+function rewriteQuote(ref, t, msg) {
+  let label, k, gone = false;
+  const b = changeLibrary("fix a quote", function (data) {
+    const book = findById(data, ref.id);
+    if (!book) return false;
+    const i = locateQuote(book, ref.i, ref.key);
+    if (i < 0) { gone = true; return book; }
+    const m = book.margins[i];
+    if ((k = /^(?:note|margin):\s*([\s\S]*)/i.exec(t))) {
+      if (k[1].trim()) { m.note = clean(k[1], 300); label = "note rewritten"; } else { delete m.note; label = "note removed"; }
+    } else {
+      const fresh = parseQuote(t.replace(/^quote:\s*/i, ""));
+      if (!fresh.quote) return false;
+      if (m.spoiler) fresh.spoiler = true;
+      book.margins[i] = fresh;
+      label = "quote rewritten";
+    }
+    ref.i = i;
+    return book;
+  });
+  if (!b) return say("I couldn't find that book anymore.");
+  if (gone) return say("That quote isn't in the margins anymore. Tap ❝ Quotes on the book to see what's there now.");
+  edit(msg, quoteText(b, ref.i), quoteKeyboard(b, ref.i));
+  say("✎ " + label + " for <b>" + esc(b.title) + "</b>.");
+}
+function quoteButton(id, i, key, action, msg) {
+  if (action === "d") {
+    return setKeyboard(msg, [[btn("🗑 Yes, delete it", "mq:" + id + ":" + i + ":" + key + ":y"), btn("Keep it", "mq:" + id + ":" + i + ":" + key + ":k")]]);
+  }
+  if (action === "k") {
+    const kb = findById(loadLibrary().data, id), ki = kb ? locateQuote(kb, i, key) : -1;
+    return ki < 0 ? edit(msg, "That quote isn't in the margins anymore.", []) : edit(msg, quoteText(kb, ki), quoteKeyboard(kb, ki));
+  }
+  let gone = false, idx = i, removed;
+  const b = changeLibrary(action === "y" ? "delete a quote" : "update a quote", function (data) {
+    const book = findById(data, id);
+    if (!book) return false;
+    idx = locateQuote(book, i, key);
+    if (idx < 0) { gone = true; return book; }
+    if (action === "s") { if (book.margins[idx].spoiler) delete book.margins[idx].spoiler; else book.margins[idx].spoiler = true; }
+    if (action === "y") { removed = book.margins.splice(idx, 1)[0]; if (!book.margins.length) delete book.margins; }
+    return book;
+  });
+  if (!b) return edit(msg, "That book isn't in the library anymore.", []);
+  if (gone) return edit(msg, "That quote isn't in the margins anymore.", []);
+  if (removed) return edit(msg, "🗑 Deleted from the margins of <b>" + esc(b.title) + "</b>:\n<s>" + esc(removed.quote.slice(0, 300)) + "</s>", []);
+  edit(msg, quoteText(b, idx), quoteKeyboard(b, idx));
+}
+
+function reviewText(b) {
+  if (!b.review) return "✎ <b>" + esc(b.title) + "</b>\n\nNo review yet. Reply to this message with your review." +
+    "\n\n<i>Blank lines start new paragraphs. To hide a few words as a spoiler, select them and format them as Spoiler (or wrap them in ||double bars||).</i>";
+  return "✎ <b>" + esc(b.title) + "</b> · your review" + (b.reviewSpoiler ? " · 🙈 all hidden as a spoiler" : "") +
+    "\n\n<code>" + esc(b.review.slice(0, 3500)) + "</code>" + (b.review.length > 3500 ? "\n<i>(cut short here; the full review is saved)</i>" : "") +
+    "\n\n<i>Tap the text to copy it. Reply to this message with the new version to replace it. ||double bars|| mark words hidden as spoilers.</i>";
+}
+function reviewKeyboard(b) {
+  const id = bookId(b);
+  if (!b.review) return [[btn("✕ Close", "rw:" + id + ":x")]];
+  return [[btn(b.reviewSpoiler ? "👁 Not a spoiler" : "🙈 It's all a spoiler", "rw:" + id + ":s"), btn("🗑 Delete", "rw:" + id + ":d")]];
+}
+function reviewIdFromMarkup(markup) {
+  const rows = (markup && markup.inline_keyboard) || [];
+  for (let i = 0; i < rows.length; i++) for (let j = 0; j < rows[i].length; j++) {
+    const m = /^rw:([0-9a-f]{10})/.exec(rows[i][j].callback_data || "");
+    if (m) return m[1];
+  }
+  return null;
+}
+function showReview(id) {
+  const b = findById(loadLibrary().data, id);
+  return b ? say(reviewText(b), reviewKeyboard(b)) : say("That book isn't in the library anymore.");
+}
+function showReviewIn(id, msg) {
+  const b = findById(loadLibrary().data, id);
+  return b ? edit(msg, reviewText(b), reviewKeyboard(b)) : edit(msg, "That book isn't in the library anymore.", []);
+}
+function rewriteReview(id, t, msg) {
+  const text = t.replace(/^review:\s*/i, "").trim().slice(0, 6000);
+  if (!text) return say("That was empty, so I kept your review as it was. Tap 🗑 Delete to remove it.");
+  const b = changeLibrary("rewrite a review", function (data) {
+    const book = findById(data, id);
+    if (!book) return false;
+    book.review = text;
+    return book;
+  });
+  if (!b) return say("I couldn't find that book anymore.");
+  edit(msg, reviewText(b), reviewKeyboard(b));
+  say("✎ review saved for <b>" + esc(b.title) + "</b>.");
+}
+function reviewButton(id, action, msg) {
+  if (action === "x") return edit(msg, "✎ Closed.", []);
+  if (action === "d") return setKeyboard(msg, [[btn("🗑 Yes, delete my review", "rw:" + id + ":y"), btn("Keep it", "rw:" + id + ":k")]]);
+  if (action === "k") return showReviewIn(id, msg);
+  let old;
+  const b = changeLibrary(action === "y" ? "delete a review" : "update a review", function (data) {
+    const book = findById(data, id);
+    if (!book) return false;
+    if (action === "s") { if (book.reviewSpoiler) delete book.reviewSpoiler; else book.reviewSpoiler = true; }
+    if (action === "y") { old = book.review; delete book.review; delete book.reviewSpoiler; }
+    return book;
+  });
+  if (!b) return edit(msg, "That book isn't in the library anymore.", []);
+  if (action === "y") return edit(msg, "🗑 Deleted your review of <b>" + esc(b.title) + "</b>." +
+    (old ? "\n\nIn case that was an accident, here it is to copy back:\n<code>" + esc(old.slice(0, 3500)) + "</code>" : ""), []);
+  edit(msg, reviewText(b), reviewKeyboard(b));
 }
 
 function moveTo(book, status) {

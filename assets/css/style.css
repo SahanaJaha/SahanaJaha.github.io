@@ -1559,3 +1559,19 @@ button.chip.on { background: var(--crimson); color: #fff; border-color: var(--cr
 .bl-pager a.newer { text-align: right; margin-left: auto; }
 .bl-pager small { font-family: var(--mono); font-size: .64rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ember); }
 @media (max-width: 680px) { .bl-top { grid-template-columns: 1fr; } .bl-body { font-size: 1.12rem; } }
+
+/* ---------- spoilers (Library: quotes, notes and reviews) ---------- */
+.spoiler { cursor: pointer; border-radius: 4px; }
+.spoiler:not(.block) { background: rgba(146, 34, 53, .14); box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: 0 2px; }
+.spoiler:not(.shown) .sp-t { filter: blur(5px); user-select: none; -webkit-user-select: none; transition: filter .35s ease; }
+.spoiler:not(.shown):hover .sp-t { filter: blur(4px); }
+.spoiler.shown { cursor: auto; background: none; }
+.spoiler:focus-visible { outline: 2px solid #a3283d; outline-offset: 2px; }
+.spoiler.block { position: relative; display: block; margin: 4px 0 2px; }
+.spoiler.block:not(.shown) { min-height: 64px; padding: 8px; border: 1px dashed rgba(146, 34, 53, .45); background: rgba(146, 34, 53, .05); }
+.spoiler.block:not(.shown) .sp-t { opacity: .55; max-height: 9em; overflow: hidden; pointer-events: none; }
+.sp-warn { position: absolute; z-index: 1; inset: 0; display: grid; place-content: center; padding: 8px; text-align: center;
+  font-family: var(--mono); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: #8e1a2e; }
+.sp-warn i { margin-right: 4px; }
+.spoiler.block.shown .sp-warn { display: none; }
+.mg-page > .spoiler.block { margin: 0; }
