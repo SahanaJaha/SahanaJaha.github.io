@@ -131,6 +131,13 @@
       "status": "reading",
       "started": "2026-12-17",
       "progress": 30
+    },
+    {
+      "title": "Giovanni's Room",
+      "author": "James Baldwin",
+      "cover": "https://covers.openlibrary.org/b/id/97395-L.jpg",
+      "pages": 224,
+      "status": "want"
     }
   ]
 }
