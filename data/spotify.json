@@ -2,29 +2,29 @@
   "configured": true,
   "timezone": "Asia/Kolkata",
   "songOfTheDay": {
-    "id": "3N3Nnen10nAgS5zXGf1GdI",
-    "name": "Smells Like Teen Spirit",
-    "artists": "Stevie Howie",
-    "album": "Smells Like Teen Spirit",
-    "image": "https://i.scdn.co/image/ab67616d00001e02c63e247ae7faef0b62db5b95",
-    "url": "https://open.spotify.com/track/3N3Nnen10nAgS5zXGf1GdI",
-    "ms": 200000,
+    "id": "4ZtFanR9U6ndgddUvNcjcG",
+    "name": "good 4 u",
+    "artists": "Olivia Rodrigo",
+    "album": "SOUR",
+    "image": "https://i.scdn.co/image/ab67616d00001e02a91c10fe9472d9bd89802e5a",
+    "url": "https://open.spotify.com/track/4ZtFanR9U6ndgddUvNcjcG",
+    "ms": 178146,
     "year": 2021,
-    "plays": 3,
-    "day": "2026-12-15",
-    "isToday": false
+    "plays": 1,
+    "day": "2026-12-18",
+    "isToday": true
   },
-  "playsThatDay": 20,
+  "playsThatDay": 4,
   "lastPlayed": {
-    "id": "1XwRuyt6x8GHpYPqwIprMK",
-    "name": "Sad Songs",
-    "artists": "Kyd the Band",
-    "album": "Sad Songs",
-    "image": "https://i.scdn.co/image/ab67616d00001e027f7631fe49bd774aba4414ab",
-    "url": "https://open.spotify.com/track/1XwRuyt6x8GHpYPqwIprMK",
-    "ms": 181383,
-    "year": 2017,
-    "at": "2026-12-15T13:38:03+00:00"
+    "id": "4ZtFanR9U6ndgddUvNcjcG",
+    "name": "good 4 u",
+    "artists": "Olivia Rodrigo",
+    "album": "SOUR",
+    "image": "https://i.scdn.co/image/ab67616d00001e02a91c10fe9472d9bd89802e5a",
+    "url": "https://open.spotify.com/track/4ZtFanR9U6ndgddUvNcjcG",
+    "ms": 178146,
+    "year": 2021,
+    "at": "2026-12-18T06:09:21+00:00"
   },
   "topMonth": [
     {
@@ -78,16 +78,6 @@
       "year": 2017
     },
     {
-      "id": "0h78aUioYgVDewTD1CWqnN",
-      "name": "Thanatos",
-      "artists": "The Grass Museum",
-      "album": "Tria",
-      "image": "https://i.scdn.co/image/ab67616d00001e02f49068f705375d54c529094e",
-      "url": "https://open.spotify.com/track/0h78aUioYgVDewTD1CWqnN",
-      "ms": 275213,
-      "year": 2025
-    },
-    {
       "id": "5CZ40GBx1sQ9agT82CLQCT",
       "name": "traitor",
       "artists": "Olivia Rodrigo",
@@ -108,16 +98,6 @@
       "year": 2021
     },
     {
-      "id": "3cohjFTLMRmx8xQbd5dpX5",
-      "name": "Quitter",
-      "artists": "Cameron Whitcomb",
-      "album": "The Hard Way",
-      "image": "https://i.scdn.co/image/ab67616d00001e0272eb0e312f95b00c528a91c3",
-      "url": "https://open.spotify.com/track/3cohjFTLMRmx8xQbd5dpX5",
-      "ms": 161285,
-      "year": 2025
-    },
-    {
       "id": "6T4nmPgRs3yT7rXb4ONcIR",
       "name": "Don't Go",
       "artists": "YUNGBLUD",
@@ -126,6 +106,26 @@
       "url": "https://open.spotify.com/track/6T4nmPgRs3yT7rXb4ONcIR",
       "ms": 149672,
       "year": 2022
+    },
+    {
+      "id": "0Bk4UjGoO5RLjPnGq19lw5",
+      "name": "Oh Sh!t",
+      "artists": "7evin7ins",
+      "album": "Oh Sh!t",
+      "image": "https://i.scdn.co/image/ab67616d00001e026fa416208142703132ae5b67",
+      "url": "https://open.spotify.com/track/0Bk4UjGoO5RLjPnGq19lw5",
+      "ms": 186847,
+      "year": 2021
+    },
+    {
+      "id": "0UqDHyajhOTknbgj1IjuNM",
+      "name": "Girl With One Eye",
+      "artists": "Florence + The Machine",
+      "album": "Lungs (Deluxe Version)",
+      "image": "https://i.scdn.co/image/ab67616d00001e02003f81b1f4246362638e682d",
+      "url": "https://open.spotify.com/track/0UqDHyajhOTknbgj1IjuNM",
+      "ms": 218613,
+      "year": 2009
     }
   ],
   "topAllTime": [
@@ -247,14 +247,14 @@
       "url": "https://open.spotify.com/artist/5NhgsV7qPWHZqYEMKzbYvo"
     },
     {
-      "name": "Cameron Whitcomb",
-      "image": "https://i.scdn.co/image/ab67616100005174bca91af2352030d5f1cc32be",
-      "url": "https://open.spotify.com/artist/6dhXvR5MsnlwYguRuqoapR"
-    },
-    {
       "name": "Halsey",
       "image": "https://i.scdn.co/image/ab6761610000517415136101a0f63f0b2800b9dc",
       "url": "https://open.spotify.com/artist/26VFTg2z8YR0cCuwLzESi2"
+    },
+    {
+      "name": "Sabrina Carpenter",
+      "image": "https://i.scdn.co/image/ab6761610000517478e45cfa4697ce3c437cb455",
+      "url": "https://open.spotify.com/artist/74KM79TiuVKeVCqs8QtB0B"
     }
   ],
   "wheel": [
@@ -532,7 +532,7 @@
     11,
     2,
     0,
-    9,
+    13,
     22,
     14,
     16,
@@ -546,8 +546,8 @@
     19,
     43
   ],
-  "minutes": 1050,
-  "listeningDays": 18,
+  "minutes": 1064,
+  "listeningDays": 19,
   "historyDays": 30,
   "historySince": "2026-11-25",
   "avgYear": 2020,
@@ -556,5 +556,5 @@
     "2010s": 7,
     "2020s": 37
   },
-  "updated": "2026-12-18T06:00:52+00:00"
+  "updated": "2026-12-18T07:00:48+00:00"
 }
