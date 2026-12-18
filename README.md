@@ -16,7 +16,8 @@ GitHub Pages serves the `master` branch as it is, so pushing to `master` publish
 | Side-Quests | `side-quests.html` | Academic side projects |
 | Courses | `courses.html` | Courses taken, with study guides and notes from `resources/` |
 | Poetry | `poetry.html` | Poems, from `data/poems.json` |
-| Writing Desk | `writing-desk.html` | Typewriter, drafts and scrolls, plus private tools (to-do list, study hourglass, ideas notebook) |
+| Desk (menu) | [`/daily-rituals/`](https://sahanajaha.github.io/daily-rituals/) | Private planner dashboard, its own repo `daily-rituals`. Visitors see a "private room" notice |
+| Writing Desk | `writing-desk.html` | Typewriter, drafts and scrolls. Off the menu; reached from the Poetry page |
 | Library | `library.html` | Reading log, shelves, marginalia, reviews and visitor recommendations |
 | Thoughts | `thoughts.html` | Reading blog about papers, written in `blog/blog.tex` |
 | Listening | `listening.html` | Spotify listening history |
