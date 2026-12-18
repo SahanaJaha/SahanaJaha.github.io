@@ -131,7 +131,12 @@
       "status": "read",
       "started": "2026-12-17",
       "finished": "2026-12-19",
-      "rating": 4
+      "rating": 4,
+      "margins": [
+        {
+          "quote": "She hesitated; touching someone meant giving part of herself away, a piece she never got back."
+        }
+      ]
     },
     {
       "title": "Giovanni's Room",
