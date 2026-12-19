@@ -2,29 +2,29 @@
   "configured": true,
   "timezone": "Asia/Kolkata",
   "songOfTheDay": {
-    "id": "7ogpGbKc4Io6NCU6ydxXwZ",
-    "name": "FEVER DREAM",
-    "artists": "Alex Warren",
-    "album": "FEVER DREAM",
-    "image": "https://i.scdn.co/image/ab67616d00001e02867f5a2310b84cf508f9764b",
-    "url": "https://open.spotify.com/track/7ogpGbKc4Io6NCU6ydxXwZ",
-    "ms": 153430,
-    "year": 2026,
+    "id": "7G8EmDx7L5zRHb6rBJDqEG",
+    "name": "UNETHICAL",
+    "artists": "Faouzia",
+    "album": "FILM NOIR",
+    "image": "https://i.scdn.co/image/ab67616d00001e026224a61efd4fe783c1832bd7",
+    "url": "https://open.spotify.com/track/7G8EmDx7L5zRHb6rBJDqEG",
+    "ms": 219864,
+    "year": 2025,
     "plays": 1,
     "day": "2026-12-19",
     "isToday": true
   },
-  "playsThatDay": 1,
+  "playsThatDay": 3,
   "lastPlayed": {
-    "id": "7ogpGbKc4Io6NCU6ydxXwZ",
-    "name": "FEVER DREAM",
-    "artists": "Alex Warren",
-    "album": "FEVER DREAM",
-    "image": "https://i.scdn.co/image/ab67616d00001e02867f5a2310b84cf508f9764b",
-    "url": "https://open.spotify.com/track/7ogpGbKc4Io6NCU6ydxXwZ",
-    "ms": 153430,
-    "year": 2026,
-    "at": "2026-12-19T15:32:44+00:00"
+    "id": "7G8EmDx7L5zRHb6rBJDqEG",
+    "name": "UNETHICAL",
+    "artists": "Faouzia",
+    "album": "FILM NOIR",
+    "image": "https://i.scdn.co/image/ab67616d00001e026224a61efd4fe783c1832bd7",
+    "url": "https://open.spotify.com/track/7G8EmDx7L5zRHb6rBJDqEG",
+    "ms": 219864,
+    "year": 2025,
+    "at": "2026-12-19T17:33:56+00:00"
   },
   "topMonth": [
     {
@@ -542,11 +542,11 @@
     21,
     17,
     23,
-    14,
+    15,
     19,
-    43
+    44
   ],
-  "minutes": 1069,
+  "minutes": 1076,
   "listeningDays": 20,
   "historyDays": 30,
   "historySince": "2026-11-25",
@@ -556,5 +556,5 @@
     "2010s": 6,
     "2020s": 39
   },
-  "updated": "2026-12-19T17:00:52+00:00"
+  "updated": "2026-12-19T17:34:54+00:00"
 }
