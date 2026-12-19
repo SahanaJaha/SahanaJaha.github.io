@@ -2,29 +2,29 @@
   "configured": true,
   "timezone": "Asia/Kolkata",
   "songOfTheDay": {
-    "id": "4ZtFanR9U6ndgddUvNcjcG",
-    "name": "good 4 u",
-    "artists": "Olivia Rodrigo",
-    "album": "SOUR",
-    "image": "https://i.scdn.co/image/ab67616d00001e02a91c10fe9472d9bd89802e5a",
-    "url": "https://open.spotify.com/track/4ZtFanR9U6ndgddUvNcjcG",
-    "ms": 178146,
-    "year": 2021,
+    "id": "7ogpGbKc4Io6NCU6ydxXwZ",
+    "name": "FEVER DREAM",
+    "artists": "Alex Warren",
+    "album": "FEVER DREAM",
+    "image": "https://i.scdn.co/image/ab67616d00001e02867f5a2310b84cf508f9764b",
+    "url": "https://open.spotify.com/track/7ogpGbKc4Io6NCU6ydxXwZ",
+    "ms": 153430,
+    "year": 2026,
     "plays": 1,
-    "day": "2026-12-18",
-    "isToday": false
+    "day": "2026-12-19",
+    "isToday": true
   },
-  "playsThatDay": 4,
+  "playsThatDay": 1,
   "lastPlayed": {
-    "id": "4ZtFanR9U6ndgddUvNcjcG",
-    "name": "good 4 u",
-    "artists": "Olivia Rodrigo",
-    "album": "SOUR",
-    "image": "https://i.scdn.co/image/ab67616d00001e02a91c10fe9472d9bd89802e5a",
-    "url": "https://open.spotify.com/track/4ZtFanR9U6ndgddUvNcjcG",
-    "ms": 178146,
-    "year": 2021,
-    "at": "2026-12-18T06:09:21+00:00"
+    "id": "7ogpGbKc4Io6NCU6ydxXwZ",
+    "name": "FEVER DREAM",
+    "artists": "Alex Warren",
+    "album": "FEVER DREAM",
+    "image": "https://i.scdn.co/image/ab67616d00001e02867f5a2310b84cf508f9764b",
+    "url": "https://open.spotify.com/track/7ogpGbKc4Io6NCU6ydxXwZ",
+    "ms": 153430,
+    "year": 2026,
+    "at": "2026-12-19T15:32:44+00:00"
   },
   "topMonth": [
     {
@@ -532,7 +532,7 @@
     11,
     2,
     0,
-    13,
+    14,
     22,
     14,
     16,
@@ -542,12 +542,12 @@
     21,
     17,
     23,
-    13,
+    14,
     19,
     43
   ],
-  "minutes": 1064,
-  "listeningDays": 19,
+  "minutes": 1069,
+  "listeningDays": 20,
   "historyDays": 30,
   "historySince": "2026-11-25",
   "avgYear": 2020,
@@ -556,5 +556,5 @@
     "2010s": 7,
     "2020s": 37
   },
-  "updated": "2026-12-19T06:00:47+00:00"
+  "updated": "2026-12-19T16:00:55+00:00"
 }
