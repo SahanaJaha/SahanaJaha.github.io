@@ -204,6 +204,13 @@
       "author": "Rioghnach Robinson",
       "cover": "https://covers.openlibrary.org/b/id/15266042-L.jpg",
       "status": "want"
+    },
+    {
+      "title": "Dracula",
+      "author": "Bram Stoker",
+      "cover": "https://covers.openlibrary.org/b/id/12216503-L.jpg",
+      "pages": 384,
+      "status": "want"
     }
   ]
 }
