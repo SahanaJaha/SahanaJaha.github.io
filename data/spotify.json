@@ -474,11 +474,6 @@
       "artists": "Madds Buckley"
     },
     {
-      "id": "5JiU3gLHz9AvUnrhXgOmos",
-      "name": "Risk",
-      "artists": "Gracie Abrams"
-    },
-    {
       "id": "7fHoIcqmjrcpPYvv1iaZk1",
       "name": "Money Game, Pt. 2",
       "artists": "Ren"
@@ -507,6 +502,11 @@
       "id": "78qd8dvwea0Gosb6Fe6j3k",
       "name": "Boss Bitch",
       "artists": "Doja Cat"
+    },
+    {
+      "id": "7vn2QEYFYJb1OGuDRKKARO",
+      "name": "Don’t Play",
+      "artists": "Halsey"
     }
   ],
   "repeat": {
@@ -556,5 +556,5 @@
     "2010s": 7,
     "2020s": 37
   },
-  "updated": "2026-12-18T19:00:51+00:00"
+  "updated": "2026-12-19T06:00:47+00:00"
 }
