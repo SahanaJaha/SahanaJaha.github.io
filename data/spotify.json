@@ -550,11 +550,11 @@
   "listeningDays": 21,
   "historyDays": 30,
   "historySince": "2026-11-25",
-  "avgYear": 2021,
+  "avgYear": 2022,
   "decades": {
-    "2000s": 3,
+    "2000s": 2,
     "2010s": 6,
-    "2020s": 41
+    "2020s": 42
   },
-  "updated": "2026-12-20T17:00:52+00:00"
+  "updated": "2026-12-20T18:00:48+00:00"
 }
