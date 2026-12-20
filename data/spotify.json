@@ -2,29 +2,29 @@
   "configured": true,
   "timezone": "Asia/Kolkata",
   "songOfTheDay": {
-    "id": "26IcdlOCsTqGgNsKHfluLA",
-    "name": "Come Over (Again)",
-    "artists": "Crawlers",
-    "album": "The Mess We Seem To Make (Deluxe)",
-    "image": "https://i.scdn.co/image/ab67616d00001e02eca9d7553fb57cb99cb6f346",
-    "url": "https://open.spotify.com/track/26IcdlOCsTqGgNsKHfluLA",
-    "ms": 253749,
-    "year": 2024,
-    "plays": 1,
+    "id": "7n4Kzq0CgTgncIESQDDqzj",
+    "name": "Elements",
+    "artists": "John Michael Howell, ZVC",
+    "album": "The Poet",
+    "image": "https://i.scdn.co/image/ab67616d00001e029764f96dca17237be07d383b",
+    "url": "https://open.spotify.com/track/7n4Kzq0CgTgncIESQDDqzj",
+    "ms": 160816,
+    "year": 2026,
+    "plays": 2,
     "day": "2026-12-20",
     "isToday": true
   },
-  "playsThatDay": 12,
+  "playsThatDay": 19,
   "lastPlayed": {
-    "id": "26IcdlOCsTqGgNsKHfluLA",
-    "name": "Come Over (Again)",
-    "artists": "Crawlers",
-    "album": "The Mess We Seem To Make (Deluxe)",
-    "image": "https://i.scdn.co/image/ab67616d00001e02eca9d7553fb57cb99cb6f346",
-    "url": "https://open.spotify.com/track/26IcdlOCsTqGgNsKHfluLA",
-    "ms": 253749,
-    "year": 2024,
-    "at": "2026-12-20T08:01:58+00:00"
+    "id": "1ZhtRLtq2QARwRWirCoOxh",
+    "name": "Home",
+    "artists": "Kaiya Gamble",
+    "album": "Home",
+    "image": "https://i.scdn.co/image/ab67616d00001e02c866cd7aa9a80c15a9ff54ee",
+    "url": "https://open.spotify.com/track/1ZhtRLtq2QARwRWirCoOxh",
+    "ms": 189881,
+    "year": 2026,
+    "at": "2026-12-20T11:21:10+00:00"
   },
   "topMonth": [
     {
@@ -535,9 +535,9 @@
     23,
     24,
     15,
-    16,
+    17,
     6,
-    14,
+    20,
     18,
     21,
     17,
@@ -546,7 +546,7 @@
     19,
     45
   ],
-  "minutes": 1120,
+  "minutes": 1143,
   "listeningDays": 21,
   "historyDays": 30,
   "historySince": "2026-11-25",
@@ -556,5 +556,5 @@
     "2010s": 6,
     "2020s": 40
   },
-  "updated": "2026-12-20T09:01:02+00:00"
+  "updated": "2026-12-20T12:00:47+00:00"
 }
