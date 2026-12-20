@@ -2,29 +2,29 @@
   "configured": true,
   "timezone": "Asia/Kolkata",
   "songOfTheDay": {
-    "id": "7G8EmDx7L5zRHb6rBJDqEG",
-    "name": "UNETHICAL",
-    "artists": "Faouzia",
-    "album": "FILM NOIR",
-    "image": "https://i.scdn.co/image/ab67616d00001e026224a61efd4fe783c1832bd7",
-    "url": "https://open.spotify.com/track/7G8EmDx7L5zRHb6rBJDqEG",
-    "ms": 219864,
+    "id": "6wHpLMmp98aHcV8L1JFrj8",
+    "name": "Eternity",
+    "artists": "Alex Warren",
+    "album": "You'll Be Alright, Kid",
+    "image": "https://i.scdn.co/image/ab67616d00001e02d6371b93dc556ff52b4cd945",
+    "url": "https://open.spotify.com/track/6wHpLMmp98aHcV8L1JFrj8",
+    "ms": 189553,
     "year": 2025,
     "plays": 1,
     "day": "2026-12-19",
     "isToday": false
   },
-  "playsThatDay": 3,
+  "playsThatDay": 4,
   "lastPlayed": {
-    "id": "7G8EmDx7L5zRHb6rBJDqEG",
-    "name": "UNETHICAL",
-    "artists": "Faouzia",
-    "album": "FILM NOIR",
-    "image": "https://i.scdn.co/image/ab67616d00001e026224a61efd4fe783c1832bd7",
-    "url": "https://open.spotify.com/track/7G8EmDx7L5zRHb6rBJDqEG",
-    "ms": 219864,
+    "id": "6wHpLMmp98aHcV8L1JFrj8",
+    "name": "Eternity",
+    "artists": "Alex Warren",
+    "album": "You'll Be Alright, Kid",
+    "image": "https://i.scdn.co/image/ab67616d00001e02d6371b93dc556ff52b4cd945",
+    "url": "https://open.spotify.com/track/6wHpLMmp98aHcV8L1JFrj8",
+    "ms": 189553,
     "year": 2025,
-    "at": "2026-12-19T17:33:56+00:00"
+    "at": "2026-12-19T17:36:11+00:00"
   },
   "topMonth": [
     {
@@ -544,9 +544,9 @@
     23,
     15,
     19,
-    44
+    45
   ],
-  "minutes": 1076,
+  "minutes": 1079,
   "listeningDays": 20,
   "historyDays": 30,
   "historySince": "2026-11-25",
@@ -556,5 +556,5 @@
     "2010s": 6,
     "2020s": 39
   },
-  "updated": "2026-12-19T19:00:50+00:00"
+  "updated": "2026-12-20T06:00:47+00:00"
 }
