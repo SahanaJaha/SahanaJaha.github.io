@@ -14,17 +14,17 @@
     "day": "2026-12-20",
     "isToday": true
   },
-  "playsThatDay": 25,
+  "playsThatDay": 27,
   "lastPlayed": {
-    "id": "1mWcEvZfhCzJQOBE33mvwD",
-    "name": "Chosen One",
-    "artists": "John Michael Howell, ZVC",
-    "album": "Chosen One",
-    "image": "https://i.scdn.co/image/ab67616d00001e02b1c2722e22aa07775701ad22",
-    "url": "https://open.spotify.com/track/1mWcEvZfhCzJQOBE33mvwD",
-    "ms": 137094,
+    "id": "4BmhjNFYM7AQPfcRKbrSfi",
+    "name": "Goodbye To A Lover Again",
+    "artists": "Isak Danielson",
+    "album": "Goodbye To A Lover Again",
+    "image": "https://i.scdn.co/image/ab67616d00001e02952c5763a673ab37847f703b",
+    "url": "https://open.spotify.com/track/4BmhjNFYM7AQPfcRKbrSfi",
+    "ms": 139484,
     "year": 2026,
-    "at": "2026-12-20T15:58:03+00:00"
+    "at": "2026-12-20T16:03:05+00:00"
   },
   "topMonth": [
     {
@@ -542,11 +542,11 @@
     21,
     17,
     23,
-    21,
+    23,
     19,
     45
   ],
-  "minutes": 1162,
+  "minutes": 1167,
   "listeningDays": 21,
   "historyDays": 30,
   "historySince": "2026-11-25",
@@ -556,5 +556,5 @@
     "2010s": 6,
     "2020s": 41
   },
-  "updated": "2026-12-20T16:00:47+00:00"
+  "updated": "2026-12-20T17:00:52+00:00"
 }
