@@ -2,29 +2,29 @@
   "configured": true,
   "timezone": "Asia/Kolkata",
   "songOfTheDay": {
-    "id": "0vmUZAiDbtVz2IF81LXK3I",
-    "name": "Hand Me Down",
-    "artists": "CON THE ARTIST",
-    "album": "THIS IS A BREAKUP ALBUM",
-    "image": "https://i.scdn.co/image/ab67616d00001e025210e376029441c79a86276f",
-    "url": "https://open.spotify.com/track/0vmUZAiDbtVz2IF81LXK3I",
-    "ms": 221666,
-    "year": 2026,
+    "id": "26IcdlOCsTqGgNsKHfluLA",
+    "name": "Come Over (Again)",
+    "artists": "Crawlers",
+    "album": "The Mess We Seem To Make (Deluxe)",
+    "image": "https://i.scdn.co/image/ab67616d00001e02eca9d7553fb57cb99cb6f346",
+    "url": "https://open.spotify.com/track/26IcdlOCsTqGgNsKHfluLA",
+    "ms": 253749,
+    "year": 2024,
     "plays": 1,
     "day": "2026-12-20",
     "isToday": true
   },
-  "playsThatDay": 11,
+  "playsThatDay": 12,
   "lastPlayed": {
-    "id": "0vmUZAiDbtVz2IF81LXK3I",
-    "name": "Hand Me Down",
-    "artists": "CON THE ARTIST",
-    "album": "THIS IS A BREAKUP ALBUM",
-    "image": "https://i.scdn.co/image/ab67616d00001e025210e376029441c79a86276f",
-    "url": "https://open.spotify.com/track/0vmUZAiDbtVz2IF81LXK3I",
-    "ms": 221666,
-    "year": 2026,
-    "at": "2026-12-20T06:39:25+00:00"
+    "id": "26IcdlOCsTqGgNsKHfluLA",
+    "name": "Come Over (Again)",
+    "artists": "Crawlers",
+    "album": "The Mess We Seem To Make (Deluxe)",
+    "image": "https://i.scdn.co/image/ab67616d00001e02eca9d7553fb57cb99cb6f346",
+    "url": "https://open.spotify.com/track/26IcdlOCsTqGgNsKHfluLA",
+    "ms": 253749,
+    "year": 2024,
+    "at": "2026-12-20T08:01:58+00:00"
   },
   "topMonth": [
     {
@@ -534,7 +534,7 @@
     0,
     23,
     24,
-    14,
+    15,
     16,
     6,
     14,
@@ -546,7 +546,7 @@
     19,
     45
   ],
-  "minutes": 1116,
+  "minutes": 1120,
   "listeningDays": 21,
   "historyDays": 30,
   "historySince": "2026-11-25",
@@ -556,5 +556,5 @@
     "2010s": 6,
     "2020s": 39
   },
-  "updated": "2026-12-20T07:00:50+00:00"
+  "updated": "2026-12-20T08:41:20+00:00"
 }
