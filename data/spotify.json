@@ -2,29 +2,29 @@
   "configured": true,
   "timezone": "Asia/Kolkata",
   "songOfTheDay": {
-    "id": "6wHpLMmp98aHcV8L1JFrj8",
-    "name": "Eternity",
-    "artists": "Alex Warren",
-    "album": "You'll Be Alright, Kid",
-    "image": "https://i.scdn.co/image/ab67616d00001e02d6371b93dc556ff52b4cd945",
-    "url": "https://open.spotify.com/track/6wHpLMmp98aHcV8L1JFrj8",
-    "ms": 189553,
-    "year": 2025,
+    "id": "0vmUZAiDbtVz2IF81LXK3I",
+    "name": "Hand Me Down",
+    "artists": "CON THE ARTIST",
+    "album": "THIS IS A BREAKUP ALBUM",
+    "image": "https://i.scdn.co/image/ab67616d00001e025210e376029441c79a86276f",
+    "url": "https://open.spotify.com/track/0vmUZAiDbtVz2IF81LXK3I",
+    "ms": 221666,
+    "year": 2026,
     "plays": 1,
-    "day": "2026-12-19",
-    "isToday": false
+    "day": "2026-12-20",
+    "isToday": true
   },
-  "playsThatDay": 4,
+  "playsThatDay": 11,
   "lastPlayed": {
-    "id": "6wHpLMmp98aHcV8L1JFrj8",
-    "name": "Eternity",
-    "artists": "Alex Warren",
-    "album": "You'll Be Alright, Kid",
-    "image": "https://i.scdn.co/image/ab67616d00001e02d6371b93dc556ff52b4cd945",
-    "url": "https://open.spotify.com/track/6wHpLMmp98aHcV8L1JFrj8",
-    "ms": 189553,
-    "year": 2025,
-    "at": "2026-12-19T17:36:11+00:00"
+    "id": "0vmUZAiDbtVz2IF81LXK3I",
+    "name": "Hand Me Down",
+    "artists": "CON THE ARTIST",
+    "album": "THIS IS A BREAKUP ALBUM",
+    "image": "https://i.scdn.co/image/ab67616d00001e025210e376029441c79a86276f",
+    "url": "https://open.spotify.com/track/0vmUZAiDbtVz2IF81LXK3I",
+    "ms": 221666,
+    "year": 2026,
+    "at": "2026-12-20T06:39:25+00:00"
   },
   "topMonth": [
     {
@@ -108,6 +108,16 @@
       "year": 2022
     },
     {
+      "id": "7G8EmDx7L5zRHb6rBJDqEG",
+      "name": "UNETHICAL",
+      "artists": "Faouzia",
+      "album": "FILM NOIR",
+      "image": "https://i.scdn.co/image/ab67616d00001e026224a61efd4fe783c1832bd7",
+      "url": "https://open.spotify.com/track/7G8EmDx7L5zRHb6rBJDqEG",
+      "ms": 219864,
+      "year": 2025
+    },
+    {
       "id": "0Bk4UjGoO5RLjPnGq19lw5",
       "name": "Oh Sh!t",
       "artists": "7evin7ins",
@@ -116,16 +126,6 @@
       "url": "https://open.spotify.com/track/0Bk4UjGoO5RLjPnGq19lw5",
       "ms": 186847,
       "year": 2021
-    },
-    {
-      "id": "0UqDHyajhOTknbgj1IjuNM",
-      "name": "Girl With One Eye",
-      "artists": "Florence + The Machine",
-      "album": "Lungs (Deluxe Version)",
-      "image": "https://i.scdn.co/image/ab67616d00001e02003f81b1f4246362638e682d",
-      "url": "https://open.spotify.com/track/0UqDHyajhOTknbgj1IjuNM",
-      "ms": 218613,
-      "year": 2009
     }
   ],
   "topAllTime": [
@@ -532,8 +532,8 @@
     11,
     2,
     0,
-    14,
-    22,
+    23,
+    24,
     14,
     16,
     6,
@@ -546,15 +546,15 @@
     19,
     45
   ],
-  "minutes": 1079,
-  "listeningDays": 20,
+  "minutes": 1116,
+  "listeningDays": 21,
   "historyDays": 30,
   "historySince": "2026-11-25",
-  "avgYear": 2020,
+  "avgYear": 2021,
   "decades": {
     "2000s": 5,
     "2010s": 6,
     "2020s": 39
   },
-  "updated": "2026-12-20T06:00:47+00:00"
+  "updated": "2026-12-20T07:00:50+00:00"
 }
