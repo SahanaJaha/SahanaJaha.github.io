@@ -2,29 +2,29 @@
   "configured": true,
   "timezone": "Asia/Kolkata",
   "songOfTheDay": {
-    "id": "7n4Kzq0CgTgncIESQDDqzj",
-    "name": "Elements",
-    "artists": "John Michael Howell, ZVC",
-    "album": "The Poet",
-    "image": "https://i.scdn.co/image/ab67616d00001e029764f96dca17237be07d383b",
-    "url": "https://open.spotify.com/track/7n4Kzq0CgTgncIESQDDqzj",
-    "ms": 160816,
-    "year": 2026,
+    "id": "0vH52Icuf6LzOFrkHE8mZG",
+    "name": "Minefields",
+    "artists": "Faouzia, John Legend",
+    "album": "CITIZENS",
+    "image": "https://i.scdn.co/image/ab67616d00001e022126320a94ec23e07e80a941",
+    "url": "https://open.spotify.com/track/0vH52Icuf6LzOFrkHE8mZG",
+    "ms": 190605,
+    "year": 2022,
     "plays": 2,
     "day": "2026-12-20",
     "isToday": true
   },
-  "playsThatDay": 19,
+  "playsThatDay": 25,
   "lastPlayed": {
-    "id": "1ZhtRLtq2QARwRWirCoOxh",
-    "name": "Home",
-    "artists": "Kaiya Gamble",
-    "album": "Home",
-    "image": "https://i.scdn.co/image/ab67616d00001e02c866cd7aa9a80c15a9ff54ee",
-    "url": "https://open.spotify.com/track/1ZhtRLtq2QARwRWirCoOxh",
-    "ms": 189881,
+    "id": "1mWcEvZfhCzJQOBE33mvwD",
+    "name": "Chosen One",
+    "artists": "John Michael Howell, ZVC",
+    "album": "Chosen One",
+    "image": "https://i.scdn.co/image/ab67616d00001e02b1c2722e22aa07775701ad22",
+    "url": "https://open.spotify.com/track/1mWcEvZfhCzJQOBE33mvwD",
+    "ms": 137094,
     "year": 2026,
-    "at": "2026-12-20T11:21:10+00:00"
+    "at": "2026-12-20T15:58:03+00:00"
   },
   "topMonth": [
     {
@@ -542,11 +542,11 @@
     21,
     17,
     23,
-    15,
+    21,
     19,
     45
   ],
-  "minutes": 1143,
+  "minutes": 1162,
   "listeningDays": 21,
   "historyDays": 30,
   "historySince": "2026-11-25",
@@ -556,5 +556,5 @@
     "2010s": 6,
     "2020s": 41
   },
-  "updated": "2026-12-20T15:00:57+00:00"
+  "updated": "2026-12-20T16:00:47+00:00"
 }
