@@ -12,7 +12,7 @@
     "year": 2022,
     "plays": 2,
     "day": "2026-12-20",
-    "isToday": true
+    "isToday": false
   },
   "playsThatDay": 27,
   "lastPlayed": {
@@ -556,5 +556,5 @@
     "2010s": 6,
     "2020s": 42
   },
-  "updated": "2026-12-20T18:00:48+00:00"
+  "updated": "2026-12-20T19:00:46+00:00"
 }
