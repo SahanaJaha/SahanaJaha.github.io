@@ -195,7 +195,8 @@
       "cover": "https://covers.openlibrary.org/b/id/6413803-L.jpg",
       "pages": 349,
       "status": "reading",
-      "started": "2026-12-21"
+      "started": "2026-12-21",
+      "progress": 10
     },
     {
       "title": "The Calamity Club",
