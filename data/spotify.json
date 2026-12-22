@@ -2,29 +2,29 @@
   "configured": true,
   "timezone": "Asia/Kolkata",
   "songOfTheDay": {
-    "id": "7n4Kzq0CgTgncIESQDDqzj",
-    "name": "Elements",
-    "artists": "John Michael Howell, ZVC",
-    "album": "The Poet",
-    "image": "https://i.scdn.co/image/ab67616d00001e029764f96dca17237be07d383b",
-    "url": "https://open.spotify.com/track/7n4Kzq0CgTgncIESQDDqzj",
-    "ms": 160816,
-    "year": 2026,
-    "plays": 2,
-    "day": "2026-12-22",
+    "id": "1rOlTL4pKQ9Y1fURua4AJR",
+    "name": "My Body Is a Cage",
+    "artists": "Arcade Fire",
+    "album": "Neon Bible",
+    "image": "https://i.scdn.co/image/ab67616d00001e029e0e42aa866e5fa167b19608",
+    "url": "https://open.spotify.com/track/1rOlTL4pKQ9Y1fURua4AJR",
+    "ms": 287240,
+    "year": 2007,
+    "plays": 1,
+    "day": "2026-12-23",
     "isToday": true
   },
-  "playsThatDay": 15,
+  "playsThatDay": 4,
   "lastPlayed": {
-    "id": "0vH52Icuf6LzOFrkHE8mZG",
-    "name": "Minefields",
-    "artists": "Faouzia, John Legend",
-    "album": "CITIZENS",
-    "image": "https://i.scdn.co/image/ab67616d00001e022126320a94ec23e07e80a941",
-    "url": "https://open.spotify.com/track/0vH52Icuf6LzOFrkHE8mZG",
-    "ms": 190605,
-    "year": 2022,
-    "at": "2026-12-22T17:57:16+00:00"
+    "id": "1rOlTL4pKQ9Y1fURua4AJR",
+    "name": "My Body Is a Cage",
+    "artists": "Arcade Fire",
+    "album": "Neon Bible",
+    "image": "https://i.scdn.co/image/ab67616d00001e029e0e42aa866e5fa167b19608",
+    "url": "https://open.spotify.com/track/1rOlTL4pKQ9Y1fURua4AJR",
+    "ms": 287240,
+    "year": 2007,
+    "at": "2026-12-22T18:54:53+00:00"
   },
   "topMonth": [
     {
@@ -38,16 +38,6 @@
       "year": 2007
     },
     {
-      "id": "33Z21GrqIGKlxF7hrz9bLd",
-      "name": "Don't Feel Like Feeling Sad Today",
-      "artists": "YUNGBLUD",
-      "album": "YUNGBLUD",
-      "image": "https://i.scdn.co/image/ab67616d00001e02661c226e74eeed60652291c0",
-      "url": "https://open.spotify.com/track/33Z21GrqIGKlxF7hrz9bLd",
-      "ms": 116483,
-      "year": 2022
-    },
-    {
       "id": "6Qp9lGCDdiASYObxtvyhC6",
       "name": "The Neighborhood",
       "artists": "Scott Helman",
@@ -58,6 +48,16 @@
       "year": 2026
     },
     {
+      "id": "33Z21GrqIGKlxF7hrz9bLd",
+      "name": "Don't Feel Like Feeling Sad Today",
+      "artists": "YUNGBLUD",
+      "album": "YUNGBLUD",
+      "image": "https://i.scdn.co/image/ab67616d00001e02661c226e74eeed60652291c0",
+      "url": "https://open.spotify.com/track/33Z21GrqIGKlxF7hrz9bLd",
+      "ms": 116483,
+      "year": 2022
+    },
+    {
       "id": "3PhzwF9SOkkMIoUSIxFtwo",
       "name": "I Lost Myself In Loving You",
       "artists": "Jamie Miller",
@@ -66,6 +66,26 @@
       "url": "https://open.spotify.com/track/3PhzwF9SOkkMIoUSIxFtwo",
       "ms": 201306,
       "year": 2022
+    },
+    {
+      "id": "0vH52Icuf6LzOFrkHE8mZG",
+      "name": "Minefields",
+      "artists": "Faouzia, John Legend",
+      "album": "CITIZENS",
+      "image": "https://i.scdn.co/image/ab67616d00001e022126320a94ec23e07e80a941",
+      "url": "https://open.spotify.com/track/0vH52Icuf6LzOFrkHE8mZG",
+      "ms": 190605,
+      "year": 2022
+    },
+    {
+      "id": "7n4Kzq0CgTgncIESQDDqzj",
+      "name": "Elements",
+      "artists": "John Michael Howell, ZVC",
+      "album": "The Poet",
+      "image": "https://i.scdn.co/image/ab67616d00001e029764f96dca17237be07d383b",
+      "url": "https://open.spotify.com/track/7n4Kzq0CgTgncIESQDDqzj",
+      "ms": 160816,
+      "year": 2026
     },
     {
       "id": "1XwRuyt6x8GHpYPqwIprMK",
@@ -88,16 +108,6 @@
       "year": 2021
     },
     {
-      "id": "0vH52Icuf6LzOFrkHE8mZG",
-      "name": "Minefields",
-      "artists": "Faouzia, John Legend",
-      "album": "CITIZENS",
-      "image": "https://i.scdn.co/image/ab67616d00001e022126320a94ec23e07e80a941",
-      "url": "https://open.spotify.com/track/0vH52Icuf6LzOFrkHE8mZG",
-      "ms": 190605,
-      "year": 2022
-    },
-    {
       "id": "4BmhjNFYM7AQPfcRKbrSfi",
       "name": "Goodbye To A Lover Again",
       "artists": "Isak Danielson",
@@ -108,24 +118,14 @@
       "year": 2026
     },
     {
-      "id": "3IX0yuEVvDbnqUwMBB3ouC",
-      "name": "bad idea right?",
-      "artists": "Olivia Rodrigo",
-      "album": "GUTS",
-      "image": "https://i.scdn.co/image/ab67616d00001e02e85259a1cae29a8d91f2093d",
-      "url": "https://open.spotify.com/track/3IX0yuEVvDbnqUwMBB3ouC",
-      "ms": 184783,
-      "year": 2023
-    },
-    {
-      "id": "7N1TIml2jRQRgXUrpXgXrk",
-      "name": "Easier than Lying",
-      "artists": "Halsey",
-      "album": "If I Can’t Have Love, I Want Power",
-      "image": "https://i.scdn.co/image/ab67616d00001e021f9f8d93bf43b569817af0a4",
-      "url": "https://open.spotify.com/track/7N1TIml2jRQRgXUrpXgXrk",
-      "ms": 206346,
-      "year": 2021
+      "id": "1vezKKI9PZnHIMFzzDcF6U",
+      "name": "If I Don't Laugh, I'll Cry",
+      "artists": "Frawley",
+      "album": "If I Don't Laugh, I'll Cry",
+      "image": "https://i.scdn.co/image/ab67616d00001e029a779da8fcae2e4e63f6ead8",
+      "url": "https://open.spotify.com/track/1vezKKI9PZnHIMFzzDcF6U",
+      "ms": 198009,
+      "year": 2022
     }
   ],
   "topAllTime": [
@@ -518,10 +518,10 @@
     "url": "https://open.spotify.com/track/1rOlTL4pKQ9Y1fURua4AJR",
     "ms": 287240,
     "year": 2007,
-    "plays": 5
+    "plays": 6
   },
   "hours": [
-    17,
+    21,
     6,
     1,
     6,
@@ -544,17 +544,17 @@
     23,
     23,
     19,
-    47
+    50
   ],
-  "minutes": 1213,
-  "listeningDays": 22,
+  "minutes": 1238,
+  "listeningDays": 23,
   "historyDays": 30,
   "historySince": "2026-11-25",
   "avgYear": 2022,
   "decades": {
     "2000s": 2,
-    "2010s": 7,
-    "2020s": 41
+    "2010s": 6,
+    "2020s": 42
   },
-  "updated": "2026-12-22T18:00:50+00:00"
+  "updated": "2026-12-22T19:00:54+00:00"
 }
