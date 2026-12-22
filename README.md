@@ -55,7 +55,7 @@ scripts/            automation (below)
 - **Poems:** edit `data/poems.json`.
 - **Spotify:** updated automatically twice an hour by the *Spotify song of the day* workflow.
 
-Styles and scripts are linked with a version (`style.css?v=49`). Bump it in every HTML file when you change
+Styles and scripts are linked with a version (`style.css?v=50`). Bump it in every HTML file when you change
 the file, so browsers fetch the new copy.
 
 ## Automation

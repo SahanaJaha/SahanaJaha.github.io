@@ -52,6 +52,7 @@ const HELP = [
   "• /nightstand /devoured /someday /doorstep: open a shelf, then tap a book.",
   "• On a book: buttons move it between shelves, rate it, favourite it, or bump the progress.",
   "• Reply to a book with “review: …” (or just your thoughts) to save your review, or “40%” for progress.",
+  "• Ratings go in quarter stars: tap a whole star, then a quarter from the row that appears. Or do it in one go by replying to a book with just the number, like “3.75”.",
   "• Marginalia: reply to a book with “quote: the line // my note” (the note and a “p. 42” are optional). “margin: …” scribbles a note beside your latest quote; “unquote” removes it.",
   "• Typos and accidents: tap ❝ Quotes or ✎ Review on a book. Each quote comes on its own: reply to it with the fixed version, or tap 🗑 Delete.",
   "• Spoilers: tap 🙈 to hide a whole quote or review on the website. To hide just a few words, select them and format them as Spoiler in Telegram (or wrap them in ||double bars||).",
@@ -122,7 +123,12 @@ function clean(value, max) { return String(value || "").replace(/[\u0000-\u001f]
 function norm(str) { return String(str || "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim(); }
 function prop(name) { return PropertiesService.getScriptProperties().getProperty(name); }
 function today() { return Utilities.formatDate(new Date(), TZ, "yyyy-MM-dd"); }
-function stars(n) { return n ? "★".repeat(n) + "☆".repeat(5 - n) : ""; }
+// Ratings go in quarter stars, 0.25 to 5: 3.75 shows as ★★★¾☆ 3.75
+function stars(n) {
+  if (!n) return "";
+  const whole = Math.floor(n), part = { 25: "¼", 50: "½", 75: "¾" }[Math.round((n - whole) * 100)] || "";
+  return "★".repeat(whole) + part + "☆".repeat(5 - whole - (part ? 1 : 0)) + (part ? " " + n : "");
+}
 function pretty(iso) {
   const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || "");
   return m ? Utilities.formatDate(new Date(+m[1], m[2] - 1, +m[3], 12), TZ, "d MMM yyyy") : "";
@@ -254,14 +260,20 @@ function cardText(b) {
     out.push("❝ <i>" + hidden(last.quote.slice(0, 200), last.spoiler) + "</i>" + (last.page ? " (p. " + esc(last.page) + ")" : "") +
       (last.note ? "\n    ✍️ " + hidden(last.note.slice(0, 160), last.spoiler) : "") + (notes.length > 1 ? "\n    <i>+ " + (notes.length - 1) + " more in the margins</i>" : ""));
   }
-  out.push("", "<i>Reply with “review: …”, “quote: … // my note”, “margin: …”, or a % to update.</i>");
+  out.push("", "<i>Reply with “review: …”, “quote: … // my note”, “margin: …”, a rating like 3.75, or a % to update.</i>");
   return out.join("\n");
 }
 function cardKeyboard(b) {
   const id = bookId(b), rows = [];
   rows.push(["reading", "read", "want"].filter(function (st) { return st !== b.status && !(b.status === "reading" && st === "read"); })
     .map(function (st) { return btn(SHELVES[st].icon + " " + SHELVES[st].short, "mv:" + id + ":" + st); }));
-  if (b.status === "read") rows.push([1, 2, 3, 4, 5].map(function (n) { return btn((b.rating === n ? "●" : "") + n + "★", "rt:" + id + ":" + n); }));
+  if (b.status === "read") {
+    // whole stars first; once rated, a second row offers the quarters in between (3, 3.25, 3.5, 3.75)
+    const rate = function (n, on) { return btn((on ? "●" : "") + n + "★", "rt:" + id + ":" + n); };
+    const whole = Math.floor(b.rating || 0);
+    rows.push([1, 2, 3, 4, 5].map(function (n) { return rate(n, whole === n); }));
+    if (b.rating && whole < 5) rows.push([0.25, 0.5, 0.75].map(function (f) { return rate(whole + f, b.rating === whole + f); }));
+  }
   if (b.status === "reading") rows.push([btn("+10%", "pg:" + id + ":10"), btn("+25%", "pg:" + id + ":25"), btn("✓ Finished!", "mv:" + id + ":read")]);
   rows.push([btn("❝ Quotes" + (margins(b).length ? " (" + margins(b).length + ")" : ""), "qs:" + id), btn("✎ Review", "rv:" + id)]);
   rows.push([btn(b.fav ? "✧ Unfavourite" : "✦ Favourite", "fv:" + id), btn("🗑 Remove", "rm:" + id)]);
@@ -393,6 +405,11 @@ function onReplyToBook(id, t, cardMsg) {
     const book = findById(data, id);
     if (!book) return false;
     if ((k = /^(\d{1,3})\s*%$/.exec(t))) { book.progress = Math.min(100, +k[1]); label = "progress " + book.progress + "%"; }
+    else if ((k = /^(?:(?:rate|rating)\s*:?\s*)?(\d+(?:[.,]\d+)?)\s*(?:★|⭐️?|stars?|\/\s*5)?$/i.exec(t))) {
+      const n = Math.round(parseFloat(k[1].replace(",", ".")) * 4) / 4; // nearest quarter star
+      if (n < 0.25 || n > 5) { label = "nothing changed: ratings go from 0.25 to 5"; return book; }
+      book.rating = n; label = "rated " + stars(n);
+    }
     else if ((k = /^(spoiler\s+)?quote:\s*([\s\S]+)/i.exec(t))) {
       const m = parseQuote(k[2]);
       if (k[1]) m.spoiler = true;

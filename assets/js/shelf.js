@@ -13,7 +13,13 @@
   const colour = b => b.color || LEATHER[hash(b.title + b.author) % LEATHER.length];
   const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const date = s => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ""); return m ? `${+m[3]} ${MONTHS[m[2] - 1]} ${m[1]}` : ""; };
-  const stars = r => r ? `<span class="stars" aria-label="${r} out of 5">${"★".repeat(r)}<span class="off">${"★".repeat(5 - r)}</span></span>` : "";
+  // ratings go in quarter stars: 3.75 is three full stars, one three-quarters filled, one empty, then the number
+  const stars = r => {
+    r = Math.min(5, +r || 0);
+    if (!r) return "";
+    const whole = Math.floor(r), part = r - whole;
+    return `<span class="stars" role="img" aria-label="${r} out of 5">${"★".repeat(whole)}${part ? `<span class="part" style="--f:${part * 100}%">★</span>` : ""}<span class="off">${"★".repeat(5 - whole - (part ? 1 : 0))}</span>${part ? `<small>${r}</small>` : ""}</span>`;
+  };
   // Spoilers: ||words|| hide a few words; a whole quote (m.spoiler) or review (b.reviewSpoiler) can be hidden too.
   // Hidden text is blurred until tapped. Escapes first, so the bars are the only markup that gets through.
   const SPOIL = `class="spoiler" role="button" tabindex="0" aria-label="Spoiler, hidden. Activate to reveal"`;
