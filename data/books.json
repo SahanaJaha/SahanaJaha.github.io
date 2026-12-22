@@ -220,6 +220,13 @@
       "cover": "https://covers.openlibrary.org/b/id/12216503-L.jpg",
       "pages": 384,
       "status": "want"
+    },
+    {
+      "title": "Frankenstein; or, The Modern Prometheus",
+      "author": "Mary Shelley",
+      "cover": "https://covers.openlibrary.org/b/id/12356249-L.jpg",
+      "pages": 240,
+      "status": "want"
     }
   ]
 }
