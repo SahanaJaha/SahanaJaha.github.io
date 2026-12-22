@@ -188,7 +188,8 @@
       "cover": "https://covers.openlibrary.org/b/id/9383478-L.jpg",
       "pages": 360,
       "status": "reading",
-      "started": "2026-12-22"
+      "started": "2026-12-22",
+      "progress": 25
     },
     {
       "title": "The Lovely Bones",
