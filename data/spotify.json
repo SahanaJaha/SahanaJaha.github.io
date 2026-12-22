@@ -98,6 +98,16 @@
       "year": 2022
     },
     {
+      "id": "4BmhjNFYM7AQPfcRKbrSfi",
+      "name": "Goodbye To A Lover Again",
+      "artists": "Isak Danielson",
+      "album": "Goodbye To A Lover Again",
+      "image": "https://i.scdn.co/image/ab67616d00001e02952c5763a673ab37847f703b",
+      "url": "https://open.spotify.com/track/4BmhjNFYM7AQPfcRKbrSfi",
+      "ms": 139484,
+      "year": 2026
+    },
+    {
       "id": "3IX0yuEVvDbnqUwMBB3ouC",
       "name": "bad idea right?",
       "artists": "Olivia Rodrigo",
@@ -116,16 +126,6 @@
       "url": "https://open.spotify.com/track/7N1TIml2jRQRgXUrpXgXrk",
       "ms": 206346,
       "year": 2021
-    },
-    {
-      "id": "7G8EmDx7L5zRHb6rBJDqEG",
-      "name": "UNETHICAL",
-      "artists": "Faouzia",
-      "album": "FILM NOIR",
-      "image": "https://i.scdn.co/image/ab67616d00001e026224a61efd4fe783c1832bd7",
-      "url": "https://open.spotify.com/track/7G8EmDx7L5zRHb6rBJDqEG",
-      "ms": 219864,
-      "year": 2025
     }
   ],
   "topAllTime": [
@@ -252,9 +252,9 @@
       "url": "https://open.spotify.com/artist/26VFTg2z8YR0cCuwLzESi2"
     },
     {
-      "name": "Sabrina Carpenter",
-      "image": "https://i.scdn.co/image/ab6761610000517478e45cfa4697ce3c437cb455",
-      "url": "https://open.spotify.com/artist/74KM79TiuVKeVCqs8QtB0B"
+      "name": "VOILÀ",
+      "image": "https://i.scdn.co/image/ab6761610000517406964cf923704541b6222601",
+      "url": "https://open.spotify.com/artist/6NnBBumbcMYsaPTHFhPtXD"
     }
   ],
   "wheel": [
@@ -556,5 +556,5 @@
     "2010s": 7,
     "2020s": 41
   },
-  "updated": "2026-12-22T13:00:51+00:00"
+  "updated": "2026-12-22T14:00:53+00:00"
 }
