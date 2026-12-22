@@ -2,29 +2,29 @@
   "configured": true,
   "timezone": "Asia/Kolkata",
   "songOfTheDay": {
-    "id": "1R3Gy6oW42C8atZHSy8om4",
-    "name": "Rabbit Run (Run Rabbit)",
-    "artists": "Mollie Elizabeth",
-    "album": "Rabbit Run (Run Rabbit)",
-    "image": "https://i.scdn.co/image/ab67616d00001e020bb810901d19bac85878872b",
-    "url": "https://open.spotify.com/track/1R3Gy6oW42C8atZHSy8om4",
-    "ms": 189111,
+    "id": "4BmhjNFYM7AQPfcRKbrSfi",
+    "name": "Goodbye To A Lover Again",
+    "artists": "Isak Danielson",
+    "album": "Goodbye To A Lover Again",
+    "image": "https://i.scdn.co/image/ab67616d00001e02952c5763a673ab37847f703b",
+    "url": "https://open.spotify.com/track/4BmhjNFYM7AQPfcRKbrSfi",
+    "ms": 139484,
     "year": 2026,
-    "plays": 1,
+    "plays": 2,
     "day": "2026-12-22",
     "isToday": true
   },
-  "playsThatDay": 6,
+  "playsThatDay": 12,
   "lastPlayed": {
-    "id": "1R3Gy6oW42C8atZHSy8om4",
-    "name": "Rabbit Run (Run Rabbit)",
-    "artists": "Mollie Elizabeth",
-    "album": "Rabbit Run (Run Rabbit)",
-    "image": "https://i.scdn.co/image/ab67616d00001e020bb810901d19bac85878872b",
-    "url": "https://open.spotify.com/track/1R3Gy6oW42C8atZHSy8om4",
-    "ms": 189111,
+    "id": "4BmhjNFYM7AQPfcRKbrSfi",
+    "name": "Goodbye To A Lover Again",
+    "artists": "Isak Danielson",
+    "album": "Goodbye To A Lover Again",
+    "image": "https://i.scdn.co/image/ab67616d00001e02952c5763a673ab37847f703b",
+    "url": "https://open.spotify.com/track/4BmhjNFYM7AQPfcRKbrSfi",
+    "ms": 139484,
     "year": 2026,
-    "at": "2026-12-22T09:15:07+00:00"
+    "at": "2026-12-22T12:35:17+00:00"
   },
   "topMonth": [
     {
@@ -522,7 +522,7 @@
   },
   "hours": [
     17,
-    5,
+    6,
     1,
     6,
     13,
@@ -538,15 +538,15 @@
     20,
     6,
     20,
-    18,
-    21,
+    22,
+    22,
     17,
     23,
     23,
     19,
     45
   ],
-  "minutes": 1185,
+  "minutes": 1204,
   "listeningDays": 22,
   "historyDays": 30,
   "historySince": "2026-11-25",
@@ -556,5 +556,5 @@
     "2010s": 7,
     "2020s": 41
   },
-  "updated": "2026-12-22T11:00:50+00:00"
+  "updated": "2026-12-22T13:00:51+00:00"
 }
