@@ -2,29 +2,29 @@
   "configured": true,
   "timezone": "Asia/Kolkata",
   "songOfTheDay": {
-    "id": "3G3CnxD8B5esKcEML6faW8",
-    "name": "The Jester and The Queen",
-    "artists": "Alexandria",
-    "album": "The Jester and The Queen",
-    "image": "https://i.scdn.co/image/ab67616d00001e02320866b6d1479c0aa94cb0cc",
-    "url": "https://open.spotify.com/track/3G3CnxD8B5esKcEML6faW8",
-    "ms": 168867,
+    "id": "1R3Gy6oW42C8atZHSy8om4",
+    "name": "Rabbit Run (Run Rabbit)",
+    "artists": "Mollie Elizabeth",
+    "album": "Rabbit Run (Run Rabbit)",
+    "image": "https://i.scdn.co/image/ab67616d00001e020bb810901d19bac85878872b",
+    "url": "https://open.spotify.com/track/1R3Gy6oW42C8atZHSy8om4",
+    "ms": 189111,
     "year": 2026,
     "plays": 1,
     "day": "2026-12-22",
     "isToday": true
   },
-  "playsThatDay": 3,
+  "playsThatDay": 6,
   "lastPlayed": {
-    "id": "3G3CnxD8B5esKcEML6faW8",
-    "name": "The Jester and The Queen",
-    "artists": "Alexandria",
-    "album": "The Jester and The Queen",
-    "image": "https://i.scdn.co/image/ab67616d00001e02320866b6d1479c0aa94cb0cc",
-    "url": "https://open.spotify.com/track/3G3CnxD8B5esKcEML6faW8",
-    "ms": 168867,
+    "id": "1R3Gy6oW42C8atZHSy8om4",
+    "name": "Rabbit Run (Run Rabbit)",
+    "artists": "Mollie Elizabeth",
+    "album": "Rabbit Run (Run Rabbit)",
+    "image": "https://i.scdn.co/image/ab67616d00001e020bb810901d19bac85878872b",
+    "url": "https://open.spotify.com/track/1R3Gy6oW42C8atZHSy8om4",
+    "ms": 189111,
     "year": 2026,
-    "at": "2026-12-21T19:35:36+00:00"
+    "at": "2026-12-22T09:15:07+00:00"
   },
   "topMonth": [
     {
@@ -535,7 +535,7 @@
     23,
     24,
     15,
-    17,
+    20,
     6,
     20,
     18,
@@ -546,7 +546,7 @@
     19,
     45
   ],
-  "minutes": 1175,
+  "minutes": 1185,
   "listeningDays": 22,
   "historyDays": 30,
   "historySince": "2026-11-25",
@@ -556,5 +556,5 @@
     "2010s": 7,
     "2020s": 41
   },
-  "updated": "2026-12-21T22:00:50+00:00"
+  "updated": "2026-12-22T10:01:09+00:00"
 }
