@@ -235,6 +235,14 @@
       "author": "Carys Jones",
       "pages": 320,
       "status": "want"
+    },
+    {
+      "title": "We Were Liars",
+      "author": "E. Lockhart",
+      "cover": "https://covers.openlibrary.org/b/id/14425312-L.jpg",
+      "pages": 240,
+      "status": "reading",
+      "started": "2026-12-23"
     }
   ]
 }
