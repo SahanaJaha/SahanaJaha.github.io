@@ -242,8 +242,9 @@
       "author": "E. Lockhart",
       "cover": "https://covers.openlibrary.org/b/id/14425312-L.jpg",
       "pages": 240,
-      "status": "reading",
-      "started": "2026-12-23"
+      "status": "read",
+      "started": "2026-12-23",
+      "finished": "2026-12-24"
     },
     {
       "title": "What the Woods Took",
