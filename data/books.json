@@ -190,7 +190,8 @@
       "status": "read",
       "started": "2026-12-22",
       "finished": "2026-12-23",
-      "rating": 4
+      "rating": 4,
+      "review": "3.75/5"
     },
     {
       "title": "The Lovely Bones",
