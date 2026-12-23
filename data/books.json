@@ -263,6 +263,13 @@
       "cover": "https://covers.openlibrary.org/b/id/10790164-L.jpg",
       "pages": 304,
       "status": "want"
+    },
+    {
+      "title": "Hazelthorn",
+      "author": "C. G. Drews",
+      "cover": "https://covers.openlibrary.org/b/id/15101590-L.jpg",
+      "pages": 360,
+      "status": "want"
     }
   ]
 }
