@@ -2,29 +2,29 @@
   "configured": true,
   "timezone": "Asia/Kolkata",
   "songOfTheDay": {
-    "id": "4BmhjNFYM7AQPfcRKbrSfi",
-    "name": "Goodbye To A Lover Again",
-    "artists": "Isak Danielson",
-    "album": "Goodbye To A Lover Again",
-    "image": "https://i.scdn.co/image/ab67616d00001e02952c5763a673ab37847f703b",
-    "url": "https://open.spotify.com/track/4BmhjNFYM7AQPfcRKbrSfi",
-    "ms": 139484,
-    "year": 2026,
-    "plays": 1,
+    "id": "2Lhdl74nwwVGOE2Gv35QuK",
+    "name": "Cupid's Chokehold / Breakfast in America",
+    "artists": "Gym Class Heroes",
+    "album": "The Papercut Chronicles",
+    "image": "https://i.scdn.co/image/ab67616d00001e02faa6560290393ee2057a6581",
+    "url": "https://open.spotify.com/track/2Lhdl74nwwVGOE2Gv35QuK",
+    "ms": 243773,
+    "year": 2005,
+    "plays": 2,
     "day": "2026-12-23",
     "isToday": true
   },
-  "playsThatDay": 6,
+  "playsThatDay": 13,
   "lastPlayed": {
-    "id": "4BmhjNFYM7AQPfcRKbrSfi",
-    "name": "Goodbye To A Lover Again",
-    "artists": "Isak Danielson",
-    "album": "Goodbye To A Lover Again",
-    "image": "https://i.scdn.co/image/ab67616d00001e02952c5763a673ab37847f703b",
-    "url": "https://open.spotify.com/track/4BmhjNFYM7AQPfcRKbrSfi",
-    "ms": 139484,
-    "year": 2026,
-    "at": "2026-12-23T16:27:22+00:00"
+    "id": "2Lhdl74nwwVGOE2Gv35QuK",
+    "name": "Cupid's Chokehold / Breakfast in America",
+    "artists": "Gym Class Heroes",
+    "album": "The Papercut Chronicles",
+    "image": "https://i.scdn.co/image/ab67616d00001e02faa6560290393ee2057a6581",
+    "url": "https://open.spotify.com/track/2Lhdl74nwwVGOE2Gv35QuK",
+    "ms": 243773,
+    "year": 2005,
+    "at": "2026-12-23T16:49:30+00:00"
   },
   "topMonth": [
     {
@@ -542,11 +542,11 @@
     23,
     17,
     23,
-    24,
-    19,
+    25,
+    25,
     50
   ],
-  "minutes": 1243,
+  "minutes": 1266,
   "listeningDays": 23,
   "historyDays": 30,
   "historySince": "2026-11-25",
@@ -556,5 +556,5 @@
     "2010s": 6,
     "2020s": 42
   },
-  "updated": "2026-12-23T16:29:11+00:00"
+  "updated": "2026-12-23T17:00:53+00:00"
 }
