@@ -58,16 +58,6 @@
       "year": 2022
     },
     {
-      "id": "3PhzwF9SOkkMIoUSIxFtwo",
-      "name": "I Lost Myself In Loving You",
-      "artists": "Jamie Miller",
-      "album": "Broken Memories",
-      "image": "https://i.scdn.co/image/ab67616d00001e02a3c9f6b1facdce4045f6ca8e",
-      "url": "https://open.spotify.com/track/3PhzwF9SOkkMIoUSIxFtwo",
-      "ms": 201306,
-      "year": 2022
-    },
-    {
       "id": "0vH52Icuf6LzOFrkHE8mZG",
       "name": "Minefields",
       "artists": "Faouzia, John Legend",
@@ -78,6 +68,16 @@
       "year": 2022
     },
     {
+      "id": "4BmhjNFYM7AQPfcRKbrSfi",
+      "name": "Goodbye To A Lover Again",
+      "artists": "Isak Danielson",
+      "album": "Goodbye To A Lover Again",
+      "image": "https://i.scdn.co/image/ab67616d00001e02952c5763a673ab37847f703b",
+      "url": "https://open.spotify.com/track/4BmhjNFYM7AQPfcRKbrSfi",
+      "ms": 139484,
+      "year": 2026
+    },
+    {
       "id": "7n4Kzq0CgTgncIESQDDqzj",
       "name": "Elements",
       "artists": "John Michael Howell, ZVC",
@@ -86,6 +86,16 @@
       "url": "https://open.spotify.com/track/7n4Kzq0CgTgncIESQDDqzj",
       "ms": 160816,
       "year": 2026
+    },
+    {
+      "id": "3PhzwF9SOkkMIoUSIxFtwo",
+      "name": "I Lost Myself In Loving You",
+      "artists": "Jamie Miller",
+      "album": "Broken Memories",
+      "image": "https://i.scdn.co/image/ab67616d00001e02a3c9f6b1facdce4045f6ca8e",
+      "url": "https://open.spotify.com/track/3PhzwF9SOkkMIoUSIxFtwo",
+      "ms": 201306,
+      "year": 2022
     },
     {
       "id": "1XwRuyt6x8GHpYPqwIprMK",
@@ -106,16 +116,6 @@
       "url": "https://open.spotify.com/track/5CZ40GBx1sQ9agT82CLQCT",
       "ms": 229226,
       "year": 2021
-    },
-    {
-      "id": "4BmhjNFYM7AQPfcRKbrSfi",
-      "name": "Goodbye To A Lover Again",
-      "artists": "Isak Danielson",
-      "album": "Goodbye To A Lover Again",
-      "image": "https://i.scdn.co/image/ab67616d00001e02952c5763a673ab37847f703b",
-      "url": "https://open.spotify.com/track/4BmhjNFYM7AQPfcRKbrSfi",
-      "ms": 139484,
-      "year": 2026
     },
     {
       "id": "1vezKKI9PZnHIMFzzDcF6U",
@@ -232,14 +232,14 @@
   ],
   "topArtists": [
     {
-      "name": "YUNGBLUD",
-      "image": "https://i.scdn.co/image/ab676161000051747c9287712c4355e54c94e0d0",
-      "url": "https://open.spotify.com/artist/6Ad91Jof8Niiw0lGLLi3NW"
-    },
-    {
       "name": "Olivia Rodrigo",
       "image": "https://i.scdn.co/image/ab67616100005174b14eb4dcfd2f3858bed06e44",
       "url": "https://open.spotify.com/artist/1McMsnEElThX1knmY4oliG"
+    },
+    {
+      "name": "YUNGBLUD",
+      "image": "https://i.scdn.co/image/ab676161000051747c9287712c4355e54c94e0d0",
+      "url": "https://open.spotify.com/artist/6Ad91Jof8Niiw0lGLLi3NW"
     },
     {
       "name": "Faouzia",
@@ -550,11 +550,11 @@
   "listeningDays": 23,
   "historyDays": 30,
   "historySince": "2026-11-25",
-  "avgYear": 2022,
+  "avgYear": 2021,
   "decades": {
-    "2000s": 2,
+    "2000s": 3,
     "2010s": 6,
-    "2020s": 42
+    "2020s": 41
   },
-  "updated": "2026-12-23T17:00:53+00:00"
+  "updated": "2026-12-23T18:00:55+00:00"
 }
