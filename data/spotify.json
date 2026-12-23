@@ -2,29 +2,29 @@
   "configured": true,
   "timezone": "Asia/Kolkata",
   "songOfTheDay": {
-    "id": "1rOlTL4pKQ9Y1fURua4AJR",
-    "name": "My Body Is a Cage",
-    "artists": "Arcade Fire",
-    "album": "Neon Bible",
-    "image": "https://i.scdn.co/image/ab67616d00001e029e0e42aa866e5fa167b19608",
-    "url": "https://open.spotify.com/track/1rOlTL4pKQ9Y1fURua4AJR",
-    "ms": 287240,
-    "year": 2007,
+    "id": "4BmhjNFYM7AQPfcRKbrSfi",
+    "name": "Goodbye To A Lover Again",
+    "artists": "Isak Danielson",
+    "album": "Goodbye To A Lover Again",
+    "image": "https://i.scdn.co/image/ab67616d00001e02952c5763a673ab37847f703b",
+    "url": "https://open.spotify.com/track/4BmhjNFYM7AQPfcRKbrSfi",
+    "ms": 139484,
+    "year": 2026,
     "plays": 1,
     "day": "2026-12-23",
     "isToday": true
   },
-  "playsThatDay": 4,
+  "playsThatDay": 6,
   "lastPlayed": {
-    "id": "1rOlTL4pKQ9Y1fURua4AJR",
-    "name": "My Body Is a Cage",
-    "artists": "Arcade Fire",
-    "album": "Neon Bible",
-    "image": "https://i.scdn.co/image/ab67616d00001e029e0e42aa866e5fa167b19608",
-    "url": "https://open.spotify.com/track/1rOlTL4pKQ9Y1fURua4AJR",
-    "ms": 287240,
-    "year": 2007,
-    "at": "2026-12-22T18:54:53+00:00"
+    "id": "4BmhjNFYM7AQPfcRKbrSfi",
+    "name": "Goodbye To A Lover Again",
+    "artists": "Isak Danielson",
+    "album": "Goodbye To A Lover Again",
+    "image": "https://i.scdn.co/image/ab67616d00001e02952c5763a673ab37847f703b",
+    "url": "https://open.spotify.com/track/4BmhjNFYM7AQPfcRKbrSfi",
+    "ms": 139484,
+    "year": 2026,
+    "at": "2026-12-23T16:27:22+00:00"
   },
   "topMonth": [
     {
@@ -521,7 +521,7 @@
     "plays": 6
   },
   "hours": [
-    21,
+    22,
     6,
     1,
     6,
@@ -542,11 +542,11 @@
     23,
     17,
     23,
-    23,
+    24,
     19,
     50
   ],
-  "minutes": 1238,
+  "minutes": 1243,
   "listeningDays": 23,
   "historyDays": 30,
   "historySince": "2026-11-25",
@@ -556,5 +556,5 @@
     "2010s": 6,
     "2020s": 42
   },
-  "updated": "2026-12-22T19:00:54+00:00"
+  "updated": "2026-12-23T16:29:11+00:00"
 }
