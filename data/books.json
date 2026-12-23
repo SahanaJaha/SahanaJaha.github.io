@@ -243,6 +243,12 @@
       "pages": 240,
       "status": "reading",
       "started": "2026-12-23"
+    },
+    {
+      "title": "What the Woods Took",
+      "author": "Courtney Gould",
+      "cover": "https://covers.openlibrary.org/b/id/14663248-L.jpg",
+      "status": "want"
     }
   ]
 }
