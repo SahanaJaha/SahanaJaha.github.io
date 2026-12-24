@@ -381,6 +381,14 @@
       "cover": "https://covers.openlibrary.org/b/id/15247456-L.jpg",
       "pages": 224,
       "status": "want"
+    },
+    {
+      "title": "채식주의자",
+      "author": "Han Kang",
+      "cover": "https://covers.openlibrary.org/b/id/7412625-L.jpg",
+      "pages": 192,
+      "status": "reading",
+      "started": "2026-12-24"
     }
   ]
 }
