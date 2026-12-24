@@ -2,29 +2,29 @@
   "configured": true,
   "timezone": "Asia/Kolkata",
   "songOfTheDay": {
-    "id": "4I3E6IAdENxyxfoZdeIdW5",
-    "name": "Drifter",
-    "artists": "Livrunna",
-    "album": "Drifter",
-    "image": "https://i.scdn.co/image/ab67616d00001e023de566b0458b8feffd3e2725",
-    "url": "https://open.spotify.com/track/4I3E6IAdENxyxfoZdeIdW5",
-    "ms": 124029,
+    "id": "1aaKNIlVta6YoBxLH9qxsL",
+    "name": "After the Silence",
+    "artists": "Htennek Niwhsa",
+    "album": "After the Silence",
+    "image": "https://i.scdn.co/image/ab67616d00001e023791b6983002a6f7e2317155",
+    "url": "https://open.spotify.com/track/1aaKNIlVta6YoBxLH9qxsL",
+    "ms": 123962,
     "year": 2025,
     "plays": 1,
     "day": "2026-12-24",
     "isToday": true
   },
-  "playsThatDay": 14,
+  "playsThatDay": 22,
   "lastPlayed": {
-    "id": "4I3E6IAdENxyxfoZdeIdW5",
-    "name": "Drifter",
-    "artists": "Livrunna",
-    "album": "Drifter",
-    "image": "https://i.scdn.co/image/ab67616d00001e023de566b0458b8feffd3e2725",
-    "url": "https://open.spotify.com/track/4I3E6IAdENxyxfoZdeIdW5",
-    "ms": 124029,
+    "id": "1aaKNIlVta6YoBxLH9qxsL",
+    "name": "After the Silence",
+    "artists": "Htennek Niwhsa",
+    "album": "After the Silence",
+    "image": "https://i.scdn.co/image/ab67616d00001e023791b6983002a6f7e2317155",
+    "url": "https://open.spotify.com/track/1aaKNIlVta6YoBxLH9qxsL",
+    "ms": 123962,
     "year": 2025,
-    "at": "2026-12-24T15:46:39+00:00"
+    "at": "2026-12-24T16:20:52+00:00"
   },
   "topMonth": [
     {
@@ -542,11 +542,11 @@
     23,
     24,
     26,
-    29,
+    37,
     26,
     50
   ],
-  "minutes": 1305,
+  "minutes": 1324,
   "listeningDays": 24,
   "historyDays": 30,
   "historySince": "2026-11-25",
@@ -556,5 +556,5 @@
     "2010s": 6,
     "2020s": 40
   },
-  "updated": "2026-12-24T16:01:00+00:00"
+  "updated": "2026-12-24T16:21:39+00:00"
 }
