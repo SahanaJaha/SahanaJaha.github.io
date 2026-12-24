@@ -355,6 +355,14 @@
       "cover": "https://covers.openlibrary.org/b/id/15223719-L.jpg",
       "pages": 274,
       "status": "want"
+    },
+    {
+      "title": "Moi qui n'ai pas connu les hommes",
+      "author": "Jacqueline Harpman",
+      "cover": "https://covers.openlibrary.org/b/id/7487522-L.jpg",
+      "pages": 208,
+      "status": "reading",
+      "started": "2026-12-24"
     }
   ]
 }
