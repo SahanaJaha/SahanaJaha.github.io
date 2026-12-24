@@ -1,8 +1,9 @@
 % ============================================================================
-%  The Thoughts page (thoughts.html) is built from this one file.
+%  The Blog page (thoughts.html) is built from this one file.
 %
-%  * A \begin{paper} ... \end{paper} block puts a paper in the carousel at the
-%    top of the page, while its \status is "reading" or "upcoming".
+%  * The \begin{intro} ... \end{intro} block is the scroll at the top of the page.
+%  * A \begin{paper} ... \end{paper} block puts a paper in the carousel under
+%    the scroll, while its \status is "reading" or "upcoming".
 %  * A \begin{post} ... \end{post} block is a blog post. Write the body in
 %    ordinary LaTeX. Newest \date first on the page; order in this file
 %    doesn't matter.
@@ -40,6 +41,7 @@
 
 % ---------- how the blocks look in the PDF (the website ignores this part) ----------
 \newcommand{\scribble}[1]{\marginpar{\footnotesize\itshape #1}}
+\newenvironment{intro}{\par}{\par\bigskip}
 \newenvironment{paper}[1]{%
   \par\medskip\noindent\textbf{Paper \texttt{#1}}\par
   \renewcommand\title[1]{\noindent\textit{##1}\par}%
@@ -61,6 +63,18 @@
 }{}
 
 \begin{document}
+
+% ============================================================================
+%  INTRODUCTION (the scroll at the top of the page; blank lines start paragraphs)
+% ============================================================================
+
+\begin{intro}
+I first thought of the idea for this blog when I was presented with the ever familiar task of finding gaps in literature in a very niche domain. At that point I was merely a second year undergraduate who had very minimal exposure to reading conference papers or any sort of published work that it took me a long time to parse the information let alone find areas of curiosity to continue work in. I thought then, I really need to make a habit of reading papers - that way when it comes time to search it has become a very practiced skill. Since then time has gotten the better of me and two years later and the release of multiple LLM models to assist me in this task, I have not gotten into this practice.
+
+So this will be my practice. Once a week I will delve into a paper (new or old) and learn the intricacies of the published work and find creative ways to explain the board concepts in a way that a beginner can understand. The hope is that eventually I will be as confident in my perusal of papers as I am of my fiction books. This is predominantly for my own reference to these books so there is not much use in using an LLM to write the articles for me. But that would mean that was a reader, you may find the writing clunky at times with human errors or gaps in my understanding. If you do find such, my contact page is available and I would love to discuss the topic.
+
+Most of these papers will be in the domain of my research interests but there will be a few that I have read just for fun and will mention as such if so. Now I will stop the rambling and start the reading…
+\end{intro}
 
 % ============================================================================
 %  PAPERS (the carousel)

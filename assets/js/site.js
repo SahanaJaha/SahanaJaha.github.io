@@ -9,7 +9,7 @@ const NAV = [
   ["poetry.html", "Poetry"],
   ["https://sahanajaha.github.io/daily-rituals/", "Desk"],
   ["library.html", "Library"],
-  ["thoughts.html", "Thoughts"],
+  ["thoughts.html", "Blog"],
   ["listening.html", "Listening"],
   ["automata.html", "✦ Play", "play"],
   ["contact.html", "Contact"],

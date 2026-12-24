@@ -1446,21 +1446,53 @@ button.chip.on { background: var(--crimson); color: #fff; border-color: var(--cr
   .tw-caret, .hg.running .hg-stream, .hg.flip, .curio-item.new, .hg-r-card, .hg-r-obj, .hg-r-sparks i, .dk-uf-paper, .tw-bell.ding { animation: none; }
 }
 
-/* ---------- Thoughts: a reading blog (thoughts.js, blog/blog.tex) ---------- */
+/* ---------- Blog: a reading blog (thoughts.js, blog/blog.tex) ---------- */
 #reading-room { min-height: 300px; }
-/* the carousel of papers, drawn as the first pages of preprints */
-.rr-carousel { position: relative; display: flex; align-items: center; gap: 10px; }
-.rr-track { flex: 1; min-width: 0; display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
-  padding: 18px 6px 26px; scrollbar-width: none; outline: none; }
-.rr-track::-webkit-scrollbar { display: none; }
-.rr-track:focus-visible { outline: 2px solid var(--crimson); outline-offset: 2px; border-radius: 8px; }
-.rr-paper { position: relative; flex: 0 0 min(330px, 86%); scroll-snap-align: start; display: flex; flex-direction: column; min-height: 300px;
-  padding: 30px 26px 22px; color: #2b1219; text-align: center;
+/* the introduction: a scroll that unrolls down the page (blog.tex, \begin{intro}) */
+.bs { position: relative; max-width: 760px; margin: 6px auto 54px; padding: 0 20px; }
+.bs-rod { position: relative; z-index: 2; height: 30px; margin: 0 -12px; border-radius: 15px;
+  background: repeating-linear-gradient(transparent 0 6px, rgba(110, 80, 40, .2) 6px 7px), linear-gradient(#9c845b, #eadcc0 35%, #f6ecd8 50%, #d6c39d 72%, #85704a);
+  box-shadow: 0 9px 14px -5px rgba(0, 0, 0, .6); }
+.bs-rod::before, .bs-rod::after { content: ""; position: absolute; top: 4px; width: 15px; height: 22px; border-radius: 5px;
+  background: radial-gradient(circle at 40% 35%, #c0364e, #4a0a17); }
+.bs-rod::before { left: -12px; } .bs-rod::after { right: -12px; }
+.bs-clip { height: 0; margin: -7px 0; overflow: hidden; transition: height 2.6s cubic-bezier(.35, .1, .25, 1); }   /* height set in thoughts.js */
+.bs-low { background-position: 0 0; transition: background-position 2.6s cubic-bezier(.35, .1, .25, 1); }   /* the parchment turns as it unrolls */
+.bs.open .bs-low { background-position: 0 210px, 0 0; }
+.bs-sheet { padding: 44px 54px 46px; color: #2f1a1c; font-family: var(--serif); font-size: 1.22rem; line-height: 1.62;
+  background:
+    linear-gradient(90deg, rgba(120, 90, 50, .28), transparent 18px, transparent calc(100% - 18px), rgba(120, 90, 50, .28)),
+    linear-gradient(rgba(90, 60, 30, .3), transparent 26px, transparent calc(100% - 26px), rgba(90, 60, 30, .3)),
+    radial-gradient(circle at 78% 18%, rgba(150, 110, 60, .13), transparent 38%),
+    radial-gradient(circle at 15% 72%, rgba(150, 110, 60, .12), transparent 34%),
+    linear-gradient(#f3e8d0, #e5d4b1); }
+.bs-sheet p { margin: 0 0 1em; }
+.bs-sheet p:last-child { margin-bottom: 0; }
+.bs-sheet p:first-child::first-letter { float: left; padding: 6px 10px 0 0; font-size: 3.9rem; line-height: .74; font-weight: 600; color: #8e1a2e; }
+.bs-seal { position: absolute; z-index: 3; left: 50%; bottom: -21px; translate: -50% 0; padding: 7px 18px; border: 0; border-radius: 999px; cursor: pointer;
+  font-family: var(--mono); font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; color: #f8e6d8;
+  background: radial-gradient(circle at 35% 25%, #b52f47, #6b1021 75%); box-shadow: 0 4px 9px -2px rgba(0, 0, 0, .6), inset 0 1px 1px rgba(255, 255, 255, .25); }
+.bs-seal:hover { filter: brightness(1.12); }
+.bs-seal:focus-visible { outline: 2px solid var(--ember); outline-offset: 3px; }
+@media (max-width: 640px) { .bs { padding: 0 16px; } .bs-sheet { padding: 34px 24px 38px; font-size: 1.12rem; line-height: 1.55; } }
+@media (prefers-reduced-motion: reduce) { .bs-clip, .bs-low { transition: none; } }
+/* the papers, drawn as the first pages of preprints, on a ring that turns by itself */
+.rr-carousel { position: relative; }
+.rr-ring { display: grid; grid-template-columns: min(330px, 78%); justify-content: center; padding: 18px 0 30px; overflow-x: clip; touch-action: pan-y; }
+.rr-paper { --gap: 74%; grid-area: 1 / 1; position: relative; display: flex; flex-direction: column; min-height: 300px;
+  padding: 30px 26px 22px; color: #2b1219; text-align: center; cursor: pointer; user-select: none; -webkit-user-select: none;
   background: repeating-linear-gradient(transparent 0 25px, rgba(120, 90, 80, .05) 25px 26px), linear-gradient(#f6efe2, #e9dcc5);
-  box-shadow: 0 18px 30px -16px rgba(0, 0, 0, .7); transition: translate .3s, box-shadow .3s; }
+  box-shadow: 0 18px 30px -16px rgba(0, 0, 0, .7);
+  z-index: calc(5 - var(--ad, 0)); filter: brightness(calc(1 - .32 * var(--ad, 0)));
+  transform: perspective(1100px) translateX(calc(var(--d, 0) * var(--gap))) rotateY(calc(var(--d, 0) * -26deg)) scale(calc(1 - .14 * var(--ad, 0)));
+  transition: transform .9s cubic-bezier(.45, .05, .2, 1), filter .9s, opacity .5s; }
+.rr-paper.front { cursor: auto; user-select: text; -webkit-user-select: text; }
+.rr-paper.away { opacity: 0; pointer-events: none; }
+.rr-controls { display: flex; align-items: center; justify-content: center; gap: 14px; }
+@media (max-width: 640px) { .rr-paper { --gap: 30%; } }
+@media (prefers-reduced-motion: reduce) { .rr-paper { transition: none; } }
 .rr-paper::before { content: ""; position: absolute; right: 0; top: 0; width: 26px; height: 26px;   /* a dog-eared corner */
   background: linear-gradient(225deg, rgb(var(--void-rgb)) 50%, #d8c8a8 50%); box-shadow: -2px 2px 3px rgba(0, 0, 0, .15); }
-.rr-paper:hover { translate: 0 -5px; box-shadow: 0 26px 36px -16px rgba(0, 0, 0, .75); }
 .rr-stamp { position: absolute; left: 14px; top: 12px; padding: 3px 9px; rotate: -6deg; border: 2px solid currentColor; border-radius: 4px;
   font-family: var(--mono); font-size: .58rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; opacity: .85; }
 .rr-stamp.reading { color: #8e1a2e; }
@@ -1479,12 +1511,10 @@ button.chip.on { background: var(--crimson); color: #fff; border-color: var(--cr
 .rr-actions i { font-size: .7em; }
 .rr-nav { flex: 0 0 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: rgb(var(--plum-rgb) / .7); color: var(--text);
   cursor: pointer; transition: border-color .2s, opacity .2s; }
-.rr-nav:hover:not(:disabled) { border-color: var(--crimson); }
-.rr-nav:disabled { opacity: .3; cursor: default; }
-.rr-dots { display: flex; justify-content: center; gap: 8px; margin-top: -6px; }
+.rr-nav:hover { border-color: var(--crimson); }
+.rr-dots { display: flex; justify-content: center; gap: 10px; }
 .rr-dots button { width: 8px; height: 8px; padding: 0; border-radius: 50%; border: 0; background: rgb(var(--text-rgb) / .25); cursor: pointer; transition: background .2s, scale .2s; }
-.rr-dots button[aria-selected="true"] { background: var(--crimson); scale: 1.3; }
-@media (max-width: 640px) { .rr-nav { display: none; } }
+.rr-dots button[aria-current="true"] { background: var(--crimson); scale: 1.3; }
 
 /* the blog index */
 .rr-blog { margin-top: 30px; }
