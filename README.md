@@ -19,7 +19,7 @@ GitHub Pages serves the `master` branch as it is, so pushing to `master` publish
 | Desk (menu) | [`/daily-rituals/`](https://sahanajaha.github.io/daily-rituals/) | Private planner dashboard, its own repo `daily-rituals`. Visitors see a "private room" notice |
 | Writing Desk | `writing-desk.html` | Typewriter, drafts and scrolls. Off the menu; reached from the Poetry page |
 | Library | `library.html` | Reading log, shelves, marginalia, reviews and visitor recommendations |
-| Blog | `thoughts.html` | Reading blog about papers, written in `blog/blog.tex` |
+| Blog | `thoughts.html` | Reading blog about papers, written in LaTeX in `blog/` |
 | Listening | `listening.html` | Spotify listening history |
 | Play | `automata.html`, `play-*.html` | Small browser games |
 | Contact | `contact.html` | How to reach me |
@@ -36,7 +36,8 @@ assets/
   js/thoughts.js    reads blog/blog.tex and renders it (KaTeX for maths)
   js/…              one file per other page or game
 data/               JSON the pages read (books, poems, drafts, courses, Spotify)
-blog/blog.tex       the Blog's introduction, posts and papers, in LaTeX
+blog/blog.tex       the Blog's introduction, papers and list of posts, in LaTeX
+blog/posts/         one LaTeX file per blog post
 resources/          course files shown on the Courses page (see resources/README.md)
 scripts/            automation (below)
 .github/workflows/  GitHub Actions jobs
@@ -44,7 +45,8 @@ scripts/            automation (below)
 
 ## Updating content
 
-- **Blog:** add a `paper` or `post` block to `blog/blog.tex` and push. Templates are at the top of the file.
+- **Blog:** copy `blog/posts/template.tex`, write the post, list it at the end of `blog/blog.tex` with
+  `\input{posts/its-name}`, and push. Papers in the carousel are `paper` blocks in `blog/blog.tex`.
   Posts marked `\draft` only show at `thoughts.html?drafts`.
 - **Course resources:** drop files into `resources/<COURSECODE>/` and push. The *Index course resources* workflow
   rebuilds `data/resources.json` automatically.

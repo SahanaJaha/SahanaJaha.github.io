@@ -1,4 +1,4 @@
-/* Blog: a reading blog, built from one LaTeX file (blog/blog.tex).
+/* Blog: a reading blog, built from LaTeX: blog/blog.tex, plus one file per post in blog/posts/.
 
    - \begin{intro} ... \end{intro}      → the scroll at the top of the page
    - \begin{paper}{id} ... \end{paper}  → the carousel of papers I'm reading (\status{reading})
@@ -454,6 +454,7 @@
       <section class="rr-blog">
         <h2 class="section-title"><span class="glyph">✦</span>The blog</h2>
         ${tags.length > 1 ? `<div class="chips rr-tags" role="group" aria-label="Filter by tag"><button class="chip on" data-tag="">All</button>${tags.map(t => `<button class="chip" data-tag="${escAttr(t)}">${escText(t)}</button>`).join("")}</div>` : ""}
+        ${showDrafts && missing.length ? `<p class="dim">Listed in blog.tex but not found: ${missing.map(escText).join(", ")}</p>` : ""}
         <div class="rr-posts">
           ${data.posts.length ? data.posts.map(p => {
             const paper = paperOf(p);
@@ -527,7 +528,22 @@
     document.querySelector(".page-head")?.toggleAttribute("hidden", !!p);
   }
 
-  fetch(SRC, { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }).then(src => {
+  const load = path => fetch(path, { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(`${path}: ${r.status}`); return r.text(); });
+  // \input{posts/name} pulls in blog/posts/name.tex. A file that can't be found is skipped, so one typo can't take
+  // the whole page down; thoughts.html?drafts says which.
+  const missing = [];
+  async function withInputs(src) {
+    const INPUT = /\\(?:input|include)\s*\{\s*([\w./ -]+?)\s*\}/g;
+    src = stripComments(src.replace(/\r\n?/g, "\n"));
+    const names = [...new Set([...src.matchAll(INPUT)].map(m => m[1]))];
+    const files = new Map(await Promise.all(names.map(async n => {
+      const path = `blog/${n.replace(/\.tex$/, "")}.tex`;
+      try { return [n, await load(path)]; } catch (e) { missing.push(path); console.warn("Blog:", e.message); return [n, ""]; }
+    })));
+    return src.replace(INPUT, (_, n) => `\n${files.get(n)}\n`);
+  }
+
+  load(SRC).then(withInputs).then(src => {
     data = parse(src);
     route();
     addEventListener("hashchange", route);

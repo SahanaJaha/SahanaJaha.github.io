@@ -1,2 +1,7 @@
 .claude/
 .DS_Store
+# left over from compiling blog/blog.tex
+blog/*.aux
+blog/*.log
+blog/*.out
+blog/blog.pdf
