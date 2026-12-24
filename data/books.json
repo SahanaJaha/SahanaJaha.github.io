@@ -388,7 +388,8 @@
       "cover": "https://covers.openlibrary.org/b/id/7412625-L.jpg",
       "pages": 192,
       "status": "reading",
-      "started": "2026-12-24"
+      "started": "2026-12-24",
+      "progress": 10
     }
   ]
 }
