@@ -2,29 +2,29 @@
   "configured": true,
   "timezone": "Asia/Kolkata",
   "songOfTheDay": {
-    "id": "1aaKNIlVta6YoBxLH9qxsL",
-    "name": "After the Silence",
-    "artists": "Htennek Niwhsa",
-    "album": "After the Silence",
-    "image": "https://i.scdn.co/image/ab67616d00001e023791b6983002a6f7e2317155",
-    "url": "https://open.spotify.com/track/1aaKNIlVta6YoBxLH9qxsL",
-    "ms": 123962,
+    "id": "4m7TNxKkqSukLG6nyetoa1",
+    "name": "Tachocline",
+    "artists": "By Lotus",
+    "album": "Tachocline",
+    "image": "https://i.scdn.co/image/ab67616d00001e02add78f056c5e695a40296288",
+    "url": "https://open.spotify.com/track/4m7TNxKkqSukLG6nyetoa1",
+    "ms": 175771,
     "year": 2025,
     "plays": 1,
     "day": "2026-12-24",
     "isToday": true
   },
-  "playsThatDay": 22,
+  "playsThatDay": 25,
   "lastPlayed": {
-    "id": "1aaKNIlVta6YoBxLH9qxsL",
-    "name": "After the Silence",
-    "artists": "Htennek Niwhsa",
-    "album": "After the Silence",
-    "image": "https://i.scdn.co/image/ab67616d00001e023791b6983002a6f7e2317155",
-    "url": "https://open.spotify.com/track/1aaKNIlVta6YoBxLH9qxsL",
-    "ms": 123962,
+    "id": "4m7TNxKkqSukLG6nyetoa1",
+    "name": "Tachocline",
+    "artists": "By Lotus",
+    "album": "Tachocline",
+    "image": "https://i.scdn.co/image/ab67616d00001e02add78f056c5e695a40296288",
+    "url": "https://open.spotify.com/track/4m7TNxKkqSukLG6nyetoa1",
+    "ms": 175771,
     "year": 2025,
-    "at": "2026-12-24T16:20:52+00:00"
+    "at": "2026-12-24T16:30:00+00:00"
   },
   "topMonth": [
     {
@@ -542,11 +542,11 @@
     23,
     24,
     26,
-    37,
-    26,
+    39,
+    27,
     50
   ],
-  "minutes": 1324,
+  "minutes": 1332,
   "listeningDays": 24,
   "historyDays": 30,
   "historySince": "2026-11-25",
@@ -556,5 +556,5 @@
     "2010s": 6,
     "2020s": 40
   },
-  "updated": "2026-12-24T16:21:39+00:00"
+  "updated": "2026-12-24T17:00:58+00:00"
 }
