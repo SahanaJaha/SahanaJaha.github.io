@@ -390,6 +390,13 @@
       "status": "reading",
       "started": "2026-12-24",
       "progress": 30
+    },
+    {
+      "title": "Normal People",
+      "author": "Sally Rooney",
+      "cover": "https://covers.openlibrary.org/b/id/8794265-L.jpg",
+      "pages": 304,
+      "status": "want"
     }
   ]
 }
