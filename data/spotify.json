@@ -2,29 +2,29 @@
   "configured": true,
   "timezone": "Asia/Kolkata",
   "songOfTheDay": {
-    "id": "3MDAGUzIwtNfriGkxJAazG",
-    "name": "Glowfall",
-    "artists": "Stardustara",
-    "album": "Glowfall",
-    "image": "https://i.scdn.co/image/ab67616d00001e026e48d71c0dd4c45cb1302fb5",
-    "url": "https://open.spotify.com/track/3MDAGUzIwtNfriGkxJAazG",
-    "ms": 168000,
+    "id": "660MDwkTsKjaVrpevWGo2N",
+    "name": "Falling Light",
+    "artists": "Celestial Aura",
+    "album": "Falling Light",
+    "image": "https://i.scdn.co/image/ab67616d00001e02f07d3048c8ab770242e63757",
+    "url": "https://open.spotify.com/track/660MDwkTsKjaVrpevWGo2N",
+    "ms": 136683,
     "year": 2025,
     "plays": 1,
     "day": "2026-12-26",
     "isToday": true
   },
-  "playsThatDay": 18,
+  "playsThatDay": 26,
   "lastPlayed": {
-    "id": "3MDAGUzIwtNfriGkxJAazG",
-    "name": "Glowfall",
-    "artists": "Stardustara",
-    "album": "Glowfall",
-    "image": "https://i.scdn.co/image/ab67616d00001e026e48d71c0dd4c45cb1302fb5",
-    "url": "https://open.spotify.com/track/3MDAGUzIwtNfriGkxJAazG",
-    "ms": 168000,
+    "id": "660MDwkTsKjaVrpevWGo2N",
+    "name": "Falling Light",
+    "artists": "Celestial Aura",
+    "album": "Falling Light",
+    "image": "https://i.scdn.co/image/ab67616d00001e02f07d3048c8ab770242e63757",
+    "url": "https://open.spotify.com/track/660MDwkTsKjaVrpevWGo2N",
+    "ms": 136683,
     "year": 2025,
-    "at": "2026-12-26T15:59:46+00:00"
+    "at": "2026-12-26T16:20:47+00:00"
   },
   "topMonth": [
     {
@@ -542,11 +542,11 @@
     23,
     24,
     26,
-    43,
+    51,
     28,
     49
   ],
-  "minutes": 1364,
+  "minutes": 1386,
   "listeningDays": 24,
   "historyDays": 30,
   "historySince": "2026-11-26",
@@ -556,5 +556,5 @@
     "2010s": 5,
     "2020s": 39
   },
-  "updated": "2026-12-26T16:00:49+00:00"
+  "updated": "2026-12-26T17:00:58+00:00"
 }
