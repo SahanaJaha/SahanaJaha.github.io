@@ -2,29 +2,29 @@
   "configured": true,
   "timezone": "Asia/Kolkata",
   "songOfTheDay": {
-    "id": "5837KEORGlanUg7OmwUyZ3",
-    "name": "Water Drops",
-    "artists": "myndstream",
-    "album": "Water Drops",
-    "image": "https://i.scdn.co/image/ab67616d00001e0245cc2b66f7591300976e9f68",
-    "url": "https://open.spotify.com/track/5837KEORGlanUg7OmwUyZ3",
-    "ms": 138285,
-    "year": 2025,
+    "id": "2Lhdl74nwwVGOE2Gv35QuK",
+    "name": "Cupid's Chokehold / Breakfast in America",
+    "artists": "Gym Class Heroes",
+    "album": "The Papercut Chronicles",
+    "image": "https://i.scdn.co/image/ab67616d00001e02faa6560290393ee2057a6581",
+    "url": "https://open.spotify.com/track/2Lhdl74nwwVGOE2Gv35QuK",
+    "ms": 243773,
+    "year": 2005,
     "plays": 1,
-    "day": "2026-12-24",
-    "isToday": false
+    "day": "2026-12-26",
+    "isToday": true
   },
-  "playsThatDay": 26,
+  "playsThatDay": 5,
   "lastPlayed": {
-    "id": "5837KEORGlanUg7OmwUyZ3",
-    "name": "Water Drops",
-    "artists": "myndstream",
-    "album": "Water Drops",
-    "image": "https://i.scdn.co/image/ab67616d00001e0245cc2b66f7591300976e9f68",
-    "url": "https://open.spotify.com/track/5837KEORGlanUg7OmwUyZ3",
-    "ms": 138285,
-    "year": 2025,
-    "at": "2026-12-24T16:31:36+00:00"
+    "id": "2Lhdl74nwwVGOE2Gv35QuK",
+    "name": "Cupid's Chokehold / Breakfast in America",
+    "artists": "Gym Class Heroes",
+    "album": "The Papercut Chronicles",
+    "image": "https://i.scdn.co/image/ab67616d00001e02faa6560290393ee2057a6581",
+    "url": "https://open.spotify.com/track/2Lhdl74nwwVGOE2Gv35QuK",
+    "ms": 243773,
+    "year": 2005,
+    "at": "2026-12-26T05:41:40+00:00"
   },
   "topMonth": [
     {
@@ -531,8 +531,8 @@
     19,
     11,
     2,
-    0,
-    20,
+    1,
+    24,
     24,
     10,
     20,
@@ -546,8 +546,8 @@
     28,
     49
   ],
-  "minutes": 1308,
-  "listeningDays": 23,
+  "minutes": 1325,
+  "listeningDays": 24,
   "historyDays": 30,
   "historySince": "2026-11-26",
   "avgYear": 2021,
@@ -556,5 +556,5 @@
     "2010s": 6,
     "2020s": 40
   },
-  "updated": "2026-12-25T18:00:47+00:00"
+  "updated": "2026-12-26T06:00:51+00:00"
 }
