@@ -2,29 +2,29 @@
   "configured": true,
   "timezone": "Asia/Kolkata",
   "songOfTheDay": {
-    "id": "46fyLy4W9HhAkcb67kLaAV",
-    "name": "Tourniquet",
+    "id": "3PYdxIDuBIuJSDGwfptFx4",
+    "name": "My Immortal - Band Version",
     "artists": "Evanescence",
     "album": "Fallen",
     "image": "https://i.scdn.co/image/ab67616d00001e0225f49ab23f0ec6332efef432",
-    "url": "https://open.spotify.com/track/46fyLy4W9HhAkcb67kLaAV",
-    "ms": 278066,
+    "url": "https://open.spotify.com/track/3PYdxIDuBIuJSDGwfptFx4",
+    "ms": 273360,
     "year": 2003,
     "plays": 1,
     "day": "2026-12-26",
     "isToday": true
   },
-  "playsThatDay": 7,
+  "playsThatDay": 13,
   "lastPlayed": {
-    "id": "46fyLy4W9HhAkcb67kLaAV",
-    "name": "Tourniquet",
+    "id": "3PYdxIDuBIuJSDGwfptFx4",
+    "name": "My Immortal - Band Version",
     "artists": "Evanescence",
     "album": "Fallen",
     "image": "https://i.scdn.co/image/ab67616d00001e0225f49ab23f0ec6332efef432",
-    "url": "https://open.spotify.com/track/46fyLy4W9HhAkcb67kLaAV",
-    "ms": 278066,
+    "url": "https://open.spotify.com/track/3PYdxIDuBIuJSDGwfptFx4",
+    "ms": 273360,
     "year": 2003,
-    "at": "2026-12-26T06:59:34+00:00"
+    "at": "2026-12-26T07:25:27+00:00"
   },
   "topMonth": [
     {
@@ -247,14 +247,14 @@
       "url": "https://open.spotify.com/artist/5NhgsV7qPWHZqYEMKzbYvo"
     },
     {
+      "name": "Evanescence",
+      "image": "https://i.scdn.co/image/ab67616100005174f42c2c9bead41b262780ea89",
+      "url": "https://open.spotify.com/artist/5nGIFgo0shDenQYSE0Sn7c"
+    },
+    {
       "name": "Halsey",
       "image": "https://i.scdn.co/image/ab6761610000517415136101a0f63f0b2800b9dc",
       "url": "https://open.spotify.com/artist/26VFTg2z8YR0cCuwLzESi2"
-    },
-    {
-      "name": "VOILÀ",
-      "image": "https://i.scdn.co/image/ab6761610000517406964cf923704541b6222601",
-      "url": "https://open.spotify.com/artist/6NnBBumbcMYsaPTHFhPtXD"
     }
   ],
   "wheel": [
@@ -533,7 +533,7 @@
     2,
     1,
     24,
-    26,
+    29,
     10,
     20,
     6,
@@ -546,15 +546,15 @@
     28,
     49
   ],
-  "minutes": 1333,
+  "minutes": 1351,
   "listeningDays": 24,
   "historyDays": 30,
   "historySince": "2026-11-26",
-  "avgYear": 2021,
+  "avgYear": 2020,
   "decades": {
-    "2000s": 4,
-    "2010s": 6,
-    "2020s": 40
+    "2000s": 6,
+    "2010s": 5,
+    "2020s": 39
   },
-  "updated": "2026-12-26T07:01:02+00:00"
+  "updated": "2026-12-26T08:00:53+00:00"
 }
