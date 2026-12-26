@@ -348,7 +348,8 @@
       "cover": "https://covers.openlibrary.org/b/id/11262102-L.jpg",
       "pages": 448,
       "status": "reading",
-      "started": "2026-12-26"
+      "started": "2026-12-26",
+      "progress": 25
     },
     {
       "title": "The Memory Police",
