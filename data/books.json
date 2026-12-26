@@ -347,9 +347,9 @@
       "author": "Fredrik Backman",
       "cover": "https://covers.openlibrary.org/b/id/11262102-L.jpg",
       "pages": 448,
-      "status": "reading",
+      "status": "read",
       "started": "2026-12-26",
-      "progress": 50
+      "finished": "2026-12-26"
     },
     {
       "title": "The Memory Police",
