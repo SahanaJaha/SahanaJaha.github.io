@@ -2,29 +2,29 @@
   "configured": true,
   "timezone": "Asia/Kolkata",
   "songOfTheDay": {
-    "id": "3PYdxIDuBIuJSDGwfptFx4",
-    "name": "My Immortal - Band Version",
-    "artists": "Evanescence",
-    "album": "Fallen",
-    "image": "https://i.scdn.co/image/ab67616d00001e0225f49ab23f0ec6332efef432",
-    "url": "https://open.spotify.com/track/3PYdxIDuBIuJSDGwfptFx4",
-    "ms": 273360,
-    "year": 2003,
+    "id": "3MDAGUzIwtNfriGkxJAazG",
+    "name": "Glowfall",
+    "artists": "Stardustara",
+    "album": "Glowfall",
+    "image": "https://i.scdn.co/image/ab67616d00001e026e48d71c0dd4c45cb1302fb5",
+    "url": "https://open.spotify.com/track/3MDAGUzIwtNfriGkxJAazG",
+    "ms": 168000,
+    "year": 2025,
     "plays": 1,
     "day": "2026-12-26",
     "isToday": true
   },
-  "playsThatDay": 13,
+  "playsThatDay": 18,
   "lastPlayed": {
-    "id": "3PYdxIDuBIuJSDGwfptFx4",
-    "name": "My Immortal - Band Version",
-    "artists": "Evanescence",
-    "album": "Fallen",
-    "image": "https://i.scdn.co/image/ab67616d00001e0225f49ab23f0ec6332efef432",
-    "url": "https://open.spotify.com/track/3PYdxIDuBIuJSDGwfptFx4",
-    "ms": 273360,
-    "year": 2003,
-    "at": "2026-12-26T07:25:27+00:00"
+    "id": "3MDAGUzIwtNfriGkxJAazG",
+    "name": "Glowfall",
+    "artists": "Stardustara",
+    "album": "Glowfall",
+    "image": "https://i.scdn.co/image/ab67616d00001e026e48d71c0dd4c45cb1302fb5",
+    "url": "https://open.spotify.com/track/3MDAGUzIwtNfriGkxJAazG",
+    "ms": 168000,
+    "year": 2025,
+    "at": "2026-12-26T15:59:46+00:00"
   },
   "topMonth": [
     {
@@ -534,7 +534,7 @@
     1,
     24,
     29,
-    10,
+    11,
     20,
     6,
     20,
@@ -542,11 +542,11 @@
     23,
     24,
     26,
-    39,
+    43,
     28,
     49
   ],
-  "minutes": 1351,
+  "minutes": 1364,
   "listeningDays": 24,
   "historyDays": 30,
   "historySince": "2026-11-26",
@@ -556,5 +556,5 @@
     "2010s": 5,
     "2020s": 39
   },
-  "updated": "2026-12-26T08:00:53+00:00"
+  "updated": "2026-12-26T16:00:49+00:00"
 }
