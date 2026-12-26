@@ -2,29 +2,29 @@
   "configured": true,
   "timezone": "Asia/Kolkata",
   "songOfTheDay": {
-    "id": "2Lhdl74nwwVGOE2Gv35QuK",
-    "name": "Cupid's Chokehold / Breakfast in America",
-    "artists": "Gym Class Heroes",
-    "album": "The Papercut Chronicles",
-    "image": "https://i.scdn.co/image/ab67616d00001e02faa6560290393ee2057a6581",
-    "url": "https://open.spotify.com/track/2Lhdl74nwwVGOE2Gv35QuK",
-    "ms": 243773,
-    "year": 2005,
+    "id": "46fyLy4W9HhAkcb67kLaAV",
+    "name": "Tourniquet",
+    "artists": "Evanescence",
+    "album": "Fallen",
+    "image": "https://i.scdn.co/image/ab67616d00001e0225f49ab23f0ec6332efef432",
+    "url": "https://open.spotify.com/track/46fyLy4W9HhAkcb67kLaAV",
+    "ms": 278066,
+    "year": 2003,
     "plays": 1,
     "day": "2026-12-26",
     "isToday": true
   },
-  "playsThatDay": 5,
+  "playsThatDay": 7,
   "lastPlayed": {
-    "id": "2Lhdl74nwwVGOE2Gv35QuK",
-    "name": "Cupid's Chokehold / Breakfast in America",
-    "artists": "Gym Class Heroes",
-    "album": "The Papercut Chronicles",
-    "image": "https://i.scdn.co/image/ab67616d00001e02faa6560290393ee2057a6581",
-    "url": "https://open.spotify.com/track/2Lhdl74nwwVGOE2Gv35QuK",
-    "ms": 243773,
-    "year": 2005,
-    "at": "2026-12-26T05:41:40+00:00"
+    "id": "46fyLy4W9HhAkcb67kLaAV",
+    "name": "Tourniquet",
+    "artists": "Evanescence",
+    "album": "Fallen",
+    "image": "https://i.scdn.co/image/ab67616d00001e0225f49ab23f0ec6332efef432",
+    "url": "https://open.spotify.com/track/46fyLy4W9HhAkcb67kLaAV",
+    "ms": 278066,
+    "year": 2003,
+    "at": "2026-12-26T06:59:34+00:00"
   },
   "topMonth": [
     {
@@ -118,14 +118,14 @@
       "year": 2021
     },
     {
-      "id": "1vezKKI9PZnHIMFzzDcF6U",
-      "name": "If I Don't Laugh, I'll Cry",
-      "artists": "Frawley",
-      "album": "If I Don't Laugh, I'll Cry",
-      "image": "https://i.scdn.co/image/ab67616d00001e029a779da8fcae2e4e63f6ead8",
-      "url": "https://open.spotify.com/track/1vezKKI9PZnHIMFzzDcF6U",
-      "ms": 198009,
-      "year": 2022
+      "id": "6nzGb4nwT0IIjug7GdT18Z",
+      "name": "Notice",
+      "artists": "Jordan Rawson",
+      "album": "Notice",
+      "image": "https://i.scdn.co/image/ab67616d00001e02ca5866516c86666a66e79289",
+      "url": "https://open.spotify.com/track/6nzGb4nwT0IIjug7GdT18Z",
+      "ms": 184332,
+      "year": 2026
     }
   ],
   "topAllTime": [
@@ -533,7 +533,7 @@
     2,
     1,
     24,
-    24,
+    26,
     10,
     20,
     6,
@@ -546,7 +546,7 @@
     28,
     49
   ],
-  "minutes": 1325,
+  "minutes": 1333,
   "listeningDays": 24,
   "historyDays": 30,
   "historySince": "2026-11-26",
@@ -556,5 +556,5 @@
     "2010s": 6,
     "2020s": 40
   },
-  "updated": "2026-12-26T06:00:51+00:00"
+  "updated": "2026-12-26T07:01:02+00:00"
 }
