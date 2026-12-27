@@ -414,9 +414,9 @@
       "author": "Uketsu",
       "cover": "https://covers.openlibrary.org/b/id/15123137-L.jpg",
       "pages": 239,
-      "status": "reading",
+      "status": "read",
       "started": "2026-12-26",
-      "progress": 20
+      "finished": "2026-12-27"
     },
     {
       "title": "Algorithms to Live By",
