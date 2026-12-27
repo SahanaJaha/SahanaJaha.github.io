@@ -417,6 +417,14 @@
       "status": "reading",
       "started": "2026-12-26",
       "progress": 20
+    },
+    {
+      "title": "Algorithms to Live By",
+      "author": "Brian Christian",
+      "cover": "https://covers.openlibrary.org/b/id/8042539-L.jpg",
+      "pages": 359,
+      "status": "reading",
+      "started": "2026-12-27"
     }
   ]
 }
