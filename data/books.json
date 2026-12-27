@@ -424,7 +424,8 @@
       "cover": "https://covers.openlibrary.org/b/id/8042539-L.jpg",
       "pages": 359,
       "status": "reading",
-      "started": "2026-12-27"
+      "started": "2026-12-27",
+      "progress": 10
     }
   ]
 }
