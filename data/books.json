@@ -435,7 +435,8 @@
       "cover": "https://covers.openlibrary.org/b/id/9094101-L.jpg",
       "pages": 288,
       "status": "reading",
-      "started": "2026-12-28"
+      "started": "2026-12-28",
+      "progress": 10
     }
   ]
 }
