@@ -242,11 +242,6 @@
       "url": "https://open.spotify.com/artist/1McMsnEElThX1knmY4oliG"
     },
     {
-      "name": "Cameron Whitcomb",
-      "image": "https://i.scdn.co/image/ab67616100005174bca91af2352030d5f1cc32be",
-      "url": "https://open.spotify.com/artist/6dhXvR5MsnlwYguRuqoapR"
-    },
-    {
       "name": "Evanescence",
       "image": "https://i.scdn.co/image/ab67616100005174f42c2c9bead41b262780ea89",
       "url": "https://open.spotify.com/artist/5nGIFgo0shDenQYSE0Sn7c"
@@ -255,6 +250,11 @@
       "name": "Halsey",
       "image": "https://i.scdn.co/image/ab6761610000517415136101a0f63f0b2800b9dc",
       "url": "https://open.spotify.com/artist/26VFTg2z8YR0cCuwLzESi2"
+    },
+    {
+      "name": "VOILÀ",
+      "image": "https://i.scdn.co/image/ab6761610000517406964cf923704541b6222601",
+      "url": "https://open.spotify.com/artist/6NnBBumbcMYsaPTHFhPtXD"
     }
   ],
   "wheel": [
@@ -553,8 +553,8 @@
   "avgYear": 2021,
   "decades": {
     "2000s": 6,
-    "2010s": 6,
-    "2020s": 38
+    "2010s": 5,
+    "2020s": 39
   },
-  "updated": "2026-12-29T08:00:54+00:00"
+  "updated": "2026-12-29T09:00:57+00:00"
 }
