@@ -28,16 +28,6 @@
   },
   "topMonth": [
     {
-      "id": "1rOlTL4pKQ9Y1fURua4AJR",
-      "name": "My Body Is a Cage",
-      "artists": "Arcade Fire",
-      "album": "Neon Bible",
-      "image": "https://i.scdn.co/image/ab67616d00001e029e0e42aa866e5fa167b19608",
-      "url": "https://open.spotify.com/track/1rOlTL4pKQ9Y1fURua4AJR",
-      "ms": 287240,
-      "year": 2007
-    },
-    {
       "id": "6Qp9lGCDdiASYObxtvyhC6",
       "name": "The Neighborhood",
       "artists": "Scott Helman",
@@ -126,6 +116,16 @@
       "url": "https://open.spotify.com/track/6nzGb4nwT0IIjug7GdT18Z",
       "ms": 184332,
       "year": 2026
+    },
+    {
+      "id": "1rOlTL4pKQ9Y1fURua4AJR",
+      "name": "My Body Is a Cage",
+      "artists": "Arcade Fire",
+      "album": "Neon Bible",
+      "image": "https://i.scdn.co/image/ab67616d00001e029e0e42aa866e5fa167b19608",
+      "url": "https://open.spotify.com/track/1rOlTL4pKQ9Y1fURua4AJR",
+      "ms": 287240,
+      "year": 2007
     }
   ],
   "topAllTime": [
@@ -553,8 +553,8 @@
   "avgYear": 2021,
   "decades": {
     "2000s": 6,
-    "2010s": 5,
-    "2020s": 39
+    "2010s": 6,
+    "2020s": 38
   },
-  "updated": "2026-12-29T15:00:55+00:00"
+  "updated": "2026-12-29T16:01:12+00:00"
 }
