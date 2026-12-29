@@ -2,29 +2,29 @@
   "configured": true,
   "timezone": "Asia/Kolkata",
   "songOfTheDay": {
-    "id": "4II6CiYRsyuERn0KvUJoTG",
-    "name": "Bad Dreams - Stripped",
-    "artists": "Faouzia",
-    "album": "Bad Dreams (Stripped)",
-    "image": "https://i.scdn.co/image/ab67616d00001e02f3300c845ea498cd0e236590",
-    "url": "https://open.spotify.com/track/4II6CiYRsyuERn0KvUJoTG",
-    "ms": 171351,
-    "year": 2018,
+    "id": "6fyQkVnNLHYzwCIfG0aSYU",
+    "name": "Bus 471",
+    "artists": "Demized",
+    "album": "Bus 471",
+    "image": "https://i.scdn.co/image/ab67616d00001e020c9713e7122411be1d781875",
+    "url": "https://open.spotify.com/track/6fyQkVnNLHYzwCIfG0aSYU",
+    "ms": 116244,
+    "year": 2026,
     "plays": 1,
     "day": "2026-12-29",
     "isToday": true
   },
-  "playsThatDay": 25,
+  "playsThatDay": 27,
   "lastPlayed": {
-    "id": "4II6CiYRsyuERn0KvUJoTG",
-    "name": "Bad Dreams - Stripped",
-    "artists": "Faouzia",
-    "album": "Bad Dreams (Stripped)",
-    "image": "https://i.scdn.co/image/ab67616d00001e02f3300c845ea498cd0e236590",
-    "url": "https://open.spotify.com/track/4II6CiYRsyuERn0KvUJoTG",
-    "ms": 171351,
-    "year": 2018,
-    "at": "2026-12-29T07:56:08+00:00"
+    "id": "6fyQkVnNLHYzwCIfG0aSYU",
+    "name": "Bus 471",
+    "artists": "Demized",
+    "album": "Bus 471",
+    "image": "https://i.scdn.co/image/ab67616d00001e020c9713e7122411be1d781875",
+    "url": "https://open.spotify.com/track/6fyQkVnNLHYzwCIfG0aSYU",
+    "ms": 116244,
+    "year": 2026,
+    "at": "2026-12-29T17:26:26+00:00"
   },
   "topMonth": [
     {
@@ -543,10 +543,10 @@
     24,
     26,
     52,
-    28,
+    30,
     48
   ],
-  "minutes": 1461,
+  "minutes": 1465,
   "listeningDays": 22,
   "historyDays": 30,
   "historySince": "2026-11-30",
@@ -556,5 +556,5 @@
     "2010s": 6,
     "2020s": 38
   },
-  "updated": "2026-12-29T16:01:12+00:00"
+  "updated": "2026-12-29T18:00:52+00:00"
 }
