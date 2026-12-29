@@ -2,29 +2,29 @@
   "configured": true,
   "timezone": "Asia/Kolkata",
   "songOfTheDay": {
-    "id": "3xz3kuyw9RYBbuja7occw1",
-    "name": "Going, Going, Gone",
-    "artists": "Michael Sanzone",
-    "album": "Going, Going, Gone",
-    "image": "https://i.scdn.co/image/ab67616d00001e02924b580e33fe909d74994b82",
-    "url": "https://open.spotify.com/track/3xz3kuyw9RYBbuja7occw1",
-    "ms": 180000,
+    "id": "5uQ3vWMDvHlm1KL3YcBPeE",
+    "name": "Fur Elise",
+    "artists": "Faouzia",
+    "album": "Fur Elise",
+    "image": "https://i.scdn.co/image/ab67616d00001e02449531404e0378bdb657bdf6",
+    "url": "https://open.spotify.com/track/5uQ3vWMDvHlm1KL3YcBPeE",
+    "ms": 164490,
     "year": 2024,
     "plays": 1,
     "day": "2026-12-29",
     "isToday": true
   },
-  "playsThatDay": 7,
+  "playsThatDay": 24,
   "lastPlayed": {
-    "id": "3xz3kuyw9RYBbuja7occw1",
-    "name": "Going, Going, Gone",
-    "artists": "Michael Sanzone",
-    "album": "Going, Going, Gone",
-    "image": "https://i.scdn.co/image/ab67616d00001e02924b580e33fe909d74994b82",
-    "url": "https://open.spotify.com/track/3xz3kuyw9RYBbuja7occw1",
-    "ms": 180000,
+    "id": "5uQ3vWMDvHlm1KL3YcBPeE",
+    "name": "Fur Elise",
+    "artists": "Faouzia",
+    "album": "Fur Elise",
+    "image": "https://i.scdn.co/image/ab67616d00001e02449531404e0378bdb657bdf6",
+    "url": "https://open.spotify.com/track/5uQ3vWMDvHlm1KL3YcBPeE",
+    "ms": 164490,
     "year": 2024,
-    "at": "2026-12-29T06:58:32+00:00"
+    "at": "2026-12-29T07:54:58+00:00"
   },
   "topMonth": [
     {
@@ -46,16 +46,6 @@
       "url": "https://open.spotify.com/track/6Qp9lGCDdiASYObxtvyhC6",
       "ms": 235784,
       "year": 2026
-    },
-    {
-      "id": "33Z21GrqIGKlxF7hrz9bLd",
-      "name": "Don't Feel Like Feeling Sad Today",
-      "artists": "YUNGBLUD",
-      "album": "YUNGBLUD",
-      "image": "https://i.scdn.co/image/ab67616d00001e02661c226e74eeed60652291c0",
-      "url": "https://open.spotify.com/track/33Z21GrqIGKlxF7hrz9bLd",
-      "ms": 116483,
-      "year": 2022
     },
     {
       "id": "0vH52Icuf6LzOFrkHE8mZG",
@@ -86,6 +76,16 @@
       "url": "https://open.spotify.com/track/7n4Kzq0CgTgncIESQDDqzj",
       "ms": 160816,
       "year": 2026
+    },
+    {
+      "id": "7G8EmDx7L5zRHb6rBJDqEG",
+      "name": "UNETHICAL",
+      "artists": "Faouzia",
+      "album": "FILM NOIR",
+      "image": "https://i.scdn.co/image/ab67616d00001e026224a61efd4fe783c1832bd7",
+      "url": "https://open.spotify.com/track/7G8EmDx7L5zRHb6rBJDqEG",
+      "ms": 219864,
+      "year": 2025
     },
     {
       "id": "3PhzwF9SOkkMIoUSIxFtwo",
@@ -232,19 +232,19 @@
   ],
   "topArtists": [
     {
+      "name": "Faouzia",
+      "image": "https://i.scdn.co/image/ab676161000051746310c4d3dcfe99b0a9da2a30",
+      "url": "https://open.spotify.com/artist/5NhgsV7qPWHZqYEMKzbYvo"
+    },
+    {
       "name": "Olivia Rodrigo",
       "image": "https://i.scdn.co/image/ab67616100005174b14eb4dcfd2f3858bed06e44",
       "url": "https://open.spotify.com/artist/1McMsnEElThX1knmY4oliG"
     },
     {
-      "name": "YUNGBLUD",
-      "image": "https://i.scdn.co/image/ab676161000051747c9287712c4355e54c94e0d0",
-      "url": "https://open.spotify.com/artist/6Ad91Jof8Niiw0lGLLi3NW"
-    },
-    {
-      "name": "Faouzia",
-      "image": "https://i.scdn.co/image/ab676161000051746310c4d3dcfe99b0a9da2a30",
-      "url": "https://open.spotify.com/artist/5NhgsV7qPWHZqYEMKzbYvo"
+      "name": "Cameron Whitcomb",
+      "image": "https://i.scdn.co/image/ab67616100005174bca91af2352030d5f1cc32be",
+      "url": "https://open.spotify.com/artist/6dhXvR5MsnlwYguRuqoapR"
     },
     {
       "name": "Evanescence",
@@ -533,8 +533,8 @@
     2,
     1,
     24,
-    36,
-    11,
+    44,
+    20,
     20,
     6,
     20,
@@ -546,15 +546,15 @@
     28,
     48
   ],
-  "minutes": 1402,
+  "minutes": 1458,
   "listeningDays": 22,
   "historyDays": 30,
   "historySince": "2026-11-30",
-  "avgYear": 2020,
+  "avgYear": 2021,
   "decades": {
     "2000s": 6,
-    "2010s": 5,
-    "2020s": 39
+    "2010s": 6,
+    "2020s": 38
   },
-  "updated": "2026-12-29T07:00:53+00:00"
+  "updated": "2026-12-29T08:00:54+00:00"
 }
