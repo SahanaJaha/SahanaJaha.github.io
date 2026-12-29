@@ -2,29 +2,29 @@
   "configured": true,
   "timezone": "Asia/Kolkata",
   "songOfTheDay": {
-    "id": "5uQ3vWMDvHlm1KL3YcBPeE",
-    "name": "Fur Elise",
+    "id": "4II6CiYRsyuERn0KvUJoTG",
+    "name": "Bad Dreams - Stripped",
     "artists": "Faouzia",
-    "album": "Fur Elise",
-    "image": "https://i.scdn.co/image/ab67616d00001e02449531404e0378bdb657bdf6",
-    "url": "https://open.spotify.com/track/5uQ3vWMDvHlm1KL3YcBPeE",
-    "ms": 164490,
-    "year": 2024,
+    "album": "Bad Dreams (Stripped)",
+    "image": "https://i.scdn.co/image/ab67616d00001e02f3300c845ea498cd0e236590",
+    "url": "https://open.spotify.com/track/4II6CiYRsyuERn0KvUJoTG",
+    "ms": 171351,
+    "year": 2018,
     "plays": 1,
     "day": "2026-12-29",
     "isToday": true
   },
-  "playsThatDay": 24,
+  "playsThatDay": 25,
   "lastPlayed": {
-    "id": "5uQ3vWMDvHlm1KL3YcBPeE",
-    "name": "Fur Elise",
+    "id": "4II6CiYRsyuERn0KvUJoTG",
+    "name": "Bad Dreams - Stripped",
     "artists": "Faouzia",
-    "album": "Fur Elise",
-    "image": "https://i.scdn.co/image/ab67616d00001e02449531404e0378bdb657bdf6",
-    "url": "https://open.spotify.com/track/5uQ3vWMDvHlm1KL3YcBPeE",
-    "ms": 164490,
-    "year": 2024,
-    "at": "2026-12-29T07:54:58+00:00"
+    "album": "Bad Dreams (Stripped)",
+    "image": "https://i.scdn.co/image/ab67616d00001e02f3300c845ea498cd0e236590",
+    "url": "https://open.spotify.com/track/4II6CiYRsyuERn0KvUJoTG",
+    "ms": 171351,
+    "year": 2018,
+    "at": "2026-12-29T07:56:08+00:00"
   },
   "topMonth": [
     {
@@ -534,7 +534,7 @@
     1,
     24,
     44,
-    20,
+    21,
     20,
     6,
     20,
@@ -546,7 +546,7 @@
     28,
     48
   ],
-  "minutes": 1458,
+  "minutes": 1461,
   "listeningDays": 22,
   "historyDays": 30,
   "historySince": "2026-11-30",
@@ -556,5 +556,5 @@
     "2010s": 5,
     "2020s": 39
   },
-  "updated": "2026-12-29T09:00:57+00:00"
+  "updated": "2026-12-29T15:00:55+00:00"
 }
