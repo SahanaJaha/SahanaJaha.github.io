@@ -122,7 +122,8 @@
       "cover": "https://covers.openlibrary.org/b/id/11058809-L.jpg",
       "pages": 320,
       "status": "reading",
-      "started": "2026-12-30"
+      "started": "2026-12-30",
+      "progress": 25
     },
     {
       "title": "Where the Crawdads Sing",
