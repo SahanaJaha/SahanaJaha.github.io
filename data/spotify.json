@@ -2,29 +2,29 @@
   "configured": true,
   "timezone": "Asia/Kolkata",
   "songOfTheDay": {
-    "id": "6fyQkVnNLHYzwCIfG0aSYU",
-    "name": "Bus 471",
-    "artists": "Demized",
-    "album": "Bus 471",
-    "image": "https://i.scdn.co/image/ab67616d00001e020c9713e7122411be1d781875",
-    "url": "https://open.spotify.com/track/6fyQkVnNLHYzwCIfG0aSYU",
-    "ms": 116244,
+    "id": "3iB3wVJbMV3GjJa3SghSR3",
+    "name": "Geometry",
+    "artists": "les marais",
+    "album": "Geometry",
+    "image": "https://i.scdn.co/image/ab67616d00001e02ab84797a95e868d3bde82911",
+    "url": "https://open.spotify.com/track/3iB3wVJbMV3GjJa3SghSR3",
+    "ms": 136666,
     "year": 2026,
     "plays": 1,
-    "day": "2026-12-29",
-    "isToday": false
+    "day": "2026-12-30",
+    "isToday": true
   },
-  "playsThatDay": 27,
+  "playsThatDay": 2,
   "lastPlayed": {
-    "id": "6fyQkVnNLHYzwCIfG0aSYU",
-    "name": "Bus 471",
-    "artists": "Demized",
-    "album": "Bus 471",
-    "image": "https://i.scdn.co/image/ab67616d00001e020c9713e7122411be1d781875",
-    "url": "https://open.spotify.com/track/6fyQkVnNLHYzwCIfG0aSYU",
-    "ms": 116244,
+    "id": "3iB3wVJbMV3GjJa3SghSR3",
+    "name": "Geometry",
+    "artists": "les marais",
+    "album": "Geometry",
+    "image": "https://i.scdn.co/image/ab67616d00001e02ab84797a95e868d3bde82911",
+    "url": "https://open.spotify.com/track/3iB3wVJbMV3GjJa3SghSR3",
+    "ms": 136666,
     "year": 2026,
-    "at": "2026-12-29T17:26:26+00:00"
+    "at": "2026-12-30T05:58:48+00:00"
   },
   "topMonth": [
     {
@@ -532,7 +532,7 @@
     11,
     2,
     1,
-    24,
+    26,
     44,
     21,
     20,
@@ -544,10 +544,10 @@
     26,
     52,
     30,
-    48
+    49
   ],
-  "minutes": 1465,
-  "listeningDays": 22,
+  "minutes": 1474,
+  "listeningDays": 23,
   "historyDays": 30,
   "historySince": "2026-11-30",
   "avgYear": 2021,
@@ -556,5 +556,5 @@
     "2010s": 7,
     "2020s": 37
   },
-  "updated": "2026-12-29T18:43:23+00:00"
+  "updated": "2026-12-30T06:00:50+00:00"
 }
