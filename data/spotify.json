@@ -2,29 +2,29 @@
   "configured": true,
   "timezone": "Asia/Kolkata",
   "songOfTheDay": {
-    "id": "6lo9RZlnRcTkCRulpVcxdu",
-    "name": "derby",
-    "artists": "le gronk",
-    "album": "derby",
-    "image": "https://i.scdn.co/image/ab67616d00001e0203ca22b073d216756fe35333",
-    "url": "https://open.spotify.com/track/6lo9RZlnRcTkCRulpVcxdu",
-    "ms": 157087,
+    "id": "42NQphnmJaNTvzfD57IFTI",
+    "name": "Through the Whispering Trees",
+    "artists": "Taylor S Brooks",
+    "album": "Through the Whispering Trees",
+    "image": "https://i.scdn.co/image/ab67616d00001e0243deb73643a7973aa1d81b65",
+    "url": "https://open.spotify.com/track/42NQphnmJaNTvzfD57IFTI",
+    "ms": 185178,
     "year": 2026,
     "plays": 1,
     "day": "2026-12-30",
     "isToday": false
   },
-  "playsThatDay": 7,
+  "playsThatDay": 8,
   "lastPlayed": {
-    "id": "6lo9RZlnRcTkCRulpVcxdu",
-    "name": "derby",
-    "artists": "le gronk",
-    "album": "derby",
-    "image": "https://i.scdn.co/image/ab67616d00001e0203ca22b073d216756fe35333",
-    "url": "https://open.spotify.com/track/6lo9RZlnRcTkCRulpVcxdu",
-    "ms": 157087,
+    "id": "42NQphnmJaNTvzfD57IFTI",
+    "name": "Through the Whispering Trees",
+    "artists": "Taylor S Brooks",
+    "album": "Through the Whispering Trees",
+    "image": "https://i.scdn.co/image/ab67616d00001e0243deb73643a7973aa1d81b65",
+    "url": "https://open.spotify.com/track/42NQphnmJaNTvzfD57IFTI",
+    "ms": 185178,
     "year": 2026,
-    "at": "2026-12-30T06:10:17+00:00"
+    "at": "2026-12-30T06:13:17+00:00"
   },
   "topMonth": [
     {
@@ -532,7 +532,7 @@
     11,
     2,
     1,
-    25,
+    26,
     44,
     19,
     13,
@@ -546,7 +546,7 @@
     30,
     48
   ],
-  "minutes": 1434,
+  "minutes": 1437,
   "listeningDays": 22,
   "historyDays": 30,
   "historySince": "2026-12-01",
@@ -556,5 +556,5 @@
     "2010s": 8,
     "2020s": 37
   },
-  "updated": "2026-12-31T09:01:01+00:00"
+  "updated": "2026-12-31T09:47:56+00:00"
 }
