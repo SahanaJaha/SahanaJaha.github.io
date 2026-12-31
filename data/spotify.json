@@ -78,16 +78,6 @@
       "year": 2025
     },
     {
-      "id": "3PhzwF9SOkkMIoUSIxFtwo",
-      "name": "I Lost Myself In Loving You",
-      "artists": "Jamie Miller",
-      "album": "Broken Memories",
-      "image": "https://i.scdn.co/image/ab67616d00001e02a3c9f6b1facdce4045f6ca8e",
-      "url": "https://open.spotify.com/track/3PhzwF9SOkkMIoUSIxFtwo",
-      "ms": 201306,
-      "year": 2022
-    },
-    {
       "id": "1XwRuyt6x8GHpYPqwIprMK",
       "name": "Sad Songs",
       "artists": "Kyd the Band",
@@ -125,6 +115,16 @@
       "image": "https://i.scdn.co/image/ab67616d00001e02e85259a1cae29a8d91f2093d",
       "url": "https://open.spotify.com/track/3IX0yuEVvDbnqUwMBB3ouC",
       "ms": 184783,
+      "year": 2023
+    },
+    {
+      "id": "6twjuBZfRJIZnoHrghzWLk",
+      "name": "Blame Brett",
+      "artists": "The Beaches",
+      "album": "Blame My Ex",
+      "image": "https://i.scdn.co/image/ab67616d00001e02b031aad441b2c4eb2efadf7c",
+      "url": "https://open.spotify.com/track/6twjuBZfRJIZnoHrghzWLk",
+      "ms": 177003,
       "year": 2023
     }
   ],
@@ -247,14 +247,14 @@
       "url": "https://open.spotify.com/artist/5nGIFgo0shDenQYSE0Sn7c"
     },
     {
-      "name": "VOILÀ",
-      "image": "https://i.scdn.co/image/ab6761610000517406964cf923704541b6222601",
-      "url": "https://open.spotify.com/artist/6NnBBumbcMYsaPTHFhPtXD"
-    },
-    {
       "name": "Halsey",
       "image": "https://i.scdn.co/image/ab6761610000517415136101a0f63f0b2800b9dc",
       "url": "https://open.spotify.com/artist/26VFTg2z8YR0cCuwLzESi2"
+    },
+    {
+      "name": "VOILÀ",
+      "image": "https://i.scdn.co/image/ab6761610000517406964cf923704541b6222601",
+      "url": "https://open.spotify.com/artist/6NnBBumbcMYsaPTHFhPtXD"
     }
   ],
   "wheel": [
@@ -537,7 +537,7 @@
     19,
     13,
     6,
-    18,
+    17,
     21,
     23,
     23,
@@ -546,7 +546,7 @@
     30,
     48
   ],
-  "minutes": 1437,
+  "minutes": 1434,
   "listeningDays": 22,
   "historyDays": 30,
   "historySince": "2026-12-01",
@@ -556,5 +556,5 @@
     "2010s": 8,
     "2020s": 37
   },
-  "updated": "2026-12-31T09:47:56+00:00"
+  "updated": "2026-12-31T11:00:59+00:00"
 }
