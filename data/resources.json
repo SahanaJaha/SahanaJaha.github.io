@@ -42,5 +42,23 @@
       "size": 357956,
       "added": "2026-12-01"
     }
+  ],
+  "SI424": [
+    {
+      "title": "SI424 study guide",
+      "tag": "study guide",
+      "kind": "pdf",
+      "file": "resources/SI424/SI424_study_guide.pdf",
+      "size": 832454,
+      "added": "2026-12-31"
+    },
+    {
+      "title": "SI424 workbook",
+      "tag": "workbook",
+      "kind": "pdf",
+      "file": "resources/SI424/SI424_workbook.pdf",
+      "size": 373435,
+      "added": "2026-12-31"
+    }
   ]
 }
