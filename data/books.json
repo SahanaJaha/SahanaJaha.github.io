@@ -448,7 +448,12 @@
       "cover": "https://covers.openlibrary.org/b/id/9315164-L.jpg",
       "pages": 163,
       "status": "reading",
-      "started": "2026-12-31"
+      "started": "2026-12-31",
+      "margins": [
+        {
+          "quote": "Good, I pulled off being a “person.” I’d felt similarly reassured any number of times here in the convenience store."
+        }
+      ]
     }
   ]
 }
