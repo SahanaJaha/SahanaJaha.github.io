@@ -2,29 +2,29 @@
   "configured": true,
   "timezone": "Asia/Kolkata",
   "songOfTheDay": {
-    "id": "6yfrht7uwfrbggDIKZqTAU",
-    "name": "stepping stones",
-    "artists": "slowburn",
-    "album": "stepping stones",
-    "image": "https://i.scdn.co/image/ab67616d00001e026d35b3ccdce3b25b5014fefd",
-    "url": "https://open.spotify.com/track/6yfrht7uwfrbggDIKZqTAU",
-    "ms": 124275,
+    "id": "5XJF6cn1cOM04wxfXpt1fn",
+    "name": "decades",
+    "artists": "Ben Jammin' Beats",
+    "album": "decades",
+    "image": "https://i.scdn.co/image/ab67616d00001e0257107e8a855aacce932df0de",
+    "url": "https://open.spotify.com/track/5XJF6cn1cOM04wxfXpt1fn",
+    "ms": 129782,
     "year": 2026,
     "plays": 1,
     "day": "2026-12-31",
     "isToday": true
   },
-  "playsThatDay": 4,
+  "playsThatDay": 24,
   "lastPlayed": {
-    "id": "6yfrht7uwfrbggDIKZqTAU",
-    "name": "stepping stones",
-    "artists": "slowburn",
-    "album": "stepping stones",
-    "image": "https://i.scdn.co/image/ab67616d00001e026d35b3ccdce3b25b5014fefd",
-    "url": "https://open.spotify.com/track/6yfrht7uwfrbggDIKZqTAU",
-    "ms": 124275,
+    "id": "5XJF6cn1cOM04wxfXpt1fn",
+    "name": "decades",
+    "artists": "Ben Jammin' Beats",
+    "album": "decades",
+    "image": "https://i.scdn.co/image/ab67616d00001e0257107e8a855aacce932df0de",
+    "url": "https://open.spotify.com/track/5XJF6cn1cOM04wxfXpt1fn",
+    "ms": 129782,
     "year": 2026,
-    "at": "2026-12-31T16:58:51+00:00"
+    "at": "2026-12-31T17:46:55+00:00"
   },
   "topMonth": [
     {
@@ -543,18 +543,18 @@
     19,
     26,
     51,
-    34,
-    48
+    44,
+    54
   ],
-  "minutes": 1341,
-  "listeningDays": 23,
+  "minutes": 1378,
+  "listeningDays": 22,
   "historyDays": 30,
-  "historySince": "2026-12-01",
+  "historySince": "2026-12-02",
   "avgYear": 2021,
   "decades": {
     "2000s": 5,
     "2010s": 8,
     "2020s": 37
   },
-  "updated": "2026-12-31T17:01:08+00:00"
+  "updated": "2026-12-31T17:49:21+00:00"
 }
