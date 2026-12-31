@@ -441,6 +441,14 @@
       "status": "reading",
       "started": "2026-12-27",
       "progress": 20
+    },
+    {
+      "title": "Convenience store woman",
+      "author": "村田沙耶香",
+      "cover": "https://covers.openlibrary.org/b/id/9315164-L.jpg",
+      "pages": 163,
+      "status": "reading",
+      "started": "2026-12-31"
     }
   ]
 }
