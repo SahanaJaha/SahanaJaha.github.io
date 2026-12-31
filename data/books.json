@@ -121,9 +121,8 @@
       "author": "Dustin Thao",
       "cover": "https://covers.openlibrary.org/b/id/11058809-L.jpg",
       "pages": 320,
-      "status": "reading",
+      "status": "read",
       "started": "2026-12-30",
-      "progress": 75,
       "margins": [
         {
           "quote": "I miss you, too. I miss you infinity."
@@ -131,7 +130,8 @@
         {
           "quote": "I wish I could put coins into a machine to buy us more time."
         }
-      ]
+      ],
+      "finished": "2026-12-31"
     },
     {
       "title": "Where the Crawdads Sing",
