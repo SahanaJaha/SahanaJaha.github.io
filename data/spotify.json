@@ -2,29 +2,29 @@
   "configured": true,
   "timezone": "Asia/Kolkata",
   "songOfTheDay": {
-    "id": "5XJF6cn1cOM04wxfXpt1fn",
-    "name": "decades",
-    "artists": "Ben Jammin' Beats",
-    "album": "decades",
-    "image": "https://i.scdn.co/image/ab67616d00001e0257107e8a855aacce932df0de",
-    "url": "https://open.spotify.com/track/5XJF6cn1cOM04wxfXpt1fn",
-    "ms": 129782,
+    "id": "5noXj5J7G4vQnssZ7UPpHf",
+    "name": "Low Sun, Slow Notes",
+    "artists": "Theo Solin",
+    "album": "Low Sun, Slow Notes",
+    "image": "https://i.scdn.co/image/ab67616d00001e02af2c64862c56a9352769d8e2",
+    "url": "https://open.spotify.com/track/5noXj5J7G4vQnssZ7UPpHf",
+    "ms": 179684,
     "year": 2026,
     "plays": 1,
     "day": "2026-12-31",
     "isToday": true
   },
-  "playsThatDay": 24,
+  "playsThatDay": 27,
   "lastPlayed": {
-    "id": "5XJF6cn1cOM04wxfXpt1fn",
-    "name": "decades",
-    "artists": "Ben Jammin' Beats",
-    "album": "decades",
-    "image": "https://i.scdn.co/image/ab67616d00001e0257107e8a855aacce932df0de",
-    "url": "https://open.spotify.com/track/5XJF6cn1cOM04wxfXpt1fn",
-    "ms": 129782,
+    "id": "5noXj5J7G4vQnssZ7UPpHf",
+    "name": "Low Sun, Slow Notes",
+    "artists": "Theo Solin",
+    "album": "Low Sun, Slow Notes",
+    "image": "https://i.scdn.co/image/ab67616d00001e02af2c64862c56a9352769d8e2",
+    "url": "https://open.spotify.com/track/5noXj5J7G4vQnssZ7UPpHf",
+    "ms": 179684,
     "year": 2026,
-    "at": "2026-12-31T17:46:55+00:00"
+    "at": "2026-12-31T17:54:04+00:00"
   },
   "topMonth": [
     {
@@ -78,16 +78,6 @@
       "year": 2025
     },
     {
-      "id": "1XwRuyt6x8GHpYPqwIprMK",
-      "name": "Sad Songs",
-      "artists": "Kyd the Band",
-      "album": "Sad Songs",
-      "image": "https://i.scdn.co/image/ab67616d00001e027f7631fe49bd774aba4414ab",
-      "url": "https://open.spotify.com/track/1XwRuyt6x8GHpYPqwIprMK",
-      "ms": 181383,
-      "year": 2017
-    },
-    {
       "id": "5CZ40GBx1sQ9agT82CLQCT",
       "name": "traitor",
       "artists": "Olivia Rodrigo",
@@ -126,6 +116,16 @@
       "url": "https://open.spotify.com/track/6twjuBZfRJIZnoHrghzWLk",
       "ms": 177003,
       "year": 2023
+    },
+    {
+      "id": "2Lhdl74nwwVGOE2Gv35QuK",
+      "name": "Cupid's Chokehold / Breakfast in America",
+      "artists": "Gym Class Heroes",
+      "album": "The Papercut Chronicles",
+      "image": "https://i.scdn.co/image/ab67616d00001e02faa6560290393ee2057a6581",
+      "url": "https://open.spotify.com/track/2Lhdl74nwwVGOE2Gv35QuK",
+      "ms": 243773,
+      "year": 2005
     }
   ],
   "topAllTime": [
@@ -544,17 +544,17 @@
     26,
     51,
     44,
-    54
+    57
   ],
-  "minutes": 1378,
+  "minutes": 1386,
   "listeningDays": 22,
   "historyDays": 30,
   "historySince": "2026-12-02",
   "avgYear": 2021,
   "decades": {
     "2000s": 5,
-    "2010s": 8,
-    "2020s": 37
+    "2010s": 7,
+    "2020s": 38
   },
-  "updated": "2026-12-31T17:49:21+00:00"
+  "updated": "2026-12-31T18:00:50+00:00"
 }
