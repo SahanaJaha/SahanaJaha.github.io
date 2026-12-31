@@ -2,29 +2,29 @@
   "configured": true,
   "timezone": "Asia/Kolkata",
   "songOfTheDay": {
-    "id": "42NQphnmJaNTvzfD57IFTI",
-    "name": "Through the Whispering Trees",
-    "artists": "Taylor S Brooks",
-    "album": "Through the Whispering Trees",
-    "image": "https://i.scdn.co/image/ab67616d00001e0243deb73643a7973aa1d81b65",
-    "url": "https://open.spotify.com/track/42NQphnmJaNTvzfD57IFTI",
-    "ms": 185178,
+    "id": "6yfrht7uwfrbggDIKZqTAU",
+    "name": "stepping stones",
+    "artists": "slowburn",
+    "album": "stepping stones",
+    "image": "https://i.scdn.co/image/ab67616d00001e026d35b3ccdce3b25b5014fefd",
+    "url": "https://open.spotify.com/track/6yfrht7uwfrbggDIKZqTAU",
+    "ms": 124275,
     "year": 2026,
     "plays": 1,
-    "day": "2026-12-30",
-    "isToday": false
+    "day": "2026-12-31",
+    "isToday": true
   },
-  "playsThatDay": 8,
+  "playsThatDay": 4,
   "lastPlayed": {
-    "id": "42NQphnmJaNTvzfD57IFTI",
-    "name": "Through the Whispering Trees",
-    "artists": "Taylor S Brooks",
-    "album": "Through the Whispering Trees",
-    "image": "https://i.scdn.co/image/ab67616d00001e0243deb73643a7973aa1d81b65",
-    "url": "https://open.spotify.com/track/42NQphnmJaNTvzfD57IFTI",
-    "ms": 185178,
+    "id": "6yfrht7uwfrbggDIKZqTAU",
+    "name": "stepping stones",
+    "artists": "slowburn",
+    "album": "stepping stones",
+    "image": "https://i.scdn.co/image/ab67616d00001e026d35b3ccdce3b25b5014fefd",
+    "url": "https://open.spotify.com/track/6yfrht7uwfrbggDIKZqTAU",
+    "ms": 124275,
     "year": 2026,
-    "at": "2026-12-30T06:13:17+00:00"
+    "at": "2026-12-31T16:58:51+00:00"
   },
   "topMonth": [
     {
@@ -542,12 +542,12 @@
     17,
     19,
     26,
-    52,
-    30,
+    51,
+    34,
     48
   ],
-  "minutes": 1336,
-  "listeningDays": 22,
+  "minutes": 1341,
+  "listeningDays": 23,
   "historyDays": 30,
   "historySince": "2026-12-01",
   "avgYear": 2021,
@@ -556,5 +556,5 @@
     "2010s": 8,
     "2020s": 37
   },
-  "updated": "2026-12-31T15:00:47+00:00"
+  "updated": "2026-12-31T17:01:08+00:00"
 }
