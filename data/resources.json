@@ -7,6 +7,32 @@
       "url": "https://github.com/SahanaJaha/DS203_Resources"
     }
   ],
+  "MA450": [
+    {
+      "title": "Assignment 1 solutions",
+      "tag": "solutions",
+      "kind": "pdf",
+      "file": "resources/MA450/01 Assignment 1 solutions.pdf",
+      "size": 260645,
+      "added": "2026-12-31"
+    },
+    {
+      "title": "Assignment 2 solutions",
+      "tag": "solutions",
+      "kind": "pdf",
+      "file": "resources/MA450/02 Assignment 2 solutions.pdf",
+      "size": 299577,
+      "added": "2026-12-31"
+    },
+    {
+      "title": "Assignment 3 solutions",
+      "tag": "solutions",
+      "kind": "pdf",
+      "file": "resources/MA450/03 Assignment 3 solutions.pdf",
+      "size": 272025,
+      "added": "2026-12-31"
+    }
+  ],
   "MA5109": [
     {
       "title": "MA5109 study guide",
@@ -41,6 +67,32 @@
       "file": "resources/MA823/MA823_workbook.pdf",
       "size": 357956,
       "added": "2026-12-01"
+    }
+  ],
+  "SI416": [
+    {
+      "title": "Assignment 2 solutions",
+      "tag": "solutions",
+      "kind": "pdf",
+      "file": "resources/SI416/02 Assignment 2 solutions.pdf",
+      "size": 308058,
+      "added": "2026-12-31"
+    },
+    {
+      "title": "Assignment 3 solutions",
+      "tag": "solutions",
+      "kind": "pdf",
+      "file": "resources/SI416/03 Assignment 3 solutions.pdf",
+      "size": 255420,
+      "added": "2026-12-31"
+    },
+    {
+      "title": "Assignment 4 solutions",
+      "tag": "solutions",
+      "kind": "pdf",
+      "file": "resources/SI416/04 Assignment 4 solutions.pdf",
+      "size": 290347,
+      "added": "2026-12-31"
     }
   ],
   "SI424": [
