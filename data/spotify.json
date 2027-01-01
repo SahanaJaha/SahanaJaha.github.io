@@ -2,29 +2,29 @@
   "configured": true,
   "timezone": "Asia/Kolkata",
   "songOfTheDay": {
-    "id": "5noXj5J7G4vQnssZ7UPpHf",
-    "name": "Low Sun, Slow Notes",
-    "artists": "Theo Solin",
-    "album": "Low Sun, Slow Notes",
-    "image": "https://i.scdn.co/image/ab67616d00001e02af2c64862c56a9352769d8e2",
-    "url": "https://open.spotify.com/track/5noXj5J7G4vQnssZ7UPpHf",
-    "ms": 179684,
-    "year": 2026,
-    "plays": 1,
-    "day": "2026-12-31",
-    "isToday": false
+    "id": "2XWoaHilDGezt1YlLn7VVB",
+    "name": "Cozy Nights",
+    "artists": "Soulflu",
+    "album": "Cozy Nights",
+    "image": "https://i.scdn.co/image/ab67616d00001e02e5e50eb91efb7a6afc75415b",
+    "url": "https://open.spotify.com/track/2XWoaHilDGezt1YlLn7VVB",
+    "ms": 135272,
+    "year": 2025,
+    "plays": 2,
+    "day": "2027-01-01",
+    "isToday": true
   },
-  "playsThatDay": 27,
+  "playsThatDay": 14,
   "lastPlayed": {
-    "id": "5noXj5J7G4vQnssZ7UPpHf",
-    "name": "Low Sun, Slow Notes",
-    "artists": "Theo Solin",
-    "album": "Low Sun, Slow Notes",
-    "image": "https://i.scdn.co/image/ab67616d00001e02af2c64862c56a9352769d8e2",
-    "url": "https://open.spotify.com/track/5noXj5J7G4vQnssZ7UPpHf",
-    "ms": 179684,
-    "year": 2026,
-    "at": "2026-12-31T17:54:04+00:00"
+    "id": "2XWoaHilDGezt1YlLn7VVB",
+    "name": "Cozy Nights",
+    "artists": "Soulflu",
+    "album": "Cozy Nights",
+    "image": "https://i.scdn.co/image/ab67616d00001e02e5e50eb91efb7a6afc75415b",
+    "url": "https://open.spotify.com/track/2XWoaHilDGezt1YlLn7VVB",
+    "ms": 135272,
+    "year": 2025,
+    "at": "2027-01-01T17:00:43+00:00"
   },
   "topMonth": [
     {
@@ -521,7 +521,7 @@
     "plays": 6
   },
   "hours": [
-    21,
+    22,
     5,
     1,
     6,
@@ -542,12 +542,12 @@
     16,
     19,
     26,
-    50,
-    44,
+    52,
+    49,
     57
   ],
-  "minutes": 1276,
-  "listeningDays": 22,
+  "minutes": 1289,
+  "listeningDays": 23,
   "historyDays": 30,
   "historySince": "2026-12-02",
   "avgYear": 2021,
@@ -556,5 +556,5 @@
     "2010s": 7,
     "2020s": 38
   },
-  "updated": "2027-01-01T16:00:47+00:00"
+  "updated": "2027-01-01T17:00:48+00:00"
 }
