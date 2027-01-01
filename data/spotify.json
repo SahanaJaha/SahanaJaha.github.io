@@ -2,29 +2,29 @@
   "configured": true,
   "timezone": "Asia/Kolkata",
   "songOfTheDay": {
-    "id": "2XWoaHilDGezt1YlLn7VVB",
-    "name": "Cozy Nights",
-    "artists": "Soulflu",
-    "album": "Cozy Nights",
-    "image": "https://i.scdn.co/image/ab67616d00001e02e5e50eb91efb7a6afc75415b",
-    "url": "https://open.spotify.com/track/2XWoaHilDGezt1YlLn7VVB",
-    "ms": 135272,
-    "year": 2025,
+    "id": "7i7dXeK27u1lw4P1CzC5YQ",
+    "name": "Untroubled",
+    "artists": "Dominique Marais",
+    "album": "Untroubled",
+    "image": "https://i.scdn.co/image/ab67616d00001e028cdd87f7a1264eda293cfdb7",
+    "url": "https://open.spotify.com/track/7i7dXeK27u1lw4P1CzC5YQ",
+    "ms": 140874,
+    "year": 2026,
     "plays": 2,
     "day": "2027-01-01",
     "isToday": true
   },
-  "playsThatDay": 14,
+  "playsThatDay": 40,
   "lastPlayed": {
-    "id": "2XWoaHilDGezt1YlLn7VVB",
-    "name": "Cozy Nights",
-    "artists": "Soulflu",
-    "album": "Cozy Nights",
-    "image": "https://i.scdn.co/image/ab67616d00001e02e5e50eb91efb7a6afc75415b",
-    "url": "https://open.spotify.com/track/2XWoaHilDGezt1YlLn7VVB",
-    "ms": 135272,
-    "year": 2025,
-    "at": "2027-01-01T17:00:43+00:00"
+    "id": "2CNhdFBEzpNIDqkjBew6kN",
+    "name": "desert lake",
+    "artists": "lilibu",
+    "album": "desert lake",
+    "image": "https://i.scdn.co/image/ab67616d00001e0270238f9fc872fe4b6f70000a",
+    "url": "https://open.spotify.com/track/2CNhdFBEzpNIDqkjBew6kN",
+    "ms": 138483,
+    "year": 2026,
+    "at": "2027-01-01T17:59:02+00:00"
   },
   "topMonth": [
     {
@@ -543,10 +543,10 @@
     19,
     26,
     52,
-    49,
-    57
+    60,
+    60
   ],
-  "minutes": 1289,
+  "minutes": 1314,
   "listeningDays": 23,
   "historyDays": 30,
   "historySince": "2026-12-02",
@@ -556,5 +556,5 @@
     "2010s": 7,
     "2020s": 38
   },
-  "updated": "2027-01-01T17:00:48+00:00"
+  "updated": "2027-01-01T18:00:53+00:00"
 }
