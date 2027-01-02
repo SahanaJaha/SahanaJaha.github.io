@@ -19,6 +19,7 @@ GitHub Pages serves the `master` branch as it is, so pushing to `master` publish
 | Desk (menu) | [`/daily-rituals/`](https://sahanajaha.github.io/daily-rituals/) | Private planner dashboard, its own repo `daily-rituals`. Visitors see a "private room" notice |
 | Writing Desk | `writing-desk.html` | Typewriter, drafts and scrolls. Off the menu; reached from the Poetry page |
 | Library | `library.html` | Reading log, shelves, marginalia, reviews and visitor recommendations |
+| Reading statistics | `reading-stats.html` | Monthly goal, started/finished timeline and page-count grid, worked out from `data/books.json` |
 | Blog | `thoughts.html` | Reading blog about papers, written in LaTeX in `blog/` |
 | Listening | `listening.html` | Spotify listening history |
 | Play | `automata.html`, `play-*.html` | Small browser games |
@@ -57,7 +58,7 @@ scripts/            automation (below)
 - **Poems:** edit `data/poems.json`.
 - **Spotify:** updated automatically twice an hour by the *Spotify song of the day* workflow.
 
-Styles and scripts are linked with a version (`style.css?v=51`). Bump it in every HTML file when you change
+Styles and scripts are linked with a version (`style.css?v=52`). Bump it in every HTML file when you change
 the file, so browsers fetch the new copy.
 
 ## Automation

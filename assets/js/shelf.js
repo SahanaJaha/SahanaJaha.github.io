@@ -184,7 +184,8 @@
         </div>
         <div class="nt-legs"><i></i><i></i></div>
       </div>
-      <a class="mini-more" href="library.html">Browse the whole library →</a>`;
+      <a class="mini-more" href="library.html">Browse the whole library →</a>
+      <a class="mini-more" href="reading-stats.html">See my reading statistics →</a>`;
     el.hidden = false;
   }
 
@@ -225,6 +226,7 @@
         <div class="lib-stat"><div class="ls-k">Average rating</div><div class="ls-v">${avg}<small> ★</small></div></div>
         <div class="lib-stat"><div class="ls-k">All-time</div><div class="ls-v">${read.length}<small> read · ${want.length} waiting</small></div></div>
       </div>
+      <p class="lib-more"><a class="btn" href="reading-stats.html"><i class="fa-solid fa-chart-simple"></i> Reading statistics</a></p>
 
       ${reading.length ? `
       <h2 class="section-title"><span class="glyph">✦</span>On the nightstand</h2>

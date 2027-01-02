@@ -57,6 +57,7 @@ const HELP = [
   "• Typos and accidents: tap ❝ Quotes or ✎ Review on a book. Each quote comes on its own: reply to it with the fixed version, or tap 🗑 Delete.",
   "• Spoilers: tap 🙈 to hide a whole quote or review on the website. To hide just a few words, select them and format them as Spoiler in Telegram (or wrap them in ||double bars||).",
   "• /find title: open a book you've logged.   /goal 30: set this year's reading challenge.",
+  "• /monthgoal 8: set this month's goal, in books. Add pages if you like: “/monthgoal 8 books 2500 pages”. It carries on into later months until you change it; “/monthgoal off” stops it.",
   "",
   "✒️ <b>The writing desk</b>",
   "• /draft your lines: lay a half-finished draft on the desk (new lines are fine, ~~strike~~ crosses words out).",
@@ -73,6 +74,7 @@ const COMMANDS = [
   { command: "doorstep", description: "💌 Recommended to me" },
   { command: "find", description: "Open a book: /find title" },
   { command: "goal", description: "Reading challenge: /goal 30" },
+  { command: "monthgoal", description: "Monthly goal: /monthgoal 8 books 2500 pages" },
   { command: "draft", description: "✒️ Lay a draft on the writing desk" },
   { command: "scrap", description: "🗑 Crumple a draft into the bin" },
   { command: "desk", description: "✒️ What's on the writing desk" },
@@ -368,6 +370,7 @@ function onText(m) {
   if (/^\/(shelves|library)\b/.test(t)) return showShelves();
   if ((k = /^\/(nightstand|devoured|someday|doorstep)\b/.exec(t))) return listShelf(COMMAND_SHELF[k[1]]);
   if ((k = /^\/goal\s+(\d+)/.exec(t))) return setGoal(+k[1]);
+  if ((k = /^\/monthgoal(?:@\w+)?\s*(.*)/i.exec(t))) return setMonthGoal(k[1]);
   if ((k = /^\/find\s+(.+)/.exec(t))) return findBook(k[1]);
   if ((k = /^\/(draft|scrap)(?:@\w+)?\s+([\s\S]+)/.exec(t))) return addDraft(k[2], k[1] === "scrap" ? "crumpled" : "draft");
   if (/^\/(draft|scrap)\b/.test(t)) return say("Write the lines right after the command, like:\n<code>/draft the moon keeps borrowing\nmy name at night</code>");
@@ -728,6 +731,28 @@ function setGoal(n) {
   const year = Utilities.formatDate(new Date(), TZ, "yyyy");
   changeLibrary("reading challenge " + year + ": " + n, function (data) { data.challenge[year] = n; return true; });
   say("🎯 Your " + year + " reading challenge is now <b>" + n + "</b> books.");
+}
+
+// data.monthGoals = { "2027-01": { books: 8, pages: 2500 } }, shown on reading-stats.html. {} means no goal from then on.
+function parseMonthGoal(str) {
+  const t = str.toLowerCase().replace(/(\d),(?=\d{3})/g, "$1");
+  if (/^\s*(off|none|stop|0)\s*$/.test(t)) return {};
+  const pages = /(\d+)\s*(?:pages?|pp?)\b/.exec(t), rest = pages ? t.replace(pages[0], " ") : t, books = /(\d+)/.exec(rest), goal = {};
+  if (books && +books[1]) goal.books = +books[1];
+  if (pages && +pages[1]) goal.pages = +pages[1];
+  return goal.books || goal.pages ? goal : null;
+}
+function setMonthGoal(str) {
+  const goal = parseMonthGoal(str);
+  if (!goal) return say("Tell me the number too, like:\n<code>/monthgoal 8</code>\n<code>/monthgoal 8 books 2500 pages</code>\n<code>/monthgoal off</code>");
+  const month = Utilities.formatDate(new Date(), TZ, "yyyy-MM");
+  const words = [goal.books ? goal.books + " book" + (goal.books > 1 ? "s" : "") : "", goal.pages ? goal.pages + " pages" : ""].filter(Boolean).join(" and ");
+  changeLibrary("monthly goal " + month + ": " + (words || "off"), function (data) {
+    data.monthGoals = data.monthGoals || {};
+    data.monthGoals[month] = goal;
+    return true;
+  });
+  say(words ? "🎯 Your monthly goal is now <b>" + words + "</b>, from this month on." : "🎯 Monthly goal switched off.");
 }
 
 /* ======================= the writing desk (data/desk.json) ======================= */

@@ -84,6 +84,7 @@ function skyToggle() {
 
 function currentPage() {
   const p = location.pathname.split("/").pop();
+  if (p === "reading-stats.html") return "library.html";   // part of the Library, so that book is pulled out
   return p === "" ? "index.html" : p;
 }
 

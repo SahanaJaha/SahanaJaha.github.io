@@ -4,4 +4,7 @@
 blog/*.aux
 blog/*.log
 blog/*.out
+blog/*.fls
+blog/*.fdb_latexmk
+blog/*.synctex.gz
 blog/blog.pdf
