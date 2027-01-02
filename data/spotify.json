@@ -2,29 +2,29 @@
   "configured": true,
   "timezone": "Asia/Kolkata",
   "songOfTheDay": {
-    "id": "49m73NSObgoa7wSPLQnuyH",
-    "name": "Dust",
-    "artists": "Soft Dunes",
-    "album": "Dust",
-    "image": "https://i.scdn.co/image/ab67616d00001e026de67b63a6ee24b66d166f2a",
-    "url": "https://open.spotify.com/track/49m73NSObgoa7wSPLQnuyH",
-    "ms": 141290,
+    "id": "0a6BgeFeAInhd8oz5oZ9Me",
+    "name": "Twinkling Echoes of Night",
+    "artists": "Haku-San",
+    "album": "Twinkling Echoes of Night",
+    "image": "https://i.scdn.co/image/ab67616d00001e023502cfb36d2f46a8d630acea",
+    "url": "https://open.spotify.com/track/0a6BgeFeAInhd8oz5oZ9Me",
+    "ms": 131944,
     "year": 2026,
-    "plays": 1,
+    "plays": 2,
     "day": "2027-01-02",
     "isToday": true
   },
-  "playsThatDay": 3,
+  "playsThatDay": 8,
   "lastPlayed": {
-    "id": "49m73NSObgoa7wSPLQnuyH",
-    "name": "Dust",
-    "artists": "Soft Dunes",
-    "album": "Dust",
-    "image": "https://i.scdn.co/image/ab67616d00001e026de67b63a6ee24b66d166f2a",
-    "url": "https://open.spotify.com/track/49m73NSObgoa7wSPLQnuyH",
-    "ms": 141290,
+    "id": "0jhQ9mEXaYAG4oEfwQ4Y3d",
+    "name": "Left the TV On",
+    "artists": "Cloudroom",
+    "album": "Left the TV On",
+    "image": "https://i.scdn.co/image/ab67616d00001e024df09339707cd68936eba6a1",
+    "url": "https://open.spotify.com/track/0jhQ9mEXaYAG4oEfwQ4Y3d",
+    "ms": 137500,
     "year": 2026,
-    "at": "2027-01-01T18:35:32+00:00"
+    "at": "2027-01-02T06:39:51+00:00"
   },
   "topMonth": [
     {
@@ -521,7 +521,7 @@
     "plays": 6
   },
   "hours": [
-    22,
+    23,
     5,
     0,
     6,
@@ -533,7 +533,7 @@
     2,
     1,
     26,
-    25,
+    29,
     14,
     6,
     6,
@@ -546,7 +546,7 @@
     60,
     66
   ],
-  "minutes": 1317,
+  "minutes": 1328,
   "listeningDays": 23,
   "historyDays": 30,
   "historySince": "2026-12-03",
@@ -556,5 +556,5 @@
     "2010s": 7,
     "2020s": 38
   },
-  "updated": "2027-01-02T02:00:45+00:00"
+  "updated": "2027-01-02T07:00:48+00:00"
 }
