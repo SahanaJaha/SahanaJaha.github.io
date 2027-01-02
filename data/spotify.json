@@ -544,17 +544,17 @@
     26,
     52,
     58,
-    66
+    65
   ],
-  "minutes": 1311,
-  "listeningDays": 23,
+  "minutes": 1308,
+  "listeningDays": 22,
   "historyDays": 30,
-  "historySince": "2026-12-03",
+  "historySince": "2026-12-04",
   "avgYear": 2021,
   "decades": {
     "2000s": 5,
     "2010s": 7,
     "2020s": 38
   },
-  "updated": "2027-01-02T17:00:47+00:00"
+  "updated": "2027-01-02T18:00:48+00:00"
 }
